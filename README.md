@@ -2,7 +2,7 @@
 
 An agent that reads App Store reviews across competing apps, finds unmet needs and ranks them by business potential.
 
-**Live demo:** on its way.
+**[Live demo](https://idearadar.sebsalgado.com)**. No setup, no API key.
 
 ![IdeaRadar's findings table](docs/screenshot.png)
 

@@ -1,0 +1,394 @@
+{
+ "parking__spothero": {
+  "1": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "8": {
+   "answer": "drop",
+   "why": "pricing"
+  },
+  "10": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "13": {
+   "answer": "either"
+  },
+  "26": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "27": {
+   "answer": "either"
+  },
+  "28": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "41": {
+   "answer": "keep",
+   "why": "real_world"
+  },
+  "52": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "53": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "58": {
+   "answer": "either"
+  },
+  "64": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "67": {
+   "answer": "drop",
+   "why": "support_or_policy"
+  },
+  "74": {
+   "answer": "drop",
+   "why": "support_or_policy"
+  },
+  "76": {
+   "answer": "drop",
+   "why": "pricing"
+  },
+  "78": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "80": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "86": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  }
+ },
+ "parking__parkwhiz": {
+  "2": {
+   "answer": "either"
+  },
+  "3": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "8": {
+   "answer": "either"
+  },
+  "19": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "29": {
+   "answer": "keep",
+   "why": "forced"
+  },
+  "33": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "35": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "36": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "38": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "39": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "40": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "41": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "43": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "48": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "53": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "54": {
+   "answer": "drop",
+   "why": "basic_feature"
+  },
+  "64": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  },
+  "66": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "place_honours_booking"
+  }
+ },
+ "food-delivery__doordash": {
+  "14": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "17": {
+   "answer": "either"
+  },
+  "25": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "26": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "29": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "32": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "trust_the_person_sent"
+  },
+  "40": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "41": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "48": {
+   "answer": "either"
+  },
+  "59": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "62": {
+   "answer": "either"
+  },
+  "65": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "66": {
+   "answer": "either"
+  },
+  "71": {
+   "answer": "drop",
+   "why": "basic_feature"
+  },
+  "81": {
+   "answer": "either"
+  },
+  "84": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "87": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "92": {
+   "answer": "drop",
+   "why": "bug"
+  }
+ },
+ "food-delivery__instacart": {
+  "1": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "5": {
+   "answer": "drop",
+   "why": "pricing"
+  },
+  "9": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "10": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "12": {
+   "answer": "drop",
+   "why": "pricing"
+  },
+  "16": {
+   "answer": "drop",
+   "why": "pricing"
+  },
+  "19": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "28": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "34": {
+   "answer": "drop",
+   "why": "pricing"
+  },
+  "41": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "44": {
+   "answer": "drop",
+   "why": "pricing"
+  },
+  "58": {
+   "answer": "drop",
+   "why": "support_or_policy"
+  },
+  "67": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "70": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "trust_the_person_sent"
+  },
+  "73": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "order_turns_up_right"
+  },
+  "75": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "89": {
+   "answer": "drop",
+   "why": "basic_feature"
+  },
+  "90": {
+   "answer": "drop",
+   "why": "pricing"
+  }
+ },
+ "pet-sitting__wag": {
+  "2": {
+   "answer": "either"
+  },
+  "3": {
+   "answer": "drop",
+   "why": "support_or_policy"
+  },
+  "5": {
+   "answer": "drop",
+   "why": "pricing"
+  },
+  "8": {
+   "answer": "drop",
+   "why": "support_or_policy"
+  },
+  "11": {
+   "answer": "drop",
+   "why": "pricing"
+  },
+  "12": {
+   "answer": "either"
+  },
+  "14": {
+   "answer": "either"
+  },
+  "15": {
+   "answer": "keep",
+   "why": "forced"
+  },
+  "17": {
+   "answer": "drop",
+   "why": "support_or_policy"
+  },
+  "18": {
+   "answer": "either"
+  },
+  "19": {
+   "answer": "drop",
+   "why": "vague"
+  },
+  "22": {
+   "answer": "keep",
+   "why": "real_world"
+  },
+  "27": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "trust_the_person_sent"
+  },
+  "29": {
+   "answer": "keep",
+   "why": "real_world"
+  },
+  "33": {
+   "answer": "either"
+  },
+  "34": {
+   "answer": "drop",
+   "why": "bug"
+  },
+  "40": {
+   "answer": "keep",
+   "why": "real_world",
+   "need": "trust_the_person_sent"
+  },
+  "41": {
+   "answer": "keep",
+   "why": "forced"
+  }
+ }
+}

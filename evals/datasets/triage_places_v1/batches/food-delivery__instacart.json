@@ -1,0 +1,730 @@
+{
+  "id": "food-delivery__instacart",
+  "split": "dev",
+  "loop_name": "Food delivery",
+  "app_name": "Instacart",
+  "category": "Food delivery",
+  "app_id": "545599256",
+  "reviews": [
+    {
+      "source_id": "appstore_545599256_14969871602",
+      "title": "Ghosted",
+      "body": "Did the free trial, placed an order, they shopped, checked out then pushed delivery again and again. Insta never reached out, what happened to the shopper?  Where did the groceries go, nobody knows. Scam",
+      "star_rating": 1,
+      "post_created_at": "2026-12-28T08:58:37-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14969765514",
+      "title": "Aldi in North Buffalo NY",
+      "body": "Has never shopped &/ or delivered the day it was ordered and agreed upon delivery. I’m not sure why they can’t fulfill an order same day? I’ve had to cancel the past three orders because they kept pushing delivery time into the next day",
+      "star_rating": 1,
+      "post_created_at": "2026-12-28T08:29:44-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14969312030",
+      "title": "Unprofessional",
+      "body": "I am very displeased with my first experience I am about to be caught in a storm sick with me and my son I try to order us food and I am accused of not being who I am and order is canceled I am so upset and I feel helpless I have nothing good to say about this experience.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-28T06:26:53-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14969149830",
+      "title": "Alcohol review alcohol review",
+      "body": "I’ve asked multiple occasions to be permanently, deleted from this being an option for me due to the fact that I’m an alcoholic, and however, it keeps getting added back",
+      "star_rating": 2,
+      "post_created_at": "2026-12-28T05:41:48-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14969057376",
+      "title": "Service Fees",
+      "body": "Membership charge should cover whatever the so called “service fee” is……these fees add much more to your original membership charge with each order…..this seems to be an overcharge than other entities cost to be a member.",
+      "star_rating": 3,
+      "post_created_at": "2026-12-28T05:15:12-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14967355817",
+      "title": "Treats customers terribly",
+      "body": "Placed an order in Snowmass where Instacart says it services. They promised delivery the next day at 11am. Delivery was a no-show. Contacted support, they said 4:30pm. Delivery was a no show. Then contact supervisor in chat, provided between 1-6pm. No show again. Now it keep rolling back hour by hour with nothing happening and I have nobody at Instacart who cares to solve this. \n\nHope this company goes bankrupt.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-27T18:18:10-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14967208265",
+      "title": "Unreliable",
+      "body": "I placed an order around 4-5 pm for pickup so I could make dinner as I was busy running around and wanted to save time having to shop. I was quoted a 6:55 pick up time, 8pm the latest. I went to the store to pickup because it was after 8pm and still no items were shopped. It was getting way too late so I had to cancel and get them myself. Now dinner will be done at like 10pm. If there were no shoppers accepting it Instacart should’ve notified me so I could have canceled earlier and made other preparations. Genuinely a waste of my time. I’ve never had a good experience with this app.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-27T17:26:09-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14966621669",
+      "title": "Did not follow directions",
+      "body": "My mom can’t make it outside to the gate to pick up. Our instructions are leave at the door. The driver left bags OUTSIDE gate. Horrible service.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-27T14:03:02-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14966616975",
+      "title": "Worst delivery service",
+      "body": "Very disappointing experience. Orders are rarely delivered on time, and shoppers sometimes cancel orders after accepting them. Customers are expected to tip upfront before receiving any service, which makes no sense to me. A tip should be based on the quality of service received, not something customers are pressured to pay in advance. Instacart needs to improve its delivery reliability and rethink its tipping system.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-27T14:01:28-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14966225145",
+      "title": "Lackluster Service",
+      "body": "As of lately, the service has gone down. I use to love using instacart because it was a great asset but now it’s more problematic than helpful. I pay for instant+ and then an extra fee for priority delivery, only for my order to be continually delayed again & again. Don’t know how much longer I will continue to use the service.",
+      "star_rating": 3,
+      "post_created_at": "2026-12-27T11:55:09-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14965976097",
+      "title": "Totally deceptive",
+      "body": "The state of North Carolina allows wine sales on Sundays after 10 AM, and yet I cannot order wine to be delivered on a Sunday here in my state?? Your chat person, the actual person had no answers to why I couldn’t, either!",
+      "star_rating": 1,
+      "post_created_at": "2026-12-27T10:40:05-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14965854859",
+      "title": "Beware",
+      "body": "I bought a $140 gift card to use after the $50 first purchase code was applied only to be rejected because the code was no good, they said was already used. I can’t get a refund on the gift card in addition it let me purchase same items that were unavailable and not substituted at the same cost. Waste of time and money as I already get free delivery via my upgraded store apps. This is a multibillion company that pretends it hasn’t the power to fix issues like this.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-27T10:04:35-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14965683487",
+      "title": "Too many fees",
+      "body": "Don’t understand how you pay a yearly subscription but still end up having to pay a service fee on every order for operating expenses.",
+      "star_rating": 3,
+      "post_created_at": "2026-12-27T09:15:42-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14965438842",
+      "title": "Customer",
+      "body": "The service fees are always a surprise. You don’t know what it’s going to be until the end of your order. and feels like a little jab.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-27T08:06:57-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14965085750",
+      "title": "Awful treatment by shopper and Instacart irresponsible response",
+      "body": "After an absolutely unacceptable experience on Christmas Eve, I have canceled my Instacart membership and will no longer support this company.\n\nOn Christmas Eve, I placed a $200 order that included wrapping paper that Instacart advertised as being in stock. When the shopper informed me that the wrapping paper was unavailable, I very politely asked whether she would mind checking with a store employee. I specifically told her that if she didn’t have time, that was completely fine and that I understood.\n\nWhat followed was astonishing.\n\nRather than simply declining my request or continuing with the order, the shopper proceeded to lecture me about waiting until Christmas Eve, blaming me for the situation and communicating in an incredibly condescending, disrespectful and unprofessional manner.\n\nShe even made unsolicited, derogatory comments about “people like you” leaving $5 tips. Apparently, she felt entitled to make assumptions about me and criticize me personally for using a service that Instacart was actively offering on Christmas Eve.\n\nShe then withdrew from my order in the middle of shopping, essentially wishing me good luck finding someone else to help me.\n\nAt no point did I make an unreasonable demand or treat this individual with anything other than courtesy and respect. I certainly did not deserve to be reprimanded like a child or subjected to personal attacks for placing an order through a service for which I paid a membership fee.\n\nUnfortunately, Instacart’s handling of the situation was equally unacceptable.\n\nWhen I contacted customer service, I was told that the order had not actually been canceled and that Instacart was waiting for another shopper to accept it.\n\nAt that point, I simply asked Instacart to cancel the order. I was then informed that I would have to pay a $15 cancellation fee.\n\nThink about that for a moment.\n\nInstacart advertised merchandise that was not available. Its shopper treated me disrespectfully, made inappropriate personal comments and withdrew from my order. Instacart then provided conflicting information regarding the status of my order. Yet somehow, I was the person who was going to be financially penalized for requesting cancellation.\n\nHow is that an acceptable business practice?\n\nI ultimately received another shopper, but my $200 order arrived two hours late and was missing three items.\n\nThe most disturbing aspect of this entire experience, however, was Instacart’s lack of meaningful corporate accountability.\n\nAfter I reported the original shopper’s conduct, Instacart’s only communicated resolution was that this particular shopper would no longer be assigned to my orders.\n\nConsidering that shoppers already have the ability to decline orders at their discretion, I fail to see how this constitutes a meaningful resolution. It does nothing to protect other customers from experiencing similar treatment. Instacart gave me no indication that the shopper’s conduct had been meaningfully addressed.\n\nI fully appreciate that working on Christmas Eve can be stressful. I also understand that inventory discrepancies happen, that shoppers encounter difficult situations and that delivery services cannot guarantee that every item will be available. but, keep in mind, this happens all the time with Instacart, with Kroger, Meijer, giant Eagle, and Costco. There is no AI tracking of inventory, which is unbelievable in this day and age. However, I am used to it, and that was not my complaint.\n\nNone of that excuses treating a customer with contempt.\n\nThe issue was never simply about wrapping paper. It was about basic human decency, professionalism, reliability, respect for customers and corporate accountability.\n\nWhat should have been a convenient service turned into an unnecessarily stressful and upsetting experience that ruined my Christmas Eve. Instead of enjoying the holiday, I was dealing with personal attacks, conflicting information, a proposed cancellation fee and an incomplete delivery.\n\nConsumer beware. If you are relying on Instacart for something important, consider my experience:\n\n* Merchandise advertised as available may not actually be in stock.\n* A shopper may withdraw from your order in the middle of shopping.\n* You may receive conflicting information regarding the status of your order.\n* You may be expected to pay a cancellation fee even when the circumstances leading to cancellation were beyond your control.\n* Your order may arrive significantly late and incomplete.\n* Corporate customer service may offer little meaningful recourse when you report inappropriate conduct.\n\nA company’s true commitment to its customers is demonstrated not when everything goes smoothly, but by how it responds when something goes wrong.\n\nInstacart had multiple opportunities to make this situation right. In my experience, it failed at every turn.\n\nI am not interested in paying a membership fee to a company that, in my experience, neither values my business nor adequately addresses the mistreatment of its customers.\n\nI have canceled my Instacart membership and will spend my money with companies that demonstrate a genuine commitment to customer service, professionalism and accountability.\n\nI encourage prospective customers to think carefully before purchasing an Instacart membership or relying on this company for time-sensitive or important deliveries.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-27T06:27:19-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14962747850",
+      "title": "Overcharged",
+      "body": "Ordered from Walmart which is advertised as no markups or same as in store pricing. Was charged $44 a for and order of chicken legs and an another $44 for and order of chicken breast that would have cost $8 and $13 in store. Instacart refused to take any ownership of the issue.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-26T16:04:05-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14962343785",
+      "title": "Wanted a review",
+      "body": "Customer service has plummeted while prices for the service have continued to go up. Assuming nothing will change with the monopoly buyout either which is hilarious. It’ll only get worse actually. Horrible. And that’s with the paid subscription.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-26T13:41:39-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14961918374",
+      "title": "Remove old items",
+      "body": "12/26\nWas hoping for “removing old items” under the tree??!! Maybe 2027 Christmas \n\n12/14\nThere’s no way to remove items I no longer want to see. I’ve got items that I haven’t ordered in 2 years still visible. Give me an option to remove. I’ve written this review a couple months ago and there’s no reply??!! \n\n5/14 Update your app to allow deleting old items I don’t want\n\n6/5/26\nAllow removing old items",
+      "star_rating": 2,
+      "post_created_at": "2026-12-26T11:23:50-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14961413867",
+      "title": "Worst delivery service ever",
+      "body": "It takes 12-24 to get an order even if you pay for faster service. Wouldn’t recommend even to my enemies",
+      "star_rating": 1,
+      "post_created_at": "2026-12-26T08:55:36-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14961321504",
+      "title": "Poor/ Lazy Shoppers",
+      "body": "When I first subscribed to this app, it was a lifesaver. Now, it seemed like the shoppers are a lot lazier. Today I ordered $100 worth of groceries and shopper only brought $20 back no matter what I said for replacements. Either the entire store was empty or that shopper did a very little effort. Definitely considering canceling this subscription.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-26T08:29:22-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14960928480",
+      "title": "Horrible customer support",
+      "body": "My order was stolen by the driver who was supposed to deliver my stuff yesterday and Instacart failed to help me and rightfully discipline the driver. Now I’m unable to reorder , when I make an order it says order confirmed for 5 hours and never assigns me a driver. Their customer support is incredibly unreliable, had no way to help me or assign me a driver since I canceled the order I was waiting 5 hrs for and reordered again in the morning, to where it happened again. Thanks for taking my money, and my order! Hopefully you guys eventually learn to resolve issues you create on your own app.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-26T06:38:35-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14957099878",
+      "title": "Unacceptable customer service!",
+      "body": "Unacceptable customer service!\n\nI placed an order from Baskin-Robbins, and when I arrived to pick it up, they canceled my order. I contacted Instacart to request a refund, only to be told that I needed to contact Uber Eats—a service I don’t even have an account with.\n\nAfter spending a considerable amount of time explaining the situation, I still haven’t received a resolution or my refund.\n\nThe amount is $27.60, and while some people may think it’s not much, it’s MY money. I paid for something I never received, and I have every right to demand a full refund.\n\nIf the business canceled my order, why am I being held responsible? Why should I have to waste my time going back and forth between companies because no one wants to take responsibility?\n\nCustomers should not have to fight to get their own money back. Whatever issue exists between Baskin-Robbins, Instacart, and Uber Eats is their responsibility to resolve, not mine.\n\nI will continue to pursue this matter until I receive my full refund. It’s not just about the money anymore; it’s about accountability, fairness, and respect for paying customers.\n\nYou canceled my order. Return my money. It’s that simple.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-25T07:12:20-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14955668779",
+      "title": "Slimy business practices",
+      "body": "Just foul. If you have a car you’re better off driving. Avoid using the Uber Eats portion. Food is always cold and drivers don’t care",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T21:47:53-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14955595866",
+      "title": "ordered from a restaurant. food never delivered. I was charged, restaurant did not get an order",
+      "body": "I placed an order through Instacart. I paid for the order. The order was never delivered. I could not get a refund from Instacart. I called the restaurant finally the records they had never gotten an order for me. Ever.\nI’m reporting this to a matter business",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T21:13:34-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14955259876",
+      "title": "Misleading Promotion",
+      "body": "My first time using Instacart and I did so because I was offered $25 off a purchase of $75 or more. I purchase more then$75 and submitted my order. I shopper gave me a heads up of out of stocks. I proactively added 5 additional items to make up the difference. I wasn’t noticed until my shopper had already completed the trip that several of my replacements were also out of stock. I added an additional $26 worth but still just barely fell below the $75 threshold. My promotion never applied. I contacted Instacart support thinking they could help resolve. I got the same response over and over. No sympathy or courtesy as a first-time customer. Highly disappointed!!",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T18:44:35-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14955187166",
+      "title": "Dont bother",
+      "body": "This app sucks. Support sucks, the app itself sucks. Half your stuff gets sent back or isn’t available. It was the worst ordering experience. 4 hours later and I have one ingredient for dinner. Thanks for nothing, DELETE.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T18:13:18-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14955031906",
+      "title": "For Mary Wauwatosa",
+      "body": "I ALWAYS check choose alternate if not available.  But shopper just skipped followers on my Xmas order. Now no delivery to fix her mistake til Saturday",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T17:06:51-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14955006245",
+      "title": "Absolutely unacceptable Customer service",
+      "body": "Two consecutive orders have been completely mishandled. My first order was marked delivered, but I never received it. My second order is now eight hours late, with delivery apparently postponed until a day and a half after the original promised time.\n\nTrying to reach customer service has been an incredibly frustrating experience, with no satisfactory resolution.\n\nIf Instacart accepts my order and my money, Instacart should take responsibility for ensuring that I receive what I paid for.\n\nCustomers deserve reliability, accountability and accessible customer service. This experience has been absolutely unacceptable.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T16:55:53-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14954804422",
+      "title": "Didn’t add items",
+      "body": "Contacted support but they didn’t not help at all in helping shopper in getting my gift for someone. Horrible experience",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T15:30:17-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14954775589",
+      "title": "Fix",
+      "body": "Not so good. This app needs to be worked on with you guys’s orders. And I’m being glitched out of the Apple Pay a lot.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T15:18:12-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14954272475",
+      "title": "Please reach out for substitutions",
+      "body": "Since they have our number, I wish they would reach out before making decisions on substitutions. I needed real cranberries for a recipe and instead I got dried cranberries, which will not work. I also chose the large bag of pepperonis for my dogs and got a tiny little miniature bag, which is not good for two large dogs for Christmas Morning  🥲",
+      "star_rating": 3,
+      "post_created_at": "2026-12-24T12:02:56-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14953818982",
+      "title": "Tk",
+      "body": "I specifically asked to “hand it to me” because I had cold stuff.  They told me it would be here by 3.  Instead of handing it to me they delivered it at 12 something and just dropped it on my dirty concrete front step!!!!  I had food items and COLD food that I don’t appreciate just being dropped on a dirty step.  Will be cancelling my Instacart.  This is the SAME REASON I cancelled it before.  You blew it again",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T09:31:55-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14953518717",
+      "title": "Long time, Customer and Supporter",
+      "body": "I've been using Instacart for several years, and I absolutely love it. Overall, I've had very few issues, and whenever something has come up, customer support has always resolved it quickly and professionally.\n\nOne feature I'd love to see added is the ability to specify the size of produce items. For example, when I order one tomato, I sometimes receive a very large tomato when I was really just looking for a standard, medium-sized one. I know shoppers are doing their best to pick what they think is the best option, but having a simple size preference—such as Small, Medium, or Large—for produce would make a big difference.\n\nI think adding this feature would improve communication between customers and shoppers, reduce misunderstandings, and make the overall shopping experience even better.\n\n\n*Update.. i’ve been using Instacart for as long as they’ve been around and I’m starting to see the hustle. when I place an order online you give me the receipt, but you don’t show me the time window that you provided me. That’s not listed on the receipt at all..so all you see is that I paid for priority delivery, but there is no time that has been stamped on the receipt to say this is the window in which delivery needs to arrive. So now when my delivery shows up like four or five hours later…I still paid for priority and early delivery but there’s no proof of the timestamp that I was promised, because it’s not listed on the receipt.  so you rip off your customers by promising them that they’ll get their delivery within a certain window at first, but when they have to wait hours and hours to get their stuff, you only say oh well, if it comes late outside of our window, you get your money back. But the window that you provide free delivery is the window for the delayed delivery, which I feel is BS. if you offer me a 10:45 AM delivery don’t deliver my groceries til 12 o’clock ..I deserve my delivery fee refunded. Instead, you keep moving the time and give me a window between 10:45 and 12 is not acceptable. you offered me a 12 o’clock delivery when I initially placed the order for free and I turned it down because clearly I needed my stuff ahead of that time, so now I’m sitting here watching the time keep changing on my delivery and you’re telling me there’s nothing you can do about giving me my money back for priority delivery because it’s still within the 30 minute window.",
+      "star_rating": 3,
+      "post_created_at": "2026-12-24T08:01:32-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14952922503",
+      "title": "Fraud",
+      "body": "They will entice you in every way with false promotions and fake coupons, sometimes it’s in the fine print, sometimes they just lie to you.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T05:07:18-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14952214195",
+      "title": "Long didtance charge",
+      "body": "I live 3 miles  from walmart on Jerome drive dover de store i dont understand how this is considered long distance and there was no one i could speak to about this before  placing my order and i also could not find out what store my order was placed with",
+      "star_rating": 1,
+      "post_created_at": "2026-12-24T00:44:02-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14951886355",
+      "title": "Refund on damge products are not issued",
+      "body": "It’s issue from your end always for genuine issue reported the refund is not coming rather asking to fill the form it’s really frustrating.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-23T22:16:20-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14951109971",
+      "title": "Very disappointed I don’t think I’m gonna continue Instacart",
+      "body": "I ordered I placed an order for Vallarta market specifically get some plants and there was no communication with my shopper whatsoever and when she showed up, there was no plants I could’ve substitute them with flowers, but she never communicated with me",
+      "star_rating": 3,
+      "post_created_at": "2026-12-23T16:56:32-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14950500868",
+      "title": "First and last time using instacart, terrible app",
+      "body": "I ordered a high end package and the carrier simply refunded my package just because the insta cart app, yes their app would not let me sign.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-23T13:06:24-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14950396166",
+      "title": "Can’t recommend it",
+      "body": "One of the Worst shopping app so far. My account has been put on hold after I tried to by just a couple boxes of water. That was apparently very suspicious so I had to upload driver license photo and photo of my credit card!!! Ok, so I did that, I waited almost half of the day and didn’t have chance to complete my order, finally my documents were axepted and account was unfrozen. Ok so I went back to buy some water ok… again. And what do you think? Account has been blocked again and now it’s already 2 days of silence… I sent pictures of the documents again because they asked for it and no result. Customer line says - we can’t help, it’s different department. That is waste of time",
+      "star_rating": 2,
+      "post_created_at": "2026-12-23T12:29:55-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14950178417",
+      "title": "The delivery was incomplete",
+      "body": "The shopper left the food at the wrong address and some animal just eat it when i found it 160$ spend instacart only gave me 4$ refound also everytime i bought eggs half its broken shoppers smoking weed forgetting my pantry on his car and more",
+      "star_rating": 1,
+      "post_created_at": "2026-12-23T11:17:14-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14949801236",
+      "title": "Delivery car broke down!",
+      "body": "This poor ladies vehicle broke down 1 minute from my house. I was able to get where she was and she had gotten help.\n\nUpdate: this is the last time I will ever use instacart. I made order after 5 in the morning.  The app stated that should get if after 9 am nope! I GOT MY STUFF AT 11 am! Ice cream was melted. When i was doing instacart I RESPECTED people’s orders!! You get nothing like that nowadays.",
+      "star_rating": 2,
+      "post_created_at": "2026-12-23T09:20:24-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14949553706",
+      "title": "Canceled",
+      "body": "The driver showed me pictures and said he was on the way and then canceled my order. Last time they delivered with no bags",
+      "star_rating": 1,
+      "post_created_at": "2026-12-23T08:08:19-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14948476588",
+      "title": "Waste of money",
+      "body": "Don't waste your money. Instacart charges endless fees that continue to go up, on top of up charging items. To top it off the delivery personnel NEVER follow simple instructions spelled out your delivery instructions and continuously deliver items in the wrong place in the pouring rain etc.   I wouldnt recommend to anyone",
+      "star_rating": 1,
+      "post_created_at": "2026-12-23T02:37:23-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14948414294",
+      "title": "Check for unwanted Instacart+",
+      "body": "If you install this app, check your account for an Instacart+ membership before you do anything else.\n\nI was charged $99 a year for four years for an Instacart+ membership I did not knowingly sign up to keep. I moved out of the United States in 2022 and have not used Instacart since. In all that time I received no renewal reminder and no receipt by email that I can find. Other subscriptions I hold send a notice before renewing and a receipt afterwards. Without either, the charges were very hard to spot.\n\nI cancelled as soon as I noticed the latest charge and asked for a refund. Support first refused. A supervisor then promised a decision by email within 24 to 48 hours. More than two weeks later I have heard nothing.\n\nThis is not an isolated complaint. In December 2025 Instacart agreed to pay $60 million in consumer refunds to settle Federal Trade Commission allegations that included charging people for Instacart+ without their express informed consent. Instacart denied wrongdoing.\n\nMy advice: after installing, open Account, then Instacart+, and confirm you are not enrolled or on a trial that converts to a paid plan. Check your card statement every year.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-23T02:13:12-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14948294860",
+      "title": "Bad substitutions",
+      "body": "I have to go to Safeway tomorrow & return half the items I ordered as they were arbitrarily substituted.  You dont substitute, as an example, vanilla yogurt for Green Valley Lactose Free Greek yogurt.",
+      "star_rating": 3,
+      "post_created_at": "2026-12-23T01:24:44-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14947346050",
+      "title": "Complete Frustration",
+      "body": "I have used this app many times before, but for whatever reason this evening it has been an absolute disaster. My delivery time was changed by five hours. My delivery charge increased all of a sudden. I tried chatting with an agent for assistance and absolutely nothing came out of it. In fact, the agent assured me that it looks like my order was gonna get delivered by the original delivery time estimate, but considering it’s almost that time, I doubt it.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-22T18:37:07-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14946776763",
+      "title": "Extremely disappointing customer service",
+      "body": "I have been an Instacart+ member since October 2024 and regularly use the service in Sarasota and Los Angeles. I spent nearly an hour trying to resolve two issues with my grocery order. After repeatedly explaining the situation, I was denied a refund, and the supervisor closed the conversation without addressing my membership cancellation request. I pay for convenience and efficiency, not frustration and wasted time. This experience was so disappointing that I canceled my membership and am considering Walmart+ instead.",
+      "star_rating": 2,
+      "post_created_at": "2026-12-22T15:02:05-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14946648454",
+      "title": "Stole from me!",
+      "body": "Instacart stole from me. My account was auto renewed on a card but my membership benefits never kicked in so I renewed them on a different card, but when I discovered my error, they refused to give me a refund even though I paid twice and only got the benefits for it once!",
+      "star_rating": 1,
+      "post_created_at": "2026-12-22T14:14:52-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14943904267",
+      "title": "Incompetent Design",
+      "body": "I can’t believe people rate this app so highly. It has major design flaws: \n\n1. Where’s the icon to check your cart? I’ve never used any other shopping app or company website that doesn’t clearly show your shopping cart, & allow you to check the items in your cart as you shop.\n2. Buttons don’t work - I was trying to order from a local sandwich shop, I chose a sandwich for my spouse, then tried to add one for myself - the button to add my sandwich simply didn’t respond. I closed & reopened the app several times, it wouldn’t work.\n3. Why, when I want to add to my order, I get a button that tells me how much $ I’m supposedly saving instead of showing me the item I want & its’ cost - AND that it’s in my cart! Totally ridiculous. \n4. Prices on restaurant menus are completely different at checkout - a $10 sandwich became $17 at checkout. And what’s w/ a $10 “service fee” on a $35 order (this was Panera Bread)? Who gets THAT money?!\n5. The supposed $15 “Restaurant Credits” are a farce - they don’t exist. I didn’t see any credits on the orders I tried to place tonight.\n6. Customer service phone line is a joke - when they answered, I heard 10-12 seconds of background noise…I said, “Hello” 3-4 times before anyone answered. Of course, she had a foreign accent that was hard to understand, placed me on hold 3 times, then told me she couldn’t help me.\n\nI don’t know how you guys stay in business.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-21T22:57:40-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14942759353",
+      "title": "Horrible Service. Promises made and not kept",
+      "body": "Horrible Service. Promises made and not kept.\n\nMy experience is...Delivery time promised.\n\nMore than 24 hours later \n\nMy order hasn't moved",
+      "star_rating": 1,
+      "post_created_at": "2026-12-21T15:23:19-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14942758565",
+      "title": "Store location and replacement approval",
+      "body": "First, why can’t we see the location of the store we are shopping from? Turns out the store was like 20 minutes from where I needed something delivered but there were two other stores within five minutes. \n\nSecond, I want to approve the replacements. We should have at least 2 minutes to approve a replacement. My shopper picked a bad replacement but because it was the last item on the list, she went straight to checkout mode and then acted like she couldn’t back out.",
+      "star_rating": 3,
+      "post_created_at": "2026-12-21T15:23:00-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14942603668",
+      "title": "Stand for something or fall for anything",
+      "body": "Your recent comments under Tini’s post indicating she in the Queen on Mac n Cheese shows me you don’t truly see it was never about that. Black people have fought so hard to get acknowledged. So many inventions and things we hold dear to our hearts are being erased due to ignorance. I will not continue to support this organization. As you’ve shown you are to ignorant to paying homage and giving credit when necessary.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-21T14:25:54-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14942257235",
+      "title": "Restaurant",
+      "body": "I was going to use my $15 off for the restaurant, but it wasn’t showing up when I checked out and I spent 90 minutes dealing with you people and no one could help me so he lost the order and I will never order through that again very disappointing and very unorganized customer service",
+      "star_rating": 1,
+      "post_created_at": "2026-12-21T12:27:11-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14941980178",
+      "title": "Where are my groceries?",
+      "body": "I have received texts and calls from a woman who does not speak English.  She asked me to text her the address.  I did. She called again saying she doesn’t speak English.  She said there is no such address as 555 Massachusetts.  Instacart keeps sending me messages that my cart is on the way.  I paid extra for quickest delivery and still have no groceries!",
+      "star_rating": 1,
+      "post_created_at": "2026-12-21T11:00:00-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14941893929",
+      "title": "Family matters",
+      "body": "I’ve recently found out you guys don’t really support the black community talking bout some “ queen of Mac & cheese” 🙄",
+      "star_rating": 1,
+      "post_created_at": "2026-12-21T10:33:54-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14941849568",
+      "title": "Ridiculous",
+      "body": "I ordered some candy for plans that I had. It said that it would arrive the night that I ordered it around 9:50-10:50PM the order got delayed 3 times, so now it was too late because there wasn’t any time, so I got a refund and it takes 7-10 business days. Now I don’t have any candy for the plans because of this scamming app. Whenever the add said that you get fast delivery and the only thing you have to pay is a tip and some little service fees, I knew it was too good to be true. I should have trusted my gut.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-21T10:20:46-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14941394506",
+      "title": "Never ready at requested time",
+      "body": "This service was so slick previously. But now it’s never ready when I select a time for order. I’ve had to cancel three orders because I select a time and it gets moved beyond a time that I need the items.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-21T08:10:49-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14940910026",
+      "title": "Customer service needs work",
+      "body": "Your customer service is trash. Can’t get to a human and the whole process is exhausting. Will not be renewing after my issues the last 5 weeks",
+      "star_rating": 1,
+      "post_created_at": "2026-12-21T05:57:12-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14938807861",
+      "title": "Just wow",
+      "body": "I can’t believe that my orders take so long, I might as well go shop it myself and get my annual subscription back for this. I pay for priority and still it takes them forever to find someone. Is this not the reason why this app was made so one wouldn’t have to go out and buy themselves bc they are busy in some which way? It always takes longer than expected after trying to find someone just to shop it. Sometimes it’s just a waste of money to have this as a to go option. It sucks a lot, mostly because it’s slower than a turtle to get my stuff. Deliberately made waiting and bothered.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-20T16:28:43-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14938776242",
+      "title": "What even happened?",
+      "body": "Initially, I loved Instacart. It WAS convenient the first handful of times I used it. Always tipped well, too. Recently, every time I order through them my orders take over 3 hours to show up with less than ten items, with priority shopping, and some items are duplicate (two boxes pasta, Kleenex). Extremely disappointing.",
+      "star_rating": 2,
+      "post_created_at": "2026-12-20T16:16:55-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14938521225",
+      "title": "Do not recommend",
+      "body": "Company has gone downhill. Orders never come on time, sometimes don’t even come the same day. When shoppers forget your items, you get billed anyway and the company denies refunds. Was a long time customer but no more.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-20T14:40:23-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14938184350",
+      "title": "Terrible. My issue was not resolved, and the chat was closed without providing a solution. I still n",
+      "body": "I placed a restaurant order through Instacart, but some of the items were missing. I tried contacting customer support multiple times and couldn’t find a way to report the missing items or get a refund. I ended up Terrible. My issue was not resolved, and the chat was closed without providing a solution. I still need assistance.. Very disappointing customer service.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-20T12:42:23-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14937780339",
+      "title": "Worst Return Policy - do not buy products from Instacart",
+      "body": "I bought a product from Walmart through this platform , firstly I got only 30 days return period instead of 90 days as I bought the product during the thanksgiving holidays, I expected a longer return time so that we will have some time to decide and return the item .\n\nSecondly, for the return I contacted Walmart customer service they saying we do not accept return any product bought from Instacart , talk to Instacart customer service and then I contacted Instacart customer service they saying go to Walmart give the product and get the return slip and again inform Instacart service guy then they process the refund it seems \n\nIt’s a long process , not sure Walmart accept it or not , if they do not I will be in trouble , as I have to go Walmart using uber both ways , it costs around $40 for me , again it’s a loos for me . \n\nSo I requested Instacart arrange a pickup person of my return and start process the refund but they are not agreeing \n\nIt’s a worst process and return services to a customer.\nI would not recommend this platform to anyone . \n\nThanks and apologies if anyone hurts .",
+      "star_rating": 1,
+      "post_created_at": "2026-12-20T10:35:38-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14937465879",
+      "title": "Service fee and delivery fee",
+      "body": "You should not be charged seven dollar service fee and then a eight dollar delivery fee, and then expect to give a tip , do better, greedy corporate",
+      "star_rating": 1,
+      "post_created_at": "2026-12-20T09:04:11-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14936984112",
+      "title": "Pick better drivers",
+      "body": "It’s crucial that Instacart fully vet their drivers. Diff ppl from pics are delivering items and leaving them anyhow and not in front of house door. It’s unacceptable. Instacart is too expensive for this mediocre service",
+      "star_rating": 1,
+      "post_created_at": "2026-12-20T06:49:52-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14936664574",
+      "title": "What a fraud",
+      "body": "For the past few months I’ve been reporting damaged/expire food and submitting pictures to Instacart. I get a “You’ll receive your refund…” message and never see my refund.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-20T05:19:02-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14935201544",
+      "title": "Vacation groceries",
+      "body": "This is the 2nd time I have tried to order my groceries to arrive on the first day of our vacation and both times they have not shown up",
+      "star_rating": 1,
+      "post_created_at": "2026-12-19T20:01:28-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14934809925",
+      "title": "Horrible delivery",
+      "body": "For the last four times that I have ordered groceries even scheduled ahead for a delivery time and each time it is late and I’ve had to cancel and then order from Walmart and get the exact items within 20 minutes. The service of Instacart and Publix is horrible. I don’t know what has happened to it in the last year, but it has gone downhill tremendously so much so that I have Canceled my Instacart membership and I will just order from Walmart.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-19T17:37:12-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14934528650",
+      "title": "Use caution drivers steal from the elderly",
+      "body": "Ordered for my elderly mom driver did not follow directions at all and took a 160.00 dollar order. Instacart did no disciplinary action on the shopper and just gave me a 5.00 credit",
+      "star_rating": 2,
+      "post_created_at": "2026-12-19T15:54:46-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14934227947",
+      "title": "Fraud impersonation safety risk",
+      "body": "Online / Instacart shoppers shop under other people’s names and they use other people’s accounts. Today I saw an Instacart with three iPhones and three account accounts shopping like he was three different people impersonating two other people. They impersonate other people and they work illegally under other people’s names which is impersonation and fraud. So a publicly traded company can have fraudulent shopping going on in their store and allow shoppers to use multiple devices and impersonate other people and work illegally? We will see about that. Complaint has been filed. Consumer Safety Risks. Customers expect the person arriving at their door to match the photo and background-checked identity shown in the app which is not possible when people are being impersonated.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-19T14:02:18-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14934029645",
+      "title": "No refunds for non delivery of restaurant orders",
+      "body": "Last Saturday we ordered from Arepa — which is always phenomenal — & we have extremely clear directions to our address. The driver did not make it to us however, & left a photo of someone else’s front door. I called him. Twice. Was hung up on after the, “This phone call is monitored by Instacart/Uber Eats for quality assurance,” notice both times. Then I chatted with them. And called them. Both times I was told that I was not eligible for a refund. \n\nThey would not explain how having my order *not delivered to me* made me ineligible for a refund. I asked for a manager & was told it would be escalated & I would get an email within 6 hours. 24 hours later? No email. I called again & asked for a manager. Same answer: no refund, not eligible, no explanation. Then *she* hung up on me too. And I’m not rude. \n\nWhen I called back, the gentleman that answered explained that there *are* no managers to be transferred to, so the person who transferred me on the prior call lied to me & the person who acted as a manager lied to me & then hung up on me. Everyone at the Uber Eats arm of Instacart is so classy. But he concurred that no refund would be forthcoming. \n\nOn Monday I got 3 emails from Instacart/Uber Eats stating that they had “concluded their investigation & they could not verify that the order did not arrive at my home, so no refund would be issued.” I offered to send a photo of my front door that they could compare to they photo the driver — the rude driver — posted, but by that time they had *removed* the photo from their website. \n\nI had to make a fraud claim against them with my bank for not completing a service they were paid for/not providing a product they were paid for. This is an absolute 180 from what Instacart was like & what Uber Eats was like before the merge. It’s disgusting. I will not be using their services again.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-19T12:52:50-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14933830514",
+      "title": "Fair Pay for Workers Shouldn’t Be Another Fee for Customers — Goodbye, Instacart!",
+      "body": "Amazon’s recent threat to introduce a $5 delivery fee made me realize that Instacart has already been adding a similar regulatory fee to my purchases.\nI find it absurd that large corporations shift the cost of fairly compensating their workers onto customers, as if providing fair pay were an expense they could not afford to absorb. Customers already pay service fees, delivery charges, memberships, and tips.\nAs a result, I have decided to stop using Instacart and take my business elsewhere. I support fair compensation for workers, but I strongly disagree with corporations making customers directly responsible for it through additional surcharges. Fair compensation should be part of a sustainable business model, not another penalty imposed on customers.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-19T11:46:50-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14933664511",
+      "title": "The drivers are terrible",
+      "body": "Every time I use this service to get anything delivered to me the drivers are lost , sitting in odd locations , and the arrival times are never accurate it ends up increasing 15-30 minutes due to the incompetence of the drivers. And even paying extra for sooner delivery is a waste. I’m actively searching for a better service",
+      "star_rating": 1,
+      "post_created_at": "2026-12-19T10:54:42-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14933200839",
+      "title": "Wrong item",
+      "body": "On a previous order, I received a wrong item and have yet to hear back from Instacart. It’s a $106 error that I have to now absorb. Would appreciate a response.",
+      "star_rating": 2,
+      "post_created_at": "2026-12-19T08:40:54-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14929514142",
+      "title": "Ridiculous",
+      "body": "Been using this service for a while now. Always average about 30-50 items. Never has an issue before. Today I had 52 items in cart all basic grocery items. When I went to checkout it would not let me and told me to delete 372lbs of items out of my cart. My entire cart didn’t even weigh that much I bet. I deleted numerous items including larger heavy items like water and drinks and it still said the same this time 200 something pounds. I called customer support and they were absolutely no help at all saying I needed to put items in multiple carts and create a separate order. If this continues I will no longer use this service. Absolutely ridiculous.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-18T11:20:12-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14929370132",
+      "title": "Fees",
+      "body": "I find the fees from Aldi getting extreme.  I like Aldi products, but I can shop at Publix much cheaper now. This will probably be my last Aldi order.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-18T10:33:55-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14928992692",
+      "title": "Double Charges",
+      "body": "I have been an Instacart+ member for years now and still periodically I will get double charged on my $100+ orders. Both show up as pending but it will take days for the charge to fall through after delivery. I’m getting really sick of it and they need to fix this problem.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-18T08:40:06-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14928966440",
+      "title": "Wrong items",
+      "body": "Ask for a pack of carrots just brought one and did not order cabbage I ordered celery and shopper grabbed cabbage very dissapointed please refund me my money!!",
+      "star_rating": 1,
+      "post_created_at": "2026-12-18T08:32:34-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14928628707",
+      "title": "Confusing",
+      "body": "I can’t figure out how to use my HSA Card. It gave me the suggestion to add it, then the app would let me select it.",
+      "star_rating": 2,
+      "post_created_at": "2026-12-18T06:58:11-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14926777332",
+      "title": "Bad accountability",
+      "body": "Shopper put 4lbs of lobster tail instead of 13oz for four tails and I got overcharged. Crazy, never using instacart again.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-17T19:26:09-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14926353667",
+      "title": "Bad customer service.",
+      "body": "I received a wrong item and they were unable to  issue me a refund or a credit for the item given the evidence provided. Not a good customer service and hence why will be cancelling my membership. I should not be giving this one star even cause not deserving.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-17T16:44:31-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14925934832",
+      "title": "They followed Amazon’s lead in demonizing NYC laws and added 6$ charge for each purchase to scare us",
+      "body": "We are not scared, we just now know that you don’t care about your drivers and you don’t want to offer them the perks they deserve just so that your corporate CEO can have an outrageous salary because he met the quarter quotas.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-17T14:06:48-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14925733325",
+      "title": "What’s up with the delays?",
+      "body": "So I’m a huge fan of this service but recently they have been delaying my order that I ordered in the morning until like around six in the afternoon how do they know I have that much time in my schedule?",
+      "star_rating": 2,
+      "post_created_at": "2026-12-17T12:53:58-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14925516831",
+      "title": "Not optimize for iPhone duo",
+      "body": "This is a heavily used app, and I’m not sure why it wasn’t one of the first applications that was not optimized for the iPhone duo. It is very difficult to use with the black bars, whether the screen is open or close. I expect a lot more from Instacart",
+      "star_rating": 2,
+      "post_created_at": "2026-12-17T11:39:45-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14925457505",
+      "title": "HORRIBLE HORRIBLE HORRIBLE",
+      "body": "Placed a very large order for a very important event, I was not present when the delivery arrived, teammates received it, only 1/3 of the order was shipped, I was never notified. No one called me. Nothing ever alerted me. No options were ever given to me. A gigantic short fall for a major event and this company just decides to deliver less than 2/3 of the order and then just say nothing that’s OK. Completely ridiculously unacceptable I’m furious.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-17T11:20:03-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14925404004",
+      "title": "Not as good as they once were",
+      "body": "I’ve used Instacart since they first started (in Houston) and had some excellent shoppers. No more these days. The shoppers don’t care about customers and neither does the company. Can no longer communicate with Instacart by email or phone and when the shopper makes a mistake, they could care less.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-17T11:02:22-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14924983503",
+      "title": "System down???",
+      "body": "So I have to reorder. How do I know it’s back up? Not to mention I will now have two holds on my account!",
+      "star_rating": 1,
+      "post_created_at": "2026-12-17T08:52:35-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14924405257",
+      "title": "Tips",
+      "body": "Customers should not be allowed to adjust tips after the order is complete. That seems slightly unfair to the shopper.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-17T06:07:55-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14924274111",
+      "title": "Please Update for iPhone Duo",
+      "body": "Have been an Instacart customer for over a decade. Please update the app for iPhone Duo. It’s a pain using in a compatibility view.",
+      "star_rating": 2,
+      "post_created_at": "2026-12-17T05:30:43-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14923586007",
+      "title": "Theft",
+      "body": "If the store is closed or the items are out of stock it will take them up to TEN DAYS to return YOUR MONEY.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-17T01:38:17-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14923301538",
+      "title": "Terrible",
+      "body": "Do not Order from them because you're you'll be waiting hours hours and hours for your stuff and it will not show up and then tell you that there's nothing that you can do with that no shopper has chosen your order yet a few waited six hours for your order to come and you've been having to feed animals and children cell advise you do not order from this company and then after you put the order in they won't answer the phone to cancel the order",
+      "star_rating": 1,
+      "post_created_at": "2026-12-16T23:37:27-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14922485027",
+      "title": "Fraudulent drivers & incorrect items. No help from IC",
+      "body": "Imagine my surprise when the pictured female shopper was not exactly the person who showed up at my door. This one was male, larger, darker, and angrier. Wouldn’t lower his voice when I asked him to. Rude, condescending and extremely intimidating.\nPurchased substitutions, I did not authorize and bought them even when I explicitly told him not to.\nNo help from Instacart, naturally. I think they actually support the profiles that are bought and sold on the dark web. They have no problem with other people showing up at your door as long as they’re turning a profit.\n\nYou have a choice. Just say no to Instacart.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-16T17:55:29-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14922378113",
+      "title": "Unfair business practice.",
+      "body": "Terrible Customer Support – A Multibillion-Dollar Company That Makes Resolving Issues Nearly Impossible\n\nI placed an Uber Eats order through Instacart and explicitly instructed the restaurant not to cut or slice my pizza and Italian cheese bread. Despite my clear instructions, both items arrived cut.\n\nWhat followed was even more frustrating than the order itself. I repeatedly attempted to contact a live customer service representative through the Instacart app and by phone, but without success.\n\nThe app’s customer support interface is poorly designed, unnecessarily complicated, and makes reaching a human representative extremely difficult.\n\nI then emailed both Instacart’s customer support and legal departments. Customer support responded that its email address was not monitored, while the legal department responded that it would neither process nor forward complaints concerning orders, refunds, memberships, or account issues. Both redirected me to the same ineffective support system.\n\nHow can a multibillion-dollar company collect customers’ payments but fail to provide an accessible and effective mechanism for resolving legitimate complaints?\n\nThe issue is no longer about a pizza or cheese bread. It is about accountability, transparency, customer service, and consumer rights. Customers should not have to chase a company across multiple channels just to resolve a simple order issue.\n\nAs a paying Instacart+ member, I find this experience completely unacceptable. I intend to cancel my membership, dispute the charge, and take my business elsewhere.\n\nInstacart makes collecting payments effortless but resolving customer complaints unnecessarily difficult. This experience raises serious concerns about its business practices.\n\nI would not recommend Instacart to anyone who values reliable customer service and accountability.\n\n0 stars",
+      "star_rating": 1,
+      "post_created_at": "2026-12-16T17:15:32-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14922153439",
+      "title": "Worst customer service",
+      "body": "Repeatedly the worst customer I’ve ever experienced. Charged me a $15 cancellation fee for something I didn’t cancel and makes you jump through hoops to get it refunded.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-16T15:51:52-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14921839678",
+      "title": "Will not change to the right store",
+      "body": "I may have used Instacart years ago and the d*mn thing will NOT let me change my store for pick-up. I’m some 25 miles from the store I used to use and within spitting distance of another one but it keeps sending me back to the other one. I have specific reasons for needing Pick-up instead of going in and shopping but I don’t think I can use this store. I first used my home address, thinking the system could figure out the store I was choosing. Then I grabbed another address from behind the store and nope. Still sending me back north. I’m in a motorhome in a nearby parking lot but I can’t enter that as my address. I’m going to have to switch services or shop the Target next door.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-16T13:54:03-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14918084115",
+      "title": "Flagrant Disrespect and Gasslighting",
+      "body": "I am very upset over a low cost order that was messed up. I’m mad because the money - it’s the principle. And I was hung up on 4 times, no one called back and the issue was never resolved.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-15T16:38:52-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14917994048",
+      "title": "If something should ever go wrong they don’t care at all about their customers.",
+      "body": "Placed an order at noon that was supposed to be delivered by 3pm. It’s 6pm and my order has been assigned twice and then dropped both times. They can’t tell me why. Can’t tell me if it will get assigned at all tonight. If I cancel I lose my coupons. And they said all they can do is give me a $5 credit and I just have to keep waiting if I don’t want to cancel. This is after my last order a couple weeks ago was completely shopped and then canceled because they just drove past my house and didn’t deliver. They refunded my order of course but only offered a $5 credit for the inconvenience that time as well. Starting to think I should just delete Instacart all together and stop trying. Their customer service really doesn’t care.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-15T16:06:06-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14917657950",
+      "title": "THEY CHARGE YOU EXTRA AFTER YOU CHECK OUT.",
+      "body": "TERRIBLE CUSTOMER SERVICE. THEY CHARGE YOU EXTRA AFTER YOU CHECK OUT. I chatted with 2 people trying to get refunded the extra 7.99 I was charged THAT WAS NOT LISTED AT CHECKOUT WHEN I PAID, customer service take FOREVER to respond in the chat and one will tell you something and the next will say the complete opposite. DONT WAIST YOUR MONEY ON INSTACART, THEY SUCK!",
+      "star_rating": 1,
+      "post_created_at": "2026-12-15T14:01:08-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14917557587",
+      "title": "Webster city area",
+      "body": "Takes hours to get a shopper if you even get one and they reschedule and reschedule until it’s pointless and you end up cancelling. Place order first thing in morning and still nothing at 7pm no shopper assigned or delivery of your orders. I’ve tried for the last 3 days and same outcome all 3 days.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-15T13:25:21-07:00"
+    },
+    {
+      "source_id": "appstore_545599256_14917430239",
+      "title": "Making it worse and harder while taking more money.",
+      "body": "Where did the lists go? Instead of making the consumers life easier seeing which stores had the groceries needed.. you’re making it harder. Was a great concept/ app. Unfortunately not one for the people as the ones who matter most.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-15T12:41:25-07:00"
+    }
+  ],
+  "to_label": [
+    "appstore_545599256_14969871602",
+    "appstore_545599256_14969057376",
+    "appstore_545599256_14966616975",
+    "appstore_545599256_14966225145",
+    "appstore_545599256_14965854859",
+    "appstore_545599256_14962747850",
+    "appstore_545599256_14961413867",
+    "appstore_545599256_14955006245",
+    "appstore_545599256_14952922503",
+    "appstore_545599256_14949801236",
+    "appstore_545599256_14948414294",
+    "appstore_545599256_14940910026",
+    "appstore_545599256_14935201544",
+    "appstore_545599256_14934227947",
+    "appstore_545599256_14933664511",
+    "appstore_545599256_14929514142",
+    "appstore_545599256_14924274111",
+    "appstore_545599256_14923586007"
+  ]
+}

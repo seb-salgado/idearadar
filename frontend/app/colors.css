@@ -1,0 +1,123 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Color tokens
+
+   Two layers, the way shadcn and most design systems set it up:
+
+   1. Primitives: Tailwind's own palette (--color-blue-500 …), referenced,
+      never copied. A hue's steps run 50 (lightest) to 950 (darkest).
+   2. Semantic tokens: what a component reads. A component never names a
+      primitive or a hex value; it asks for --topic-bug or --chart-1, and
+      light and dark each pick the right step.
+
+   Tags: the four potential colors are here, each with its own fill and text.
+   Any other <Badge> color tints its own hue over the surface behind it.
+
+   Chart colors are the exception to layer 1: they're the dataviz skill's
+   validated palette as hex, because a categorical palette is only safe in
+   the order and steps it was checked in. Re-check any change with the
+   skill's validator (scripts/validate_palette.js) before shipping it.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Charts: categorical ───────────────────────────────────────────────
+     For identity: one color per thing (a series). Assign in
+     this order and never cycle it; past 8, fold the rest into "Other".
+     Passes colorblind separation for adjacent pairs in both modes (worst
+     ΔE 9.1 light / 8.4 dark). Slots 3–5 sit under 3:1 on white, so a chart
+     using them labels its marks. */
+  --chart-1: #2a78d6; /* blue */
+  --chart-2: #eb6834; /* orange */
+  --chart-3: #1baf7a; /* aqua */
+  --chart-4: #eda100; /* yellow */
+  --chart-5: #e87ba4; /* magenta */
+  --chart-6: #008300; /* green */
+  --chart-7: #6250d6; /* violet */
+  --chart-8: #e34948; /* red */
+
+  /* ── Charts: sequential ────────────────────────────────────────────────
+     For magnitude: one hue, light to dark. Also the steps a single-series
+     chart draws from. The same in both modes; each mode picks its steps. */
+  --chart-seq-100: #cde2fb;
+  --chart-seq-150: #b7d3f6;
+  --chart-seq-200: #9ec5f4;
+  --chart-seq-250: #86b6ef;
+  --chart-seq-300: #6da7ec;
+  --chart-seq-350: #5598e7;
+  --chart-seq-400: #3987e5;
+  --chart-seq-450: #2a78d6;
+  --chart-seq-500: #256abf;
+  --chart-seq-550: #1c5cab;
+  --chart-seq-600: #184f95;
+  --chart-seq-650: #104281;
+  --chart-seq-700: #0d366b;
+
+  /* ── Charts: review topics ─────────────────────────────────────────────
+     The Insights tab's own five, by meaning: a topic is the same color in every
+     app and loop. Unmet needs share the green of a High tag, since both
+     mean opportunity; the others use no tag's color. Checked stacked in this
+     order, in both modes, so keep it. */
+  --topic-keep: #0fa05c;
+  --topic-bug: #f26a90;
+  --topic-pricing: #7758da;
+  --topic-support: #43cae7;
+  --topic-other: #cacaca;
+
+  /* The stars of a review. Not a topic. */
+  --star: #e3ac38;
+
+  /* ── Tags: potential ───────────────────────────────────────────────────
+     One color per level: blue is Very High, green High, amber Medium, clay
+     Low. Very Low is <Badge>'s gray. The text is the same hue, at least
+     5.6:1 on its fill in both modes. */
+  --tag-green: #b1efc6;
+  --tag-green-text: #00582c;
+  --tag-blue: #d0eaff;
+  --tag-blue-text: #1c508d;
+  --tag-amber: #ffe9a9;
+  --tag-amber-text: #754b00;
+  --tag-clay: #fee2dd;
+  --tag-clay-text: #8d453b;
+
+  /* Chart gridlines and the darker baseline. Mixed against surface-2, the
+     page the charts sit on. */
+  --chart-track: color-mix(in oklab, var(--foreground) 7%, var(--surface-2));
+  --chart-grid: color-mix(in oklab, var(--foreground) 15%, var(--surface-2));
+
+  /* ── Status ────────────────────────────────────────────────────────────
+     Reserved for state (good / warning / serious / critical), never used as
+     a chart series, and always shown with an icon or a label. Same in both
+     modes. */
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+}
+
+.dark {
+  /* The same eight hues, stepped for a dark surface, not a separate palette. */
+  --chart-1: #3987e5;
+  --chart-2: #d95926;
+  --chart-3: #199e70;
+  --chart-4: #c98500;
+  --chart-5: #d55181;
+  --chart-6: #008300;
+  --chart-7: #9085e9;
+  --chart-8: #e66767;
+
+  --topic-keep: #46da89;
+  --topic-bug: #e8477c;
+  --topic-pricing: #886bee;
+  --topic-support: #54d8f4;
+  --topic-other: #636363;
+
+  --star: #c98500;
+
+  --tag-green: #07502c;
+  --tag-green-text: #69f8a5;
+  --tag-blue: #17396b;
+  --tag-blue-text: #93c7ff;
+  --tag-amber: #523c01;
+  --tag-amber-text: #fed252;
+  --tag-clay: #492923;
+  --tag-clay-text: #e9a397;
+}

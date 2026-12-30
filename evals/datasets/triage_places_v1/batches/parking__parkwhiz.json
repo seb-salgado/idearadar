@@ -1,0 +1,492 @@
+{
+  "id": "parking__parkwhiz",
+  "split": "dev",
+  "loop_name": "Parking",
+  "app_name": "ParkWhiz",
+  "category": "Parking",
+  "app_id": "595743376",
+  "reviews": [
+    {
+      "source_id": "appstore_595743376_14949404506",
+      "title": "Don’t bet on it",
+      "body": "Think a reservation guarantees you a spot? Not hardly. I have twice pulled into a garage in NYC to be told it was full and they would not honor the prepaid reservation. the second time I had no response from ParkWhiz and had to dispute the charge with my credit card company.",
+      "star_rating": 2,
+      "post_created_at": "2026-12-23T07:26:07-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14944949570",
+      "title": "Didn’t work and no refund",
+      "body": "The pass didn’t work, and I had to pay at the garage which was about 15 more dollars.  Support sucks, no refunds and no explanation why or even a confirmation they got my request.  Avoid this app!!",
+      "star_rating": 3,
+      "post_created_at": "2026-12-22T05:33:39-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14937404566",
+      "title": "Scam",
+      "body": "This app is a scam. Prepaid for parking and then when we arrived at the garage they refused the pass and reservation claiming their system is not connected to ParkWhiz. Luckily found parking nearby but am still out what I prepaid for the first garage. What a waste of time and money.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-20T08:46:51-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14930032728",
+      "title": "Terrible company & service",
+      "body": "Downloaded app to help family member pay parking. No customer service answer at 2 pm pst when they close at 11 pm CMT. App only offers on site RQ scanners and won’t allow extension over app unless physically at site. Claim they won’t sell your personal information on app download screen but have to sign waiver once downloaded NOT to sell personal information. General scam and deceptive services. User beware",
+      "star_rating": 1,
+      "post_created_at": "2026-12-18T14:20:32-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14909447842",
+      "title": "Parking grifters",
+      "body": "This company sells parking they cannot honor and will not respond to refund requests they have a solid 1 star rating on google reviews.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-13T13:40:06-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14906237355",
+      "title": "Deceptive and downright dangerous",
+      "body": "TL;DR ParkWhiz sent us to an unlit, unsecured, surface lot more than a mile away, even though the event arena has covered, lit parking with security 100 yards away.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-12T19:37:24-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14897374818",
+      "title": "Poor App and Service",
+      "body": "Purchased parking, but the garage didn’t have a way to scan the QR code.  The attendant could not help so I had to pay a second time to park.  Submitted a refund request with a picture of my receipt.  They say refunds will be addressed in 7-10 days.  It is now over a month and there there hasn’t been any communication from ParkWhiz and no refund.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-10T15:49:33-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14884349895",
+      "title": "Can’t easily retrieve receipts if at all",
+      "body": "It doesn’t work.  I pay for the exact spot get a ticket from a third party and can’t contact ANYONE to fix it.  \n\nAt least ParkMobile allows easy pull-up of the receipt",
+      "star_rating": 1,
+      "post_created_at": "2026-12-07T10:51:25-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14864801364",
+      "title": "Abysmal customer service",
+      "body": "Submitted a claim for a refund after my parking pass was rejected at the garage and heard back from customer service TWO MONTHS later. Total waste of time and will not be using this app again.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-02T19:52:59-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14862261395",
+      "title": "Does not open university’s parking gate",
+      "body": "I’ve tried to use this multiple times to open my school’s parking gate. They advertise it like crazy. I’ve allowed Bluetooth permissions and stop at the gate, but both the Bluetooth and generated QR code has failed me multiple times. Would not recommend, and slows down traffic behind you.",
+      "star_rating": 1,
+      "post_created_at": "2026-12-02T06:21:57-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14852431030",
+      "title": "Terrible",
+      "body": "Stole $23.99 every time I would go to WORK just because I signed up for this app at a DIFFERENT GARAGE! Didn’t realize until now and now I have to deal with disputing all these $23.99 charges!",
+      "star_rating": 1,
+      "post_created_at": "2026-11-29T22:00:03-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14850992484",
+      "title": "Can’t get out with codes",
+      "body": "This was great getting in, getting out was hell. When you scan barcode kicks to Apple Pay. Multiple attempts, lost a bunch of time and had to beg attendants for help.",
+      "star_rating": 1,
+      "post_created_at": "2026-11-29T13:02:31-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14836941561",
+      "title": "Convenient but adds 10-15% cost to cash option at the site.",
+      "body": "It’s convenient but the markup is getting old. It’s not a discount and as a half season ticket holder we’ll probably migrate back to cash. For our games using its adds about $5-$7 more than cash at lot cost.",
+      "star_rating": 3,
+      "post_created_at": "2026-11-26T06:16:13-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14804730615",
+      "title": "Horrible service",
+      "body": "Underground parking unsafe and no guiding signs. Wasted my $18, wasn’t able to find the imaginary parking lot they reserved the spot for me. No way to ask for money back.",
+      "star_rating": 1,
+      "post_created_at": "2026-11-18T05:03:41-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14796086208",
+      "title": "Dirty business practices",
+      "body": "Bought a parking pass for $8.79 thru ticketmaster. QR code from app wouldn’t work to get in parking garage but worked with my phone number. Leaving the parking garage, the QR code wouldn’t work again and neither would my phone number. Forced me to buy another $7.00 pass to leave. Company ignored requests for a refund.",
+      "star_rating": 1,
+      "post_created_at": "2026-11-15T18:53:24-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14785457172",
+      "title": "Poor customer service",
+      "body": "I was charged $45 (hourly pricing) at the parking garage because when I booked through ParkWhiz, there was no cancellation option and I had 24 minutes to park as soon as I made the reservation. Because I was parking in NYC and of course there was traffic and I was late, my entire purchase amount was voided and I was instead charged hourly parking. I had no option BUT to park there though because of course now I can’t cancel. I hate getting stuck into doing something because of apps like this. Next time, won’t use an app. They charge service fees on top of the parking anyway so you’re paying MORE by booking through them. I’ve used this app multiple times and this is the last.",
+      "star_rating": 1,
+      "post_created_at": "2026-11-13T05:55:29-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14777523774",
+      "title": "Do not use!",
+      "body": "I ended up paying more than 4 times the rate I would have gotten if I just drove up. They made it impossible to lodge a complaint, and when they finally processed the complaint with receipt and photos of the advertised drive up rate they wouldn’t reimburse the difference.",
+      "star_rating": 1,
+      "post_created_at": "2026-11-11T05:56:44-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14770416920",
+      "title": "Steal Your Money",
+      "body": "If the parking garage is full you can’t get a refund. The app won’t let you cancel and their support line is robots. Disputed it with my credit card company. What a scam.",
+      "star_rating": 1,
+      "post_created_at": "2026-11-09T09:32:35-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14769896486",
+      "title": "Make the QR code larger!",
+      "body": "App is somewhat difficult to use. QE code is tiny and you have to get your phone right up to the scanner, and Bluetooth option to open gates is laggy, sometimes takes 20-30 seconds and sometimes fails.",
+      "star_rating": 2,
+      "post_created_at": "2026-11-09T06:51:37-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14764092242",
+      "title": "Lot was closed (under construction)",
+      "body": "Booked a parking spot the night before. When I arrived at the lot it was fenced off and clearly had been under construction for a while and hadn’t been available to park in for quite some time. Had to pay to park elsewhere. Called customer service and after 27 minutes on the phone they promised to issue a refund. We’ll see.",
+      "star_rating": 1,
+      "post_created_at": "2026-11-07T19:09:46-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14755132965",
+      "title": "ALERT: tries to  UPCHARGE you.",
+      "body": "Generally very useful for finding competitive parking prices. I have had the repeated experience that if you try to re-book at a garage in the app, it assumes you are leaving the next day. When you correct the checkout time, it automatically resets your check-in time to right now, so that you will not have the opportunity to cancel it if it is not needed. If you re-edit your arrival time it automatically edits your departure time until tomorrow.",
+      "star_rating": 2,
+      "post_created_at": "2026-11-05T13:12:33-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14742836228",
+      "title": "Watch out for overstays!",
+      "body": "I was angered that, when I exited the parking garage approximately 10 minutes later than the reservation end time of midnight, I was charged an “overstay fee” of $25.  I originally paid $17 for a 7-hour parking stay thru ParkWhiz but to be hit with this egregious overstay fee was insulting.  I should also say that the lot was nearly empty at midnight when I left and there was ZERO demand for parking at that time.  This was just robbery!",
+      "star_rating": 2,
+      "post_created_at": "2026-11-02T10:58:01-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14727209923",
+      "title": "Proceed with caution",
+      "body": "In theory this app is a great idea. However in my case the lot we had pre paid for was filled by the time we arrived. After nearly 2 weeks and multiple attempts I was able to get a refund but that process was hectic and slow. I will avoid using this service in the future.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-29T14:33:39-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14721713628",
+      "title": "Not for Sacramento",
+      "body": "Twice now I have paid for parking passes that are unable to be used and have to pay for parking again anyway. When you ask for a refund they just ignore you. Save yourself some time and use something else or just pay for parking onsite. Really wanted to like this app because I like to plan ahead and pay for parking ahead of time. But this just makes something simple x10 more complicated.\n\nUPDATE: I sent a second follow up so we’ll see if it actually gets resolved now.\n\nUPDATE2: Still no response. Not surprised. Would give zero stars if it was possible. Such a waste of time.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-28T06:28:51-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14703485730",
+      "title": "The App sucks",
+      "body": "The web version functions properly, but the App is awful. I can add a tag to the web, but I get errors on the App, and the vehicle I added via the web doesn’t show on the App. The keyboard doesn’t minimize when you search so you can’t see anything.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-23T18:26:01-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14695381317",
+      "title": "Reservation not honored.",
+      "body": "I had a reservation for this morning at the iPark garage on 15 E 83rd St NYC. When I arrived, the attendant refused to even look at my confirmed & prepaid reservation. He said the garage was full and ParkWhiz has no knowledge of the parking availability when it booked my reservation.  I had to drive around looking for a garage that would take me and was a half hour late for my appointment. I wrote to the ParkWhiz customer service to request a refund and have received no reply. I tried the app and it failed miserably.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-21T18:14:19-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14683643669",
+      "title": "DO NOT RESERVE a spot ahead of time",
+      "body": "I reserved a parking spot ahead of time, but the lot was full when I arrived. I had to find parking somewhere else and we were very late for the event. Super frustrating. Then attempting to get a refund is additional wasted time.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-18T17:46:41-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14674389926",
+      "title": "Terrible experience! Avoid parkwhiz!",
+      "body": "I purchased parking from 7 PM to 7 AM, only to return at 11 PM and discover the entire parking facility was locked down, with my car trapped inside! There was no customer service available, no emergency contact, and absolutely no way to retrieve my vehicle.\n\nThis completely disrupted my night and caused a major inconvenience. To make matters worse, when I contacted Parkwhiz the following day, they refused to issue a refund despite the circumstances.\n\nHow can a company sell overnight parking and then lock customers out of their vehicles? Completely unacceptable business practices and terrible customer service.\n\nI strongly recommend avoiding Parkways. Save yourself the frustration and park somewhere else!",
+      "star_rating": 1,
+      "post_created_at": "2026-10-16T11:04:03-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14667931356",
+      "title": "Unnecessarily Rigid Payment System, Login Hurdles, & Outdated Logic",
+      "body": "I am giving ParkWhiz two stars because while the premise of convenient parking is great, the app's rigid payment mechanisms caused an incredibly frustrating experience that ultimately cost me an $85 parking ticket for a $5 parking spot.\nThe core issue is the inflexible payment flow and QR code requirement. I actually scanned the QR code at the site, but because I was in a rush to catch my train and ran into a struggle trying to log into the correct account, I ended up boarding the train before the transaction went through.\nOnce on the train, I tried to complete the payment. While you can search for and locate the specific lot (like site WF20) directly in the app, it strictly prohibits you from selecting it to pay remotely. Instead, the app forces you to scan the physical QR code on-site all over again.\nIn the digital age we live in, being able to select a lot and complete a remote payment should be a common-sense feature. If someone steps away to catch a train or commute to work and tries to finalize payment shortly after, they shouldn't be completely out of luck. Even though I scanned the code initially, actively searched for the location in the app, and genuinely wanted to pay, the system blocked me from doing so simply because I wasn't standing right in front of the physical sign.\nBottom Line for Developers:\nUsers who genuinely want to pay should not be locked out by rigid software design. Please bring the app up to speed with modern digital expectations by enabling remote payments directly through the app search feature rather than requiring a live physical QR scan for every transaction.",
+      "star_rating": 2,
+      "post_created_at": "2026-10-14T19:59:21-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14666376184",
+      "title": "They charge you on garage already closed and never refund",
+      "body": "They don’t have most updated garage information. I was charged for a garage already closed, paid the $30 fee, only drove there to find it’s closed and there’s consecutive going on. Getting refund is impossible. They don’t have a person you can talk to, they gave only a g form for you to submit refund requests, and after sending all evidence, they just kept dragging on asking more proof and never refund.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-14T10:19:44-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14665427952",
+      "title": "No customer service",
+      "body": "This app allowed me to book a spot at the Metropolitan Museum of Art in New York for last Friday, but the lot was full when I arrived. I filed for a refund following the procedure described in the app. Nearly a week later, they have not even acknowledged my request. I’ll stick with SpotHero moving forward.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-14T05:39:18-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14659302974",
+      "title": "Unrecognized reservation",
+      "body": "I made a reservation with parkwhiz at a parking garage I’ve parked before with a reservation through SpotHero. With SpotHero the garage immediately recognized my reservation with my license plate and sent a text message acknowledging I’ve paid in advance. With Parkwhiz however, I was sent a text message shortly after parking my car and walking out the garage stating I need to pay for my parking spot to avoid penalties. I paid twice for the same parking spot. I reached out to parkwhiz support and was directed to fill out a Google form but haven’t heard back. Never have had this issue with SpotHero.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-12T14:15:13-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14636848548",
+      "title": "Cross your fingers",
+      "body": "Will the machine accept your barcode — that’s the roulette you play using this app. If there’s no attendant, expect to pay a 2nd time, often way higher than what you agree to with parkwhiz. They then make you fill out a claim for and wait two weeks for a refund on their original charge, not the price you actually paid after the app failed.\n\nNo one should play roulette with them.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-06T21:27:21-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14621090437",
+      "title": "Bad Experience",
+      "body": "Paid $58 for a parking pass at the cowboys game. When I arrived the QR code didn’t work and I had to buy a new pass for $65. Requested a refund and received no response. Had to contact my bank for a refund. Terrible app and customer service.",
+      "star_rating": 1,
+      "post_created_at": "2026-10-02T19:23:05-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14601063995",
+      "title": "Do not use in Chicago!",
+      "body": "This app ended up being useless in Chicago. We were unable to locate an actual lot that matched the address, descriptions and pictures of the first place we booked. The picture shows street parking that is all reserved parking; the description made no sense regarding location but it emphasized a surface lot, the address actually does not exist. We are awaiting a refund for that one. We then found a parking garage nearby and used ParkWhiz to pay for a spot in the structure. However, upon exit, it did not recognize our license plate (provided on ParkWhiz) and we had to pay again to exit. This app was useless for us and cost us more money overall. Don’t use in Chicago. Awaiting a refund on this purchase now too",
+      "star_rating": 1,
+      "post_created_at": "2026-09-27T14:18:19-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14598254700",
+      "title": "No Support",
+      "body": "First time using the app. I selected an attended lot near the venue. I arrived at the designated lot and there was no attendant to verify my booking. There were several signs indicating it was a private lot and violators would be towed. I called the ParkWhiz number to request assistance but there are no live agents to speak with. I ended up leaving a note in my car with my reservation number and my phone #. Fortunately my car wasn't towed or booted, but this was not a good first experience.",
+      "star_rating": 1,
+      "post_created_at": "2026-09-26T22:08:07-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14596792480",
+      "title": "Wrong address",
+      "body": "I used this app to reserve parking in Detroit. The address on the reservation is incorrect- the garage and address are wrong causing me to pay twice.",
+      "star_rating": 1,
+      "post_created_at": "2026-09-26T12:23:38-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14593957512",
+      "title": "Good For Nothing",
+      "body": "Showed up to park and the garage was CLOSED! And it looks like it had been closed for a while not just that day. Had to scramble to find parking and paid an exorbitant amount for last minute parking. Almost missed my event. Have been trying to get a refund for weeks. I have pictures of everything. Absolutely do not use this app.",
+      "star_rating": 1,
+      "post_created_at": "2026-09-25T19:37:46-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14585535424",
+      "title": "Have to log in every time you close it",
+      "body": "Every time you want to use this app it makes you log in, using an email and a text pin. Stop with the stupidity.",
+      "star_rating": 1,
+      "post_created_at": "2026-09-23T14:57:59-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14578084284",
+      "title": "Extra charge",
+      "body": "I was charged extra upon leaving the lot. The ticket on the app said to leave within 3 hours after the event, which I left right after. I was still charged an extra $15 and $27 on two separate occasions because of this.",
+      "star_rating": 2,
+      "post_created_at": "2026-09-21T16:55:38-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14570164864",
+      "title": "Boooo",
+      "body": "I hope the developers of this app always burn their toast and stub their toes on the way out of the house. Can’t reset your password and it refused to connect with StubHub to show my parking pass to resell it.",
+      "star_rating": 1,
+      "post_created_at": "2026-09-19T16:29:18-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14499916779",
+      "title": "You'll get trapped in garages",
+      "body": "Booked covered parking at Denver airport. The QR code worked on entry and then threw “Invalid Scan. Not in system or active.” on the way out. The lot staff had never heard of ParkWhiz and couldn’t find my pass by pass ID, plate, or anything else. No human on the support line. The chat bot’s answer was to pay the lot again and file for a refund.\n\nSo I paid $92.40 on top of the $60 I’d already given ParkWhiz, just to get my car out. Now I’m chasing a reimbursement for a service I already paid for.\n\nAn app that sells you a pass the lot can’t verify isn’t saving you anything. It’s a coin flip with your car on the other side of the gate.",
+      "star_rating": 1,
+      "post_created_at": "2026-09-01T18:02:04-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14483593299",
+      "title": "Nightmare",
+      "body": "Bait & Switch alert.  You will pay for one thing and receive another.  A different lot.  Wrong location.  You.  Will. Be. Screwed.  ZERO customer support.",
+      "star_rating": 1,
+      "post_created_at": "2026-08-28T14:43:02-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14479240503",
+      "title": "Don’t Bother",
+      "body": "The discounts are generally minimal over just parking without using ParkWhiz, the pre-payment is honored by the parking operator only about 50% of the time and it takes 1.5 months to get a refund. Don’t waste your time or money.",
+      "star_rating": 1,
+      "post_created_at": "2026-08-27T11:56:50-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14460993371",
+      "title": "DO NOT USE THIS APP",
+      "body": "They do not make it clear on where to find the parking spot once you pay.  If you go to the wrong spot and end up getting charged twice what you paid ParkWhiz, their customer service cannot help you rectify the price discrepancy.  Their customer service is fraudulent.",
+      "star_rating": 1,
+      "post_created_at": "2026-08-22T19:51:43-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14455798114",
+      "title": "Houston TX",
+      "body": "Reserved & paid a spot downtown through the app with Apple Pay. Everything submitted. About a month later, received a ticket through mail to pay",
+      "star_rating": 1,
+      "post_created_at": "2026-08-21T11:22:07-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14452122120",
+      "title": "Worked great first time",
+      "body": "I just used the ParkWhiz app for the first time, for an afternoon Pittsburgh Pirates baseball game.\n\nThe last time I had tickets to an afternoon Pirates game I had to park in the Strip District, because I couldn’t find any available parking in town.  I used the ParkWhiz app to prepay and reserve parking in the Gateway Center Garage, an easy walk to PNC Park.  It worked great!\n\nUpdate:  The second time I tried to use the app, it didn’t work quite as well.  It had the wrong start time for the event I was attending, so I didn’t use it for fear I would not be able to enter the parking garage when I needed to.",
+      "star_rating": 3,
+      "post_created_at": "2026-08-20T13:02:59-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14444758377",
+      "title": "Can’t find the parking lot",
+      "body": "This app couldn’t find the parking lot I was sitting in. You had to scan the code that’s in the parking lot.",
+      "star_rating": 1,
+      "post_created_at": "2026-08-18T17:13:42-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14444696903",
+      "title": "Beware the Rules",
+      "body": "I used to really like the app. Worked like a charm but beware, if you enter the place you parked earlier than your arrival time (less than 10 minutes in my case) you will be charged the extra time at whatever the regular fees are for that lot even if you leave the lot hours before your departure time. \n\nCustomers service is no help and will not refund you the difference. Also, customer service is a generous use of the word service. I’d avoid this app if you can find an alternative.",
+      "star_rating": 2,
+      "post_created_at": "2026-08-18T16:50:02-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14429128741",
+      "title": "It’s a scam, DO NOT download this App.  They will take your money a claim they overbooked",
+      "body": "Scam Alert, don’t download or use this app.  Paid $69 for a parking spot….rude and aggressive worker said “too bad” they overbooked.  Happened to several cars just before us….extremely inconvenient, everyone late for the show.  No easy way to get a refund.  How is this even on the Apple App Store?\n\nI wish I could rate it 0 stars 😕",
+      "star_rating": 1,
+      "post_created_at": "2026-08-14T19:46:11-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14411755427",
+      "title": "Poor",
+      "body": "I am bound to give it a one star because there isn’t anything lower. It’s an absolute waste. It’s mandatory through work which is why a lot of us have to put up with this. The app never works. You are then asked to book the parking through website, and then that’s what is to reflect on the app. \nI even emailed with someone from the tech support, and they tried, but to absolutely no avail. \nIt’s a poorly developed app with a lot of open issues. Poorly tested. \nIf you have other options please consider them before this one.",
+      "star_rating": 1,
+      "post_created_at": "2026-08-10T12:41:34-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14385081461",
+      "title": "No longer possible to login",
+      "body": "After trying yo login with Apple Account, app requests phone number for code and then app says there is a server error.",
+      "star_rating": 2,
+      "post_created_at": "2026-08-03T19:20:40-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14371776554",
+      "title": "The money has been stolen.",
+      "body": "I booked a parking spot in advance via the app, but upon arrival, an attendant told me they couldn't accommodate a oversize vehicle and refused me entry. I subsequently contacted the app's support team, but no one ever responded—neither to my phone calls nor my emails; I was completely ignored.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-31T12:20:03-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14367181730",
+      "title": "Limited and terrible support",
+      "body": "I seem to have issues with this app more so than SpotHero. There’s no option to extend your time limit like SpotHero and this rain. This difficult situations that I had to pay twice when I finally got around to asking for a refund they said it was over the 14 day. And they wouldn’t refund kind of disappointed and will not use this app again.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-30T09:39:17-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14348440546",
+      "title": "Fraud and taking money",
+      "body": "I was charged three separate times, I have evidence I was charged three times and these guys tried to say I’m making up secret transactions. Guy over the phone was super unprofessional mentioned that even though I had times stamps and evidence of each charge and they still said I was only charged once. This is ridiculous. After I this I’m completely shutting down my account first time using this app and it was a horrible experience. Never again",
+      "star_rating": 1,
+      "post_created_at": "2026-07-25T18:00:59-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14344548792",
+      "title": "Seaport screw-up",
+      "body": "Booked a space in a Seaport garage in Boston , $29 plus $5 fee then the QR code wouldn’t work at the gate, had to pay $42 to get the attendant to open the gate- hassle and very expensive day for parking. Did not work for me, have applied for a refund but that process made it clear that it is unlikely that there will be a refund. This app is not reliable in Boston",
+      "star_rating": 2,
+      "post_created_at": "2026-07-24T18:07:26-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14327943324",
+      "title": "No customer support",
+      "body": "They charge you an extra $15 claiming that a Tesla Model Y is oversize. You call their call center and wait 20 minutes to talk to an agent who then hangs up on you.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-20T15:04:40-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14314191446",
+      "title": "Junk",
+      "body": "This app sucks. Randomly logs me out on a regular basis and this time deleted my car’s license plate and won’t let me add it back because of a “server error.” Low-budget, trash interface and they do nothing to improve anything.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-17T06:03:35-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14313290911",
+      "title": "Scam",
+      "body": "I booked parking through this app in several different cities, but it failed every time. As a result, I had to pay for parking twice on multiple occasions. I wouldn't recommend it.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-17T00:38:20-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14307015902",
+      "title": "Poor user experience",
+      "body": "Used in Los Angeles for World Cup and was give conflicting directions.  Couldn’t get a refund so ended up paying twice for parking.  Will not use service again.  Their business lacks adequate customer service.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-15T10:33:05-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14283118096",
+      "title": "Got screwed; no help",
+      "body": "ParkWhiz told me to show my parking pass to the garage attendant after parking. But there was no attendant present - only a security guard who said he could do nothing and that everything was automated. I tried to call the ParkWhiz help line, but I could not get through. So, I left, trusting that ParkWhiz would take care of things. Big mistake. I came back four hours later, picked up the car and drove off, still having seen no sign of an attendant or any way to verify that all was well. A month later, I got a $100 bill from the garage owners threatening to boot or tow my car if I didn’t pay up. I contacted ParkWhiz but could raise only an AI chatbot that kept telling me ParkWhiz was just a third party vendor and that I would have to deal directly with the garage. The garage, of course, has been wholly unresponsive. There are other parking brokers out there. I suggest you use one of them instead of trusting this company.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-09T11:43:21-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14280861942",
+      "title": "Nightmare",
+      "body": "I purchased the parking pass for what the app alleged was a 24 hour public lot. upon arrival the attendant refused to open the gate to the lot, he stated the lot was exclusively for monthly clients. The app does not allow you to request a refund, you must email.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-08T23:08:56-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14280183158",
+      "title": "Scam",
+      "body": "They let Me book a parking spot but didn’t check that the parking lot was already completely full. Couldn’t park. Ended up showing late. Wasted gas. I tried to contact them through phone and app for a refund but they only let you speak to a simple, unhelpful bot. I had to do a charge back through my bank.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-08T18:38:44-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14267679092",
+      "title": "Parking is not guaranteed",
+      "body": "I purchased a parking spot for a July 4th event, drove 1 hr to the event, parking attendant said parking is full despite me paying for my parking spot ahead in parkwhiz. Customer support won’t help with refund. I had to submit a word form for refund. Still waiting on refund.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-05T15:23:49-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14264203431",
+      "title": "ParkWhiz has gone to dump",
+      "body": "No customer support anymore why even bother they used to be great everyone spending on ai but no one to reach out to when there’s issues.",
+      "star_rating": 1,
+      "post_created_at": "2026-07-04T18:49:58-07:00"
+    },
+    {
+      "source_id": "appstore_595743376_14263556329",
+      "title": "Scam app",
+      "body": "The parking lot I reserved was full and there was no attendant. There's no easy way to report this in the app to get a refund. Stay away from this garbage",
+      "star_rating": 1,
+      "post_created_at": "2026-07-04T14:20:38-07:00"
+    }
+  ],
+  "to_label": [
+    "appstore_595743376_14944949570",
+    "appstore_595743376_14937404566",
+    "appstore_595743376_14884349895",
+    "appstore_595743376_14769896486",
+    "appstore_595743376_14667931356",
+    "appstore_595743376_14636848548",
+    "appstore_595743376_14601063995",
+    "appstore_595743376_14598254700",
+    "appstore_595743376_14593957512",
+    "appstore_595743376_14585535424",
+    "appstore_595743376_14578084284",
+    "appstore_595743376_14570164864",
+    "appstore_595743376_14483593299",
+    "appstore_595743376_14444758377",
+    "appstore_595743376_14371776554",
+    "appstore_595743376_14367181730",
+    "appstore_595743376_14267679092",
+    "appstore_595743376_14263556329"
+  ]
+}

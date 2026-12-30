@@ -1,0 +1,122 @@
+[
+ {
+  "id": "900000001",
+  "name": "Cal AI",
+  "tags": "calorie"
+ },
+ {
+  "id": "900000002",
+  "name": "BitePal",
+  "tags": "calorie"
+ },
+ {
+  "id": "900000003",
+  "name": "MyFitnessPal: Calorie Counter",
+  "tags": "calorie"
+ },
+ {
+  "id": "900000004",
+  "name": "MacroFactor",
+  "tags": "calorie"
+ },
+ {
+  "id": "900000005",
+  "name": "MyNetDiary",
+  "tags": "calorie"
+ },
+ {
+  "id": "900000006",
+  "name": "Cronometer",
+  "tags": "calorie"
+ },
+ {
+  "id": "900000007",
+  "name": "Lose It!",
+  "tags": "calorie"
+ },
+ {
+  "id": "900000008",
+  "name": "Yazio",
+  "tags": "calorie"
+ },
+ {
+  "id": "900000009",
+  "name": "Noom",
+  "tags": "calorie diet"
+ },
+ {
+  "id": "900000010",
+  "name": "I Am Sober",
+  "tags": "sobriety"
+ },
+ {
+  "id": "900000011",
+  "name": "Reframe",
+  "tags": "sobriety"
+ },
+ {
+  "id": "1286609883",
+  "name": "Speak - Language Learning",
+  "tags": "language learning"
+ },
+ {
+  "id": "6806852882",
+  "name": "Speak City: Language Game",
+  "tags": "language learning"
+ },
+ {
+  "id": "570060128",
+  "name": "Duolingo",
+  "tags": "language learning"
+ },
+ {
+  "id": "829587759",
+  "name": "Babbel",
+  "tags": "language learning"
+ },
+ {
+  "id": "379968583",
+  "name": "Busuu",
+  "tags": "language learning"
+ },
+ {
+  "id": "435588892",
+  "name": "Rosetta Stone Classic (2024)",
+  "tags": "language learning"
+ },
+ {
+  "id": "900000018",
+  "name": "Calm",
+  "tags": "meditation sleep"
+ },
+ {
+  "id": "900000019",
+  "name": "Headspace",
+  "tags": "meditation"
+ },
+ {
+  "id": "900000020",
+  "name": "Insight Timer",
+  "tags": "meditation"
+ },
+ {
+  "id": "900000021",
+  "name": "Balance",
+  "tags": "meditation"
+ },
+ {
+  "id": "900000022",
+  "name": "Ten Percent Happier",
+  "tags": "meditation"
+ },
+ {
+  "id": "900000023",
+  "name": "Strava",
+  "tags": "running"
+ },
+ {
+  "id": "900000024",
+  "name": "Nike Run Club",
+  "tags": "running"
+ }
+]

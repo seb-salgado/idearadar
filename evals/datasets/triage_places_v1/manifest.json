@@ -1,0 +1,58 @@
+{
+  "frozen_at": "2026-12-29T20:26:45.760897+00:00",
+  "max_age_days": 180,
+  "total_reviews": 402,
+  "to_label": 90,
+  "batches": [
+    {
+      "id": "parking__spothero",
+      "file": "batches/parking__spothero.json",
+      "split": "dev",
+      "loop_name": "Parking",
+      "app_name": "SpotHero",
+      "app_id": "499097243",
+      "reviews": 92,
+      "to_label": 18
+    },
+    {
+      "id": "parking__parkwhiz",
+      "file": "batches/parking__parkwhiz.json",
+      "split": "dev",
+      "loop_name": "Parking",
+      "app_name": "ParkWhiz",
+      "app_id": "595743376",
+      "reviews": 66,
+      "to_label": 18
+    },
+    {
+      "id": "food-delivery__doordash",
+      "file": "batches/food-delivery__doordash.json",
+      "split": "dev",
+      "loop_name": "Food delivery",
+      "app_name": "DoorDash",
+      "app_id": "719972451",
+      "reviews": 100,
+      "to_label": 18
+    },
+    {
+      "id": "food-delivery__instacart",
+      "file": "batches/food-delivery__instacart.json",
+      "split": "dev",
+      "loop_name": "Food delivery",
+      "app_name": "Instacart",
+      "app_id": "545599256",
+      "reviews": 100,
+      "to_label": 18
+    },
+    {
+      "id": "pet-sitting__wag",
+      "file": "batches/pet-sitting__wag.json",
+      "split": "dev",
+      "loop_name": "Pet sitting",
+      "app_name": "Wag!",
+      "app_id": "940734609",
+      "reviews": 44,
+      "to_label": 18
+    }
+  ]
+}

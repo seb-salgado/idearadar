@@ -1,0 +1,15 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Type sizes for the whole app, not just the charts.
+
+   12px / 13px are the dashboard's caption and body sizes (lib/type-scale.ts).
+   These are Tailwind's own --text-xs and --text-sm, so they set every
+   text-xs / text-sm in the app (no text below 12px outside
+   keyboard caps). The Insights tab's colors are in colors.css (--topic-*).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  /* Tailwind pairs its ratio with 14px; at 13px that is an 18.57px line. */
+  --text-sm--line-height: 1.25rem;
+}

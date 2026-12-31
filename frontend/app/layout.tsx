@@ -42,7 +42,7 @@ export default async function RootLayout({
         <MotionProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <SizeProvider defaultSize="default">
-              <SidebarProvider defaultOpen={sidebarOpen}>{children}</SidebarProvider>
+              <SidebarProvider width="18rem" defaultOpen={sidebarOpen}>{children}</SidebarProvider>
             </SizeProvider>
           </ThemeProvider>
         </MotionProvider>

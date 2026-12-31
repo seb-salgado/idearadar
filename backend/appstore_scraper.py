@@ -202,27 +202,35 @@ def wait(seconds, check):
 def fetch_reviews_page(app_id: str, page: int, retries: int = 4, check=lambda: None, country: str = US) -> Page:
     """`check` runs before each try and may raise to stop fetching."""
     url = ITUNES_REVIEWS_URL.format(country=country, app_id=app_id, page=page)
+    failed = True
     for attempt in range(retries):
         check()
         try:
             with httpx.Client(timeout=10) as client:
-                response = client.get(url)
+                # A new address each time, or Apple's cache repeats its last answer.
+                response = client.get(f"{url}?t={time.time_ns()}")
                 if response.status_code == 404:
                     return Page([])
                 response.raise_for_status()
             entries = response.json()["feed"].get("entry") or []
             if isinstance(entries, dict):
                 entries = [entries]
-            return Page(e for e in entries if "im:rating" in e)
+            reviews = Page(e for e in entries if "im:rating" in e)
+            if reviews:
+                return reviews
+            # Apple sends empty pages at random, so one doesn't mean there are no reviews.
+            failed, pause = False, EMPTY_PAGE_WAIT
         except Exception:
-            if attempt < retries - 1:
-                wait(RETRY_WAITS[min(attempt, len(RETRY_WAITS) - 1)], check)
-    return Page([], failed=True)
+            failed, pause = True, RETRY_WAITS[min(attempt, len(RETRY_WAITS) - 1)]
+        if attempt < retries - 1:
+            wait(pause, check)
+    return Page([], failed=failed)
 
 
 REVIEWS_PER_PAGE = 50
 RETRY_WAITS = (1, 5, 15)  # Seconds. Apple refuses for a while when it's asked too fast.
-EMPTY_FEED_WAIT = 10  # Seconds before asking again. Sooner gets the same empty page.
+EMPTY_PAGE_WAIT = 1  # Seconds before asking for an empty page again.
+EMPTY_FEED_WAIT = 10  # Seconds before asking again for a feed with nothing at all.
 LAST_PAGE = 10  # Apple shares no more than 10 pages (500 reviews) per country
 
 

@@ -195,8 +195,20 @@ def test_fetch_reviews_page_returns_empty_on_empty_feed(monkeypatch):
     def mock_get(self, url, **kwargs):
         return make_mock_response(EMPTY_REVIEWS_RESPONSE)
     monkeypatch.setattr("httpx.Client.get", mock_get)
+    monkeypatch.setattr("backend.appstore_scraper.time.sleep", lambda seconds: None)
     entries = fetch_reviews_page("1232780281", page=1)
-    assert entries == []
+    assert entries == [] and entries.status == "empty"
+
+def test_an_empty_page_is_asked_again_at_a_new_address(monkeypatch):
+    # Apple sent 14 empty pages in 16 tries for a full one (2026-12-31).
+    urls, answers = [], [EMPTY_REVIEWS_RESPONSE, EMPTY_REVIEWS_RESPONSE, REVIEWS_RESPONSE_WITHOUT_METADATA]
+    def mock_get(self, url, **kwargs):
+        urls.append(url)
+        return make_mock_response(answers.pop(0))
+    monkeypatch.setattr("httpx.Client.get", mock_get)
+    monkeypatch.setattr("backend.appstore_scraper.time.sleep", lambda seconds: None)
+    assert fetch_reviews_page("1232780281", page=1).status == "ok"
+    assert len(set(urls)) == 3
 
 def test_scrape_app_filters_high_stars(monkeypatch):
     call_count = [0]

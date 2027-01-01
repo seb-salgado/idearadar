@@ -124,7 +124,7 @@ export function ChartTip({ area }: { area: RefObject<HTMLElement | null> }) {
       ref={box}
       aria-hidden
       className={cn(
-        typeClass("subtitle"),
+        typeClass("body"),
         "pointer-events-none fixed z-[var(--z-tooltip,70)] w-max max-w-[min(24rem,calc(100vw-1rem))] rounded-lg bg-surface-3 px-2.5 py-1.5 text-foreground shadow-surface-3",
       )}
     >

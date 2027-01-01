@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { cutSegments, fitQuote, matchesAnywhere, matchSegments, pushRecent, RECENT_LIMIT, shortAppName } from "../lib/search.ts"
+import { appsAcross, cutSegments, fitQuote, matchesAnywhere, matchSegments, pushRecent, RECENT_LIMIT, shortAppName } from "../lib/search.ts"
 
 const marked = segments => segments.filter(s => s.mark).map(s => s.text)
 
@@ -79,4 +79,14 @@ test("results match a finding by its name, description, apps and reviews", () =>
   for (const words of ["trust", "disagree", "carrot weather", " sync ", ""]) assert.equal(matchesAnywhere(finding, words), true, words)
   // Not by an app's tagline, which the page doesn't show.
   for (const words of ["radar", "barcode"]) assert.equal(matchesAnywhere(finding, words), false, words)
+})
+
+test("every watchlist's apps, each once, taking turns", () => {
+  const loops = [
+    { curated_apps: ["1", "2", "3"], app_names: { 1: "A", 2: "B", 3: "C" } },
+    { curated_apps: ["4", "1"], app_names: { 4: "D", 1: "A" } },
+    { curated_apps: [], app_names: {} },
+  ]
+  assert.deepEqual(appsAcross(loops).map(a => a.app_name), ["A", "D", "B", "C"])
+  assert.deepEqual(appsAcross([]), [])
 })

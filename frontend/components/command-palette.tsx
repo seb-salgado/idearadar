@@ -158,7 +158,9 @@ export function CommandPalette({
   open: boolean
   onOpenChange: (open: boolean) => void
   loops: Loop[]
+  /** Null on the search results, which are in no watchlist. */
   currentLoop: Loop | null
+  /** The current watchlist's apps, or every watchlist's without one. */
   currentApps: PaletteApp[]
   onOpen: (target: PaletteTarget) => void
   /** Opens the search results, which span the watchlists. */
@@ -241,9 +243,11 @@ function PaletteBody({
   }, [q])
 
   const sections = ((): Section[] => {
-    const appChip = (app: PaletteApp, loopId: number): Item => ({
-      key: `app:${loopId}:${app.app_id}`,
-      open: () => onOpen({ kind: "app", loopId, appName: app.app_name }),
+    const appChip = (app: PaletteApp): Item => ({
+      key: `app:${app.app_id}`,
+      open: () => currentLoop
+        ? onOpen({ kind: "app", loopId: currentLoop.id, appName: app.app_name })
+        : onSearch({ words: "", appId: app.app_id }),
       render: active => <AppChip appId={app.app_id} appName={app.app_name} active={active} />,
       filled: true,
     })
@@ -276,19 +280,19 @@ function PaletteBody({
       }
       const others = loops.filter(l => l.id !== currentLoop?.id)
       if (others.length) out.push({ key: "loops", label: "Watchlists", items: others.map(l => loopRow(l, "")) })
-      if (currentLoop && currentApps.length) {
+      if (currentApps.length) {
         const shown = allChips ? currentApps : currentApps.slice(0, chipsFit)
-        const items = shown.map(a => appChip(a, currentLoop.id))
+        const items = shown.map(appChip)
         const more = currentApps.length - shown.length
         if (more > 0) {
           items.push({
             key: "more-apps",
             // The selection stays where the +N was: on the first app it reveals.
-            open: () => { setAllChips(true); setActiveKey(`app:${currentLoop.id}:${currentApps[chipsFit].app_id}`) },
+            open: () => { setAllChips(true); setActiveKey(`app:${currentApps[chipsFit].app_id}`) },
             render: () => <MoreChips count={more} />,
           })
         }
-        out.push({ key: "apps", label: `Apps in ${currentLoop.name}`, items, chips: true })
+        out.push({ key: "apps", label: currentLoop ? `Apps in ${currentLoop.name}` : "Apps", items, chips: true })
       }
       return out
     }

@@ -22,7 +22,7 @@ import { isGone, problemOf, Refused } from "@/lib/refused"
 import { useRuns, useVisible } from "@/lib/runs"
 import { isLive } from "@/lib/run-text"
 import { RunsOver } from "@/lib/runs-over"
-import { rememberOpened } from "@/lib/search"
+import { appsAcross, rememberOpened } from "@/lib/search"
 import { typeClass } from "@/lib/type-scale"
 import type { Loop, RepeatValue, RunRecord } from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -80,6 +80,7 @@ export default function Home() {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [loopApps, setLoopApps] = useState<Record<number, PaletteApp[]>>({})
   const onApps = useCallback((loopId: number, apps: PaletteApp[]) => setLoopApps(prev => ({ ...prev, [loopId]: apps })), [])
+  const allApps = useMemo(() => appsAcross(loops ?? []), [loops])
   const loopPage = useRef<LoopPageHandle>(null)
   /** A result in another loop, whose page opens with it. */
   const [opening, setOpening] = useState<PaletteTarget | null>(null)
@@ -409,9 +410,9 @@ export default function Home() {
         open={paletteOpen}
         onOpenChange={setPaletteOpen}
         loops={loops ?? []}
-        // The results are in no watchlist, so there it lists them all.
+        // The results are in no watchlist, so there it lists them all, and all their apps.
         currentLoop={view === "search" ? null : selectedLoop}
-        currentApps={(selectedLoopId !== null && loopApps[selectedLoopId]) || []}
+        currentApps={view === "search" ? allApps : (selectedLoopId !== null && loopApps[selectedLoopId]) || []}
         onOpen={openPaletteTarget}
         onSearch={openSearch}
       />

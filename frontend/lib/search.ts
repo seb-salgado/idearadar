@@ -84,6 +84,22 @@ export function shortAppName(name: string): string {
   return parts[0]
 }
 
+/** The apps of every watchlist, each once: the first of each, then the second of
+ *  each, so the few that fit on ⌘K's row aren't all from one. */
+export function appsAcross(
+  loops: Array<{ curated_apps: string[]; app_names: Record<string, string> }>,
+): Array<{ app_id: string; app_name: string }> {
+  const apps = new Map<string, string>()
+  const most = Math.max(0, ...loops.map(l => l.curated_apps.length))
+  for (let n = 0; n < most; n++) {
+    for (const { curated_apps, app_names } of loops) {
+      const id = curated_apps[n]
+      if (id !== undefined && !apps.has(id)) apps.set(id, app_names[id] ?? id)
+    }
+  }
+  return Array.from(apps, ([app_id, app_name]) => ({ app_id, app_name }))
+}
+
 interface Searchable {
   name: string
   description: string

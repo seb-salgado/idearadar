@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion"
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react"
 import { fontWeights } from "@/lib/font-weight"
 import { spring } from "@/lib/springs"
 import { SURFACE_BG } from "@/lib/surface-classes"

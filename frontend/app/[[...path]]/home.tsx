@@ -2,12 +2,11 @@
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react"
 import { usePathname } from "next/navigation"
-import { Chat } from "@/components/chat"
 import { DemoNotice } from "@/components/demo-notice"
-import { CommandPalette, type PaletteApp, type PaletteTarget } from "@/components/command-palette"
+import type { PaletteApp, PaletteTarget } from "@/components/command-palette"
+import { Chat, CommandPalette, NewLoopDialog, usePreloadRest } from "@/components/lazy-parts"
 import { LoopPage, type LoopPageHandle } from "@/components/loop-page"
 import { LoopSidebar } from "@/components/loop-sidebar"
-import { NewLoopDialog } from "@/components/new-loop-dialog"
 import { ProblemLine } from "@/components/problem-line"
 import { RunStatus } from "@/components/run-steps"
 import { CollapsedSidebarToggle } from "@/components/sidebar-toggle"
@@ -61,6 +60,10 @@ export default function Home() {
   const chatId = place.kind === "chat" ? place.id : lastPlace.chatId
   if (selectedLoopId !== lastPlace.loopId || chatId !== lastPlace.chatId) setLastPlace({ loopId: selectedLoopId, chatId })
   const chats = useChats()
+  // Not drawn before the first look at a chat, which would load it with the page.
+  const [chatOpened, setChatOpened] = useState(view === "chat")
+  if (view === "chat" && !chatOpened) setChatOpened(true)
+  usePreloadRest(view === "chat" && chats.chats !== null)
 
   const selectedLoop = loops?.find(l => l.id === selectedLoopId) ?? null
 
@@ -341,7 +344,7 @@ export default function Home() {
           and the side peek's full height is the window's. */}
       <SidebarInset className="h-svh md:h-[calc(100svh-1rem)]">
         <div className={view === "chat" ? "contents" : "hidden"}>
-          <Chat
+          {chatOpened && <Chat
             chatId={chatId} chats={chats} loops={loops} runs={runs} hasFindings={id => findingsIn[id]}
             // Unless the user went to look at something else meanwhile.
             onChatCreated={id => { if (isAt({ kind: "chat", id: null })) go({ kind: "chat", id }, "replace") }}
@@ -349,7 +352,7 @@ export default function Home() {
             onDone={() => { refreshLoops(); refreshChats(); runs.poll() }} onStop={handleStop} onOpenLoop={openLoop}
             onOpenFinding={(loopId, id) => openPaletteTarget({ kind: "finding", loopId, id })}
             onNewLoop={openNewLoop} newLoopOpen={newLoop.open}
-          />
+          />}
         </div>
 
         {selectedLoop && (

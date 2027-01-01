@@ -171,20 +171,38 @@ export function createDemoServer(files: { base: () => Promise<DemoBase>; loop: (
   }
   let starting: Promise<DemoBase> | null = null
   function start(): Promise<DemoBase> {
-    starting ??= files.base().then(async found => {
+    starting ??= files.base().then(found => {
       base = structuredClone(found)
-      const all = await Promise.all(base.loops.map(l => loopOf(l.id)))
       for (const chat of base.chats) {
         // Reading an app again takes the real app, so the demo doesn't offer it.
         const turns = chat.turns.map(t => t.role !== "result" ? t : { ...t, choices: t.choices.filter(c => c.kind !== "retry" && c.kind !== "regroup") })
         chats.set(chat.id, { ...chat, turns })
       }
       nextChat = Math.max(0, ...chats.keys()) + 1
-      recordings = recordingsOf(base.chats, all.flatMap(l => l.runs))
       return base
     })
     starting.catch(() => { starting = null })
     return starting
+  }
+  let completing: Promise<void> | null = null
+  /** Every loop, which is most of what the demo downloads. */
+  function everyLoop(): Promise<void> {
+    completing ??= start().then(async all => {
+      const found = await Promise.all(all.loops.map(l => loopOf(l.id)))
+      recordings = recordingsOf(all.chats, found.flatMap(l => l.runs))
+    })
+    completing.catch(() => { completing = null })
+    return completing
+  }
+  /** Waits for what an answer is made of and no more, so the page that's opened
+   *  shows before the other loops are in. */
+  async function ready(all: DemoBase, method: string, [what, second, third]: string[], loopId: number): Promise<unknown> {
+    if (method !== "GET") return everyLoop()
+    const one = (id: number | undefined) => id !== undefined && all.loops.some(l => l.id === id) ? loopOf(id) : undefined
+    if (what === "chats" || (what === "runs" && second === "live")) return
+    if (what === "loops") return third === "runs" ? one(Number(second)) : undefined
+    if (what === "runs") return one(all.loops.find(l => l.latest_run?.id === second)?.id) ?? everyLoop()
+    return one(loopId) ?? everyLoop()
   }
 
   // ── Recorded chats, playing ────────────────────────────────────────────────
@@ -358,15 +376,17 @@ export function createDemoServer(files: { base: () => Promise<DemoBase>; loop: (
 
   // ── Every request ──────────────────────────────────────────────────────────
 
-  return async function handle(method: string, url: string, body?: unknown): Promise<Answer> {
+  async function handle(method: string, url: string, body?: unknown): Promise<Answer> {
     const all = await start()
     const { pathname, searchParams } = new URL(url, "http://demo")
     const parts = pathname.replace(/^\/api\//, "").split("/").map(decodeURIComponent)
     const [what, second, third, fourth] = parts
     const id = Number(second)
+    const loopId = Number(searchParams.get("loop_id"))
+    await ready(all, method, parts, loopId)
 
     if (method === "GET") {
-      const loop = loops.get(Number(searchParams.get("loop_id")))
+      const loop = loops.get(loopId)
       switch (what) {
         case "loops": {
           if (second === undefined) {
@@ -377,10 +397,9 @@ export function createDemoServer(files: { base: () => Promise<DemoBase>; loop: (
             }))
           }
           if (second === "defaults") return ok(all.defaults)
-          const found = loops.get(id)
-          if (!found) return GONE
-          return third === "runs" ? ok({ runs: [...replayedRuns().filter(r => r.loop_id === id).reverse(), ...found.runs] })
-            : ok(all.loops.find(l => l.id === id))
+          const row = all.loops.find(l => l.id === id)
+          if (!row) return GONE
+          return third === "runs" ? ok({ runs: [...replayedRuns().filter(r => r.loop_id === id).reverse(), ...loops.get(id)!.runs] }) : ok(row)
         }
         case "runs": {
           if (second === "live") return ok({ run: liveRun() })
@@ -457,4 +476,5 @@ export function createDemoServer(files: { base: () => Promise<DemoBase>; loop: (
     }
     return NOT_IN_DEMO
   }
+  return Object.assign(handle, { everyLoop })
 }

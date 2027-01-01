@@ -576,8 +576,8 @@ function GroupSection<Row extends { id: number }>({
             className="overflow-hidden"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0, transition: reduceMotion ? { duration: 0 } : { ...spring.fast.exit, opacity: { duration: 0.04 } } }}
-            transition={reduceMotion ? { duration: 0 } : { ...spring.fast, opacity: { duration: 0.06 } }}
+            exit={{ height: 0, opacity: 0, transition: reduceMotion ? { duration: 0 } : spring.moderate.exit }}
+            transition={reduceMotion ? { duration: 0 } : spring.moderate}
           >
             <GroupTable items={group.items} columns={columns} shared={shared} scrollX={scrollX} onRowClick={onRowClick} />
           </motion.div>

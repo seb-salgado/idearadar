@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/sidebar"
 import { SidebarToggle } from "@/components/sidebar-toggle"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { preloadChat, preloadOn, preloadPalette } from "@/components/lazy-parts"
 import { ProblemLine } from "@/components/problem-line"
 import { RenameLoopDialog } from "@/components/rename-loop-dialog"
 import { RunSpinner } from "@/components/run-steps"
@@ -122,7 +123,7 @@ export function LoopSidebar({
           <SidebarToggle className="mr-0.5" />
         </div>
         <SidebarMenu>
-          <SidebarMenuItem>
+          <SidebarMenuItem {...preloadOn(preloadChat)}>
             <SidebarMenuButton icon={IconPlus} isActive={newChatActive} onClick={onNewChat}>
               New
             </SidebarMenuButton>
@@ -130,7 +131,7 @@ export function LoopSidebar({
           {/* The visible way into the ⌘K palette (chat 2026-10-30). The
               shortcut shows only while the row is hovered or focused, in the
               same caps as the palette's own Esc. */}
-          <SidebarMenuItem>
+          <SidebarMenuItem {...preloadOn(preloadPalette)}>
             <SidebarMenuButton icon={IconSearch} onClick={onSearch} aria-keyshortcuts="Meta+K Control+K">
               Search
             </SidebarMenuButton>
@@ -210,7 +211,7 @@ export function LoopSidebar({
             <SidebarGroupLabel className={cn(typeClass("caption"), "text-muted-foreground")}>Chats</SidebarGroupLabel>
             <SidebarMenu inert={!chatsSection.open}>
               {chats.map(chat => (
-                <SidebarMenuItem key={chat.id}>
+                <SidebarMenuItem key={chat.id} {...preloadOn(preloadChat)}>
                   <SidebarMenuButton
                     isActive={chat.id === selectedChatId} onClick={() => onSelectChat(chat.id)}
                     aria-describedby={chat.unread ? `chat-${chat.id}-mark` : undefined}

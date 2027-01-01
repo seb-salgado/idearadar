@@ -57,6 +57,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
+import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
 import { fontWeights } from "@/lib/font-weight";
 import { useShape } from "@/lib/shape-context";
@@ -112,7 +113,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox";
-import { DatePicker, formatDateLabel } from "@/components/ui/date-picker";
+import { formatDateLabel } from "@/lib/date-label";
 import {
   CommandMenu,
   CommandMenuDialog,
@@ -126,6 +127,11 @@ import {
 } from "@/components/ui/command-menu";
 import { Elevated } from "@/lib/elevated";
 import { badgeColors, type BadgeColor } from "@/components/ui/badge";
+
+// Local to IdeaRadar, re-apply after any `shadcn add --overwrite`: the picker
+// and its calendar load when a date cell or filter is drawn, not with the page.
+// tests/first-load.test.mjs fails if a reinstall brings them back.
+const DatePicker = dynamic(() => import("@/components/ui/date-picker").then((m) => m.DatePicker), { ssr: false });
 
 // ---------------------------------------------------------------------------
 // DataTable is TanStack Table drawn with the library's Table: the same fluid

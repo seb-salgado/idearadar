@@ -13,7 +13,7 @@ import {
   type ReactNode,
   type HTMLAttributes,
 } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 
 // SSR-safe layout effect (client components still server-render in Next).
@@ -967,19 +967,18 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
                 className={cn("overflow-hidden", className)}
                 initial={{ height: isOpen ? "auto" : 0 }}
                 animate={{ height: isOpen ? contentHeight ?? 0 : 0, opacity: isOpen ? 1 : 0 }}
-                // spring.fast lands with the trigger's chevron, and its
-                // bounce: 0 keeps pure height from overshooting its content.
+                // Local to IdeaRadar, re-apply after any `shadcn add
+                // --overwrite`: the sidebar sections' timing (SidebarGroup),
+                // for height and opacity alike. Fluid's spring.fast was over
+                // in 50ms, which read as a jump beside them.
                 // A close is a decision already made, so it takes the quicker
                 // exit tier — the target flip has no `exit` prop to carry it.
-                // Opacity runs ahead of the height on its own timing: the
-                // body dissolves rather than being sliced by the clip edge,
-                // which is what stops the rows below reading as shoved.
                 transition={
                   needsSnap.current || reduceMotion || !togglingRef.current
                     ? { duration: 0 }
                     : isOpen
-                      ? { ...spring.fast, opacity: { duration: 0.06 } }
-                      : { ...spring.fast.exit, opacity: { duration: 0.04 } }
+                      ? spring.moderate
+                      : spring.moderate.exit
                 }
                 onUpdate={() => {
                   groupCtx?.remeasure();

@@ -7,10 +7,10 @@ import { spring, exitFallbackMs } from "@/lib/springs";
 import { PopupShield } from "@/lib/popup";
 import {
   DatePickerCore,
-  DatePickerPopupFrame,
   type DatePickerPopoverProps,
   type DatePickerProps,
 } from "@/components/ui/date-picker-core";
+import { DatePickerPopupFrame } from "@/components/ui/date-picker-frame";
 
 // ---------------------------------------------------------------------------
 // DatePicker on Base UI Popover. Base UI owns positioning, the portal,
@@ -140,8 +140,8 @@ function DatePicker(props: DatePickerProps) {
 DatePicker.displayName = "DatePicker";
 
 export { DatePicker };
+export { formatDateLabel } from "@/lib/date-label";
 export {
-  formatDateLabel,
   formatRangeLabel,
   formatDuration,
   formatTime,

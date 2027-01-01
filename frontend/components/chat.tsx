@@ -12,6 +12,7 @@ import { ChangeCard } from "@/components/change-card"
 import { Answers, Choices } from "@/components/chat-choices"
 import { AssistantLine, UserLine } from "@/components/chat-lines"
 import { ChatAnnouncer, ChatScope } from "@/components/chat-scope"
+import { preloadNewLoop, preloadOn } from "@/components/lazy-parts"
 import { PlanCard } from "@/components/plan-card"
 import { ProblemLine } from "@/components/problem-line"
 import { RunCard } from "@/components/run-card"
@@ -269,7 +270,7 @@ function Conversation({ chatId, box, onDraft, onSend, during, chats: store, loop
             // 32px around a 16px glyph, like the sidebar's icon buttons: icon-compact's
             // 14px looks too small beside them.
             <Tooltip content="Use form" shortcut="C" side="bottom" forceOpen={newLoopOpen ? false : undefined}>
-              <Button variant="ghost" size="icon" aria-label="Use form" aria-keyshortcuts="C" onClick={onNewLoop} className="-mr-2 ml-auto size-8 shrink-0">
+              <Button variant="ghost" size="icon" aria-label="Use form" aria-keyshortcuts="C" onClick={onNewLoop} {...preloadOn(preloadNewLoop)} className="-mr-2 ml-auto size-8 shrink-0">
                 <IconEdit />
               </Button>
             </Tooltip>

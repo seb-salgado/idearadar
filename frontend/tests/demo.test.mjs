@@ -181,3 +181,26 @@ test("a sped-up run never shows a finding before its app was read", () => {
     for (const a of runAt(RUN, "x", 0, ms).apps) if (a.state !== "read") assert.equal(a.findings, null)
   }
 })
+
+test("a watchlist shows before the others are in, and what needs them all waits", async () => {
+  const asked = []
+  let open
+  const gate = new Promise(resolve => { open = resolve })
+  const [first, ...others] = BASE.loops.map(l => l.id)
+  const handle = createDemoServer({
+    base: async () => structuredClone(BASE),
+    loop: async id => { asked.push(id); if (id !== first) await gate; return saved(id) },
+  })
+  const get = path => handle("GET", `/api${path}`)
+  assert.equal((await get("/loops")).body.length, BASE.loops.length)
+  assert.equal((await get("/chats")).body.length, BASE.chats.length)
+  for (const path of [`/people?loop_id=${first}`, `/charts?loop_id=${first}`, `/loops/${first}/runs`, `/runs/${encodeURIComponent(BASE.loops[0].latest_run.id)}`]) {
+    assert.equal((await get(path)).status, 200, path)
+  }
+  assert.deepEqual(asked, [first])
+  const search = get("/search?q=a")
+  assert.equal(await Promise.race([search, new Promise(r => setTimeout(r, 20, "waiting"))]), "waiting")
+  open()
+  assert.ok((await search).body.findings.length)
+  assert.deepEqual([...asked].sort(), [first, ...others].sort())
+})

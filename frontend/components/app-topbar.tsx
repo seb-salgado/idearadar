@@ -10,9 +10,9 @@ import {
 import { MenuItem } from "@/components/ui/menu-item"
 import { DropdownMenu, DropdownTrigger, DropdownContent } from "@/components/ui/dropdown"
 import { CardRow } from "@/components/chat-card"
+import { preloadOn, preloadRun, RunDialog } from "@/components/lazy-parts"
 import { CollapsedSidebarToggle } from "@/components/sidebar-toggle"
 import { ProblemLine } from "@/components/problem-line"
-import { RunDialog } from "@/components/run-dialog"
 import { RunSpinner, StopButton } from "@/components/run-steps"
 import { Tooltip } from "@/components/ui/tooltip"
 import { EVERY } from "@/lib/activity"
@@ -103,7 +103,7 @@ function RunButton(props: Omit<ComponentProps<typeof RunDialog>, "open" | "onClo
   const [dialog, setDialog] = useState({ open: false, n: 0 })
   return (
     <>
-      <Button size="compact" disabled={!props.loop.curated_apps.length} onClick={() => setDialog(prev => ({ open: true, n: prev.n + 1 }))}>Run</Button>
+      <Button size="compact" disabled={!props.loop.curated_apps.length} {...preloadOn(preloadRun)} onClick={() => setDialog(prev => ({ open: true, n: prev.n + 1 }))}>Run</Button>
       {dialog.n > 0 && <RunDialog key={dialog.n} open={dialog.open} onClose={() => setDialog(prev => ({ ...prev, open: false }))} {...props} />}
     </>
   )

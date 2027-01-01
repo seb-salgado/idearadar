@@ -4,6 +4,9 @@
 // every icon in this file draws at strokeWidth 1.75 and never thickens on
 // hover, focus or active (Fluid ships 1.5 at rest, 2 when lit).
 // tests/icon-stroke.test.mjs fails if a reinstall brings that back.
+// The single-date label lives in lib/date-label.ts and the popup's frame in
+// date-picker-frame.tsx, so the table and the app chips can use them without
+// loading the calendar (tests/first-load.test.mjs).
 
 import {
   forwardRef,
@@ -32,6 +35,7 @@ import { popupMotionClass, popupScrollAreaClass, popupViewportClass } from "@/li
 import { useFluidHover, useRegisterFluidHoverItem, type UseFluidHoverReturn } from "@/hooks/use-fluid-hover";
 import { FluidHoverHighlight } from "@/components/fluid-hover-highlight";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { dateFormat, formatDateLabel, labelParts, singleLabelOptions, type LabelPart } from "@/lib/date-label";
 import {
   Calendar,
   WEEK_COL_RATIO,
@@ -121,20 +125,6 @@ export function formatDuration(minutes: number): string {
   return `${h}h ${m}min`;
 }
 
-// Formatters are costly to build (each reads the locale's data) and a table
-// of date cells built several per cell on every render: one per locale and
-// option set, kept.
-const DATE_FORMATS = new Map<string, Intl.DateTimeFormat>();
-function dateFormat(locale?: string, options?: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
-  const key = `${locale ?? ""}|${options ? JSON.stringify(options) : ""}`;
-  let format = DATE_FORMATS.get(key);
-  if (!format) {
-    format = new Intl.DateTimeFormat(locale, options);
-    DATE_FORMATS.set(key, format);
-  }
-  return format;
-}
-
 /** 12 or 24 hours: the override, else the locale's own clock. */
 export function resolveHourCycle(locale?: string, override?: 12 | 24): 12 | 24 {
   if (override) return override;
@@ -201,42 +191,8 @@ export function nearestSlotIndex(slots: TimeSlot[], minutes: number): number {
 // Date labels (exported for the unit tests)
 // ---------------------------------------------------------------------------
 
-interface LabelPart {
-  type: Intl.DateTimeFormatPartTypes;
-  value: string;
-}
-
-function singleLabelOptions(withYear: boolean): Intl.DateTimeFormatOptions {
-  return {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    ...(withYear ? { year: "numeric" } : {}),
-  };
-}
-
 function rangeLabelOptions(withYear: boolean): Intl.DateTimeFormatOptions {
   return { month: "short", day: "numeric", ...(withYear ? { year: "numeric" } : {}) };
-}
-
-/** A date's label as parts, in the locale's order. */
-function labelParts(date: Date, locale: string | undefined, options: Intl.DateTimeFormatOptions) {
-  const parts = dateFormat(locale, options).formatToParts(date);
-  return parts.map(
-    (part, i): LabelPart =>
-      // Drop the comma English puts after the weekday: "Wed Oct 21".
-      part.type === "literal" && parts[i - 1]?.type === "weekday"
-        ? { type: part.type, value: part.value.replace(",", "") }
-        : { type: part.type, value: part.value }
-  );
-}
-
-/** `Wed Oct 21`, or `Wed Oct 21, 2027` outside the current year. */
-export function formatDateLabel(date: Date, locale?: string, now = new Date()): string {
-  const withYear = date.getFullYear() !== now.getFullYear();
-  return labelParts(date, locale, singleLabelOptions(withYear))
-    .map((part) => part.value)
-    .join("");
 }
 
 /** `Oct 21 → Oct 24`, with years when the range leaves the current year. */
@@ -421,49 +377,6 @@ export interface DatePickerPopoverProps {
   className?: string;
   children: ReactNode;
 }
-
-/**
- * The popup surface both flavors render inside their positioner: the spring
- * scale-in, the elevated card, and the exit that holds the unmount until it
- * finishes. `onExitComplete` releases the flavor's deferred unmount.
- */
-export const DatePickerPopupFrame = forwardRef<
-  HTMLDivElement,
-  {
-    open: boolean;
-    onExitComplete: () => void;
-    className?: string;
-    children: ReactNode;
-  }
->(({ open, onExitComplete, className, children }, ref) => {
-  const shape = usePopupShape();
-  return (
-  <motion.div
-    className={cn("outline-none", popupMotionClass)}
-    initial={{ opacity: 0, y: "var(--popup-enter-y)", scaleY: 0.96 }}
-    animate={
-      open
-        ? { opacity: 1, y: 0, scaleY: 1 }
-        : { opacity: 0, y: "var(--popup-enter-y)", scaleY: 0.96 }
-    }
-    transition={open ? spring.fast : spring.fast.exit}
-    onAnimationComplete={() => {
-      if (!open) onExitComplete();
-    }}
-  >
-    <Elevated
-      ref={ref}
-      offset={2}
-      shadowLevel={3}
-      data-slot="date-picker-popup"
-      className={cn(shape.container, "outline-none select-none", className)}
-    >
-      {children}
-    </Elevated>
-  </motion.div>
-  );
-});
-DatePickerPopupFrame.displayName = "DatePickerPopupFrame";
 
 // ---------------------------------------------------------------------------
 // Segments: one small fluid hover scope across the trigger's parts

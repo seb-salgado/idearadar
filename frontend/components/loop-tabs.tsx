@@ -1,5 +1,6 @@
 "use client"
 
+import { preloadActivity, preloadCharts, preloadOn } from "@/components/lazy-parts"
 import { Badge } from "@/components/ui/badge"
 import { TabsSubtle, TabsSubtleItem, TabsSubtlePanel } from "@/components/ui/tabs-subtle"
 import type { LoopTab } from "@/lib/place"
@@ -40,7 +41,7 @@ export function LoopTabs({
   holding?: Partial<Record<LoopTab, number>>
 }) {
   return (
-    <div className="h-12 shrink-0 flex items-stretch px-4 border-b border-border">
+    <div className="h-12 shrink-0 flex items-stretch px-4 border-b border-border" {...preloadOn(preloadCharts, preloadActivity)}>
       <TabsSubtle
         variant="line"
         selectedIndex={indexOf(tab)}

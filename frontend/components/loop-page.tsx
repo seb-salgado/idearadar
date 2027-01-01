@@ -3,11 +3,9 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react"
 import { IconDownload, IconMail, IconMailOpened } from "@tabler/icons-react"
 import type { ColumnFiltersState } from "@tanstack/react-table"
-import { ActivityTab } from "@/components/activity-tab"
 import { AddApp } from "@/components/add-app"
 import { AppTopbar } from "@/components/app-topbar"
 import { ChartReviews } from "@/components/chart-reviews"
-import { ChartsTab } from "@/components/charts-tab"
 import type { PaletteApp, PaletteTarget } from "@/components/command-palette"
 import { downloadMarkdown } from "@/components/export-menu"
 import { FindingDetail } from "@/components/finding-detail"
@@ -15,6 +13,7 @@ import { useDisplayOptions } from "@/components/findings-display"
 import { FindingsTable } from "@/components/findings-table"
 import { FirstRun } from "@/components/first-run"
 import { GroupingNotice } from "@/components/grouping-notice"
+import { ActivityTab, ChartsTab, usePreloadRest } from "@/components/lazy-parts"
 import { LoopTabPanel, LoopTabs } from "@/components/loop-tabs"
 import { ProblemLine } from "@/components/problem-line"
 import { SidePeek } from "@/components/side-peek"
@@ -232,6 +231,7 @@ export function LoopPage({
   }, [loopId, runKey, onApps, onLoopChanged])
 
   useEffect(() => { loadData() }, [loadData])
+  usePreloadRest(loaded !== undefined)
   // Tried again until it's in. Not while the server is away: that's news when
   // it's back.
   useEffect(() => {

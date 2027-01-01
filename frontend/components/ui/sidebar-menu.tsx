@@ -27,7 +27,7 @@ import {
   type Ref,
   type RefObject,
 } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { spring } from "@/lib/springs";
@@ -470,9 +470,13 @@ function useMenuScope(
             key={key}
             className={`absolute ${shape.bg} bg-active pointer-events-none`}
             initial={false}
+            // Local to IdeaRadar, re-apply after any `shadcn add --overwrite`:
+            // moved by one `transform`, not top and left, so the browser runs
+            // the glide by itself. Opening a watchlist draws its whole table,
+            // which froze a glide drawn by the page and ended it in one jump.
+            style={{ top: 0, left: 0 }}
             animate={{
-              top: rect.top,
-              left: rect.left,
+              transform: `translate(${rect.left}px, ${rect.top}px)`,
               width: rect.width,
               height: rect.height,
               opacity: 1,

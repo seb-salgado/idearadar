@@ -14,7 +14,7 @@ import {
   type RefObject,
 } from "react";
 import { Tabs } from "@base-ui/react/tabs";
-import { animate, motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { animate, motion, AnimatePresence, useReducedMotion } from "motion/react";
 import type { IconComponent } from "@/lib/icon-context";
 import { cn } from "@/lib/utils";
 import { FluidHoverHighlight } from "@/components/fluid-hover-highlight";
@@ -145,10 +145,19 @@ const TabsSubtle = forwardRef<HTMLDivElement, TabsSubtleProps>(
       const scaleX = pick.from.width / to.width;
       // Set before this frame paints: animate() applies its first keyframe on
       // the next one, which would show the line in its new place for a frame.
-      el.style.transform = `translateX(${x}px) scaleX(${scaleX})`;
-      const slide = animate(el, { x: [x, 0], scaleX: [scaleX, 1] }, spring.moderate);
-      slide.then(() => { el.style.transform = ""; });
-      return () => slide.stop();
+      const start = `translateX(${x}px) scaleX(${scaleX})`;
+      el.style.transform = start;
+      // It waits there while the tab's panel draws, which can take a few frames'
+      // time: started before that, the slide was half over when it first showed.
+      // One `transform`, not x and scaleX, so the browser runs it by itself.
+      let slide: ReturnType<typeof animate> | undefined;
+      let frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          slide = animate(el, { transform: [start, "translateX(0px) scaleX(1)"] }, spring.moderate);
+          slide.then(() => { el.style.transform = ""; });
+        });
+      });
+      return () => { cancelAnimationFrame(frame); slide?.stop(); };
     }, [selectedIndex]); // eslint-disable-line react-hooks/exhaustive-deps -- only a new tab slides it
 
     const selectedRect = tabRects[selectedIndex];

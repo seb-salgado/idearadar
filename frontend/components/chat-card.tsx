@@ -15,14 +15,24 @@ export const CARD = "w-full max-w-130 overflow-hidden rounded-xl border border-b
 /** The bar at the top of one, over a line from edge to edge. */
 export const CARD_HEADER = "flex h-12 items-center gap-2 border-b border-border px-4"
 
+/** The name in that bar. */
+export const CARD_TITLE = cn(typeClass("body"), "min-w-0 flex-1 truncate")
+
+/** That bar for a watchlist, with its icon before the name. */
+export function CardHeader({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <div className={cn(CARD_HEADER, className)}>
+      <IconListSearch aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+      {children}
+    </div>
+  )
+}
+
 /** A proposal: its name in the bar, then its rows with 16px around them. */
 export function ChatCard({ kind, title, action, children }: { kind: string; title: string; action: ReactNode; children: ReactNode }) {
   return (
     <div data-card={kind} className={CARD}>
-      <div className={CARD_HEADER}>
-        <IconListSearch aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-        <div className={cn(typeClass("body"), "min-w-0 flex-1 truncate")} style={{ fontVariationSettings: fontWeights.semibold }}>{title}</div>
-      </div>
+      <CardHeader><div className={CARD_TITLE} style={{ fontVariationSettings: fontWeights.semibold }}>{title}</div></CardHeader>
       <div className="flex flex-col gap-4 p-4">
         <CardRows>{children}</CardRows>
         <div className="flex flex-col gap-3">{action}</div>
@@ -32,7 +42,7 @@ export function ChatCard({ kind, title, action, children }: { kind: string; titl
 }
 
 /** Rows of 28px, 8px apart: one every 36px. */
-function CardRows({ children }: { children: ReactNode }) {
+export function CardRows({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-2">{children}</div>
 }
 

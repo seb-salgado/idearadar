@@ -1,46 +1,42 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ComponentProps } from "react"
 import { IconChevronDown } from "@tabler/icons-react"
-import type { Loop, RepeatValue, RunRecord } from "@/lib/types"
+import type { Loop, PlanApp, RepeatValue, RunRecord } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 import {
-  Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
+  Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog"
 import { MenuItem } from "@/components/ui/menu-item"
 import { DropdownMenu, DropdownTrigger, DropdownContent } from "@/components/ui/dropdown"
 import { CardRow } from "@/components/chat-card"
 import { CollapsedSidebarToggle } from "@/components/sidebar-toggle"
 import { ProblemLine } from "@/components/problem-line"
+import { RunDialog } from "@/components/run-dialog"
 import { RunSpinner, StopButton } from "@/components/run-steps"
 import { Tooltip } from "@/components/ui/tooltip"
 import { EVERY } from "@/lib/activity"
 import { fontWeights } from "@/lib/font-weight"
-import { plural } from "@/lib/format"
-import { dollars, priced } from "@/lib/limits"
+import { dollars } from "@/lib/limits"
+import type { LoopEdit } from "@/lib/loop-edit"
 import { UNREACHABLE } from "@/lib/refused"
-import { activityOf, runLabel, usualTimeOf } from "@/lib/run-text"
-import { SCHEDULES } from "@/lib/schedules"
+import { activityOf, runLabel } from "@/lib/run-text"
+import { repeatOf, SCHEDULES } from "@/lib/schedules"
 import { typeClass } from "@/lib/type-scale"
 import { useAction } from "@/lib/use-action"
 import { cn } from "@/lib/utils"
 
-/** "off" or an interval. One control for whether and how often a loop repeats. */
-export type { RepeatValue }
-
-export function repeatValue(loop: Loop): RepeatValue {
-  if (!loop.schedule_enabled) return "off"
-  return (loop.schedule_interval as RepeatValue | null) ?? "weekly"
-}
-
 interface AppTopbarProps {
   loop: Loop
+  /** The loop's apps, by name. */
+  apps: PlanApp[]
+  loops: Loop[]
   /** The run going now, in any loop. */
   live: RunRecord | null
   /** The server is away, so `live` is the last that's known. */
   unreachable: boolean
-  /** Rejects when the server refuses it. */
-  onRun: () => Promise<unknown>
+  /** Saves the edit, then runs at that price. Rejects when the server refuses either. */
+  onRun: (price: number, edit: LoopEdit | null) => Promise<unknown>
   onStop: () => Promise<unknown>
   /** `price` when it turns the schedule on or up: what each run costs. Rejects when
    *  the server refuses that. */
@@ -50,7 +46,7 @@ interface AppTopbarProps {
   onOpenLoop: (loopId: number) => void
 }
 
-export function AppTopbar({ loop, live, unreachable, onRun, onStop, onRepeatChange, onShowRun, onOpenLoop }: AppTopbarProps) {
+export function AppTopbar({ loop, apps, loops, live, unreachable, onRun, onStop, onRepeatChange, onShowRun, onOpenLoop }: AppTopbarProps) {
   const run = live?.loop_id === loop.id ? live : null
   const { busy, act } = useAction()
   // Run and Stop take each other's place, so the keyboard goes from the one that
@@ -95,44 +91,20 @@ export function AppTopbar({ loop, live, unreachable, onRun, onStop, onRepeatChan
       <div ref={slot} className="shrink-0">
         {run
           ? <StopButton stopping={busy !== null || run.state === "stopping"} onStop={() => act("stop", () => press(onStop))} />
-          : <RunButton loop={loop} other={live} onRun={() => press(onRun)} onOpenLoop={onOpenLoop} />}
+          : <RunButton loop={loop} apps={apps} loops={loops} other={live} onRun={(price, edit) => press(() => onRun(price, edit))} onOpenLoop={onOpenLoop} />}
       </div>
     </header>
   )
 }
 
-/** Run, and what it costs before it starts. */
-function RunButton({ loop, other, onRun, onOpenLoop }: {
-  loop: Loop
-  /** Another loop's run, which this one has to wait for. */
-  other: RunRecord | null
-  onRun: () => Promise<unknown>
-  onOpenLoop: (loopId: number) => void
-}) {
-  const [asking, setAsking] = useState(false)
-  const { busy, problem, act } = useAction()
-  const apps = loop.curated_apps.length
-  const time = usualTimeOf(loop.limits.max_reviews_per_app)
-  const start = () => act("run", async () => { await onRun(); setAsking(false) }, false)
+/** Run, which first shows what it reads and costs. */
+function RunButton(props: Omit<ComponentProps<typeof RunDialog>, "open" | "onClose">) {
+  /** Each opening is a new one (`n`). */
+  const [dialog, setDialog] = useState({ open: false, n: 0 })
   return (
     <>
-      <Button size="compact" disabled={!apps} onClick={() => setAsking(true)}>Run</Button>
-      <Dialog open={asking} onOpenChange={setAsking}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{other ? `${other.loop_name ?? "Another watchlist"} is running` : `Run ${loop.name}?`}</DialogTitle>
-            <DialogDescription>
-              {other ? "Only one watchlist runs at a time. Start this when it’s done."
-                : [`It reads what’s new in ${plural(apps, "app")}.`, time].filter(Boolean).join(" ")}
-            </DialogDescription>
-          </DialogHeader>
-          {!other && <ProblemLine problem={problem} onOpenLoop={id => { setAsking(false); onOpenLoop(id) }} />}
-          <DialogFooter>
-            <DialogClose render={<Button variant="ghost">{other ? "Close" : "Cancel"}</Button>} />
-            {!other && <Button loading={busy !== null} onClick={start}>{priced("Run", loop.full_run_estimate_usd)}</Button>}
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <Button size="compact" disabled={!props.loop.curated_apps.length} onClick={() => setDialog(prev => ({ open: true, n: prev.n + 1 }))}>Run</Button>
+      {dialog.n > 0 && <RunDialog key={dialog.n} open={dialog.open} onClose={() => setDialog(prev => ({ ...prev, open: false }))} {...props} />}
     </>
   )
 }
@@ -140,7 +112,7 @@ function RunButton({ loop, other, onRun, onOpenLoop }: {
 /** Whether and how often it repeats. Turning it on, or up, spends more from then on,
  *  so that asks first, with what each run costs. */
 function Schedule({ loop, onChange }: { loop: Loop; onChange: AppTopbarProps["onRepeatChange"] }) {
-  const value = repeatValue(loop)
+  const value = repeatOf(loop)
   // Kept while the dialog closes, so its words don't change on the way out.
   const [asked, setAsked] = useState<{ repeat: RepeatValue; button: string }>({ repeat: "weekly", button: "Turn on" })
   const [asking, setAsking] = useState(false)

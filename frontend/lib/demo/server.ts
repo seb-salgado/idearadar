@@ -7,7 +7,10 @@
  * a watchlist is refused with the code "demo". Plain logic with the files and
  * the clock handed in, so it also runs under plain `node` (tests/).
  */
+import { plural } from "../format.ts"
 import { shortAppName } from "../search.ts"
+import { messageOf } from "../watch-ideas.ts"
+import { DEMO_IDEAS, ideaIn, type DemoIdea } from "./ideas.ts"
 import type {
   Activity, AppResult, AppStatus, ChartData, ChatRecord, Choice, Finding, GroupingStatus, Limits, Loop,
   PlanCardData, RowRating, RunRecord, SearchResults, StepKey, StoreApp, SuggestedApp, Turn,
@@ -54,10 +57,10 @@ const FINISH_MS = 900
 const ok = (body?: unknown): Answer => ({ status: 200, body })
 const refuse = (status: number, code: string, message: string, more: object = {}): Answer =>
   ({ status, body: { detail: { code, message, loop_id: null, run_id: null, ...more } } })
-const NOT_IN_DEMO = refuse(403, "demo", "This is a demo, so nothing new runs here.")
+const NOT_IN_DEMO = refuse(403, "demo", "This is a demo.")
 const GONE = refuse(404, "not_found", "It doesn’t exist any more.")
 
-const FREE_TEXT = "This demo plays recorded chats, so I can’t answer new messages here. Pick one below to see a real one, or get the code from GitHub to run your own."
+const FREE_TEXT = "This demo covers only these topics. Pick one to try it."
 
 /** The saved chats that can play again: ones that end in a run that worked, or
  *  that only ask something. */
@@ -81,6 +84,16 @@ export function recordingsOf(chats: ChatRecord[], runs: RunRecord[]): Recording[
     if (plan ? run?.result?.grouping !== "done" : run || said.some(s => s.reply.cards.length)) return []
     return [{ prompt: said[0].text, title: chat.title, label: plan?.name ?? said[0].text, said, run }]
   })
+}
+
+/** The recording as the answer to a short message. What was said was about a longer
+ *  one, so this goes straight to the last card, with words that only say what's on it. */
+function answering(recording: Recording, text: string): Recording {
+  const { reply } = recording.said.at(-1)!
+  const plan = reply.cards.find((c): c is PlanCardData => c.kind === "plan")
+  if (!plan) return recording
+  const words = `I’ve set up a watchlist called ${plan.name} with ${plural(plan.apps.length, "app")}. Start it when you’re ready.`
+  return { ...recording, said: [{ text, reply: { ...reply, text: words } }] }
 }
 
 /** The recorded run, as it was `ms` after it began, sped up. */
@@ -226,8 +239,9 @@ export function createDemoServer(files: { base: () => Promise<DemoBase>; loop: (
     return { ...chat, turns, replying }
   }
 
+  const recordingOf = (idea: DemoIdea | undefined) => idea && recordings.find(r => r.label === idea.watchlist)
   const asChoices = (): Choice[] =>
-    recordings.map((r, i) => ({ action_id: `demo_${i}`, label: r.label, kind: "reply", price_usd: null, used: false }))
+    DEMO_IDEAS.filter(recordingOf).map(({ label }) => ({ action_id: `demo_${label}`, label, kind: "reply", price_usd: null, used: false }))
   /** What was on screen, for good: a chat only plays one recording at a time. */
   function settle(id: number): Turn[] {
     const turns = chatAt(id)?.turns ?? []
@@ -252,12 +266,14 @@ export function createDemoServer(files: { base: () => Promise<DemoBase>; loop: (
   function write(id: number | null, text: string): Answer {
     if (id !== null && !chats.has(id)) return GONE
     const chatId = id ?? nextChat++
-    const recording = recordings.find(r => r.prompt === text.trim())
+    const words = text.trim()
+    const asked = recordingOf(ideaIn(words))
+    const recording = asked ? answering(asked, words) : recordings.find(r => r.prompt === words)
     if (recording) return play(chatId, recording)
     if (isLive(replays.has(chatId) ? replayRun(replays.get(chatId)!) : null)) return NOT_IN_DEMO
     const before = id === null ? [] : settle(chatId)
     chats.set(chatId, {
-      ...(chats.get(chatId) ?? { id: chatId, title: text.trim().slice(0, 40), replying: false, unread: false }), updated_at: stamp(),
+      ...(chats.get(chatId) ?? { id: chatId, title: words.slice(0, 40), replying: false, unread: false }), updated_at: stamp(),
       turns: [...before, { role: "user", text }, {
         role: "assistant", status: "done", error: null, searched_apps: null, text: FREE_TEXT, cards: [], choices: asChoices(),
       }],
@@ -268,8 +284,9 @@ export function createDemoServer(files: { base: () => Promise<DemoBase>; loop: (
   function act(id: number, actionId: string): Answer {
     const chat = chatAt(id)
     if (!chat) return GONE
-    const picked = /^demo_(\d+)$/.exec(actionId)
-    if (picked) return recordings[Number(picked[1])] ? play(id, recordings[Number(picked[1])]) : GONE
+    const idea = DEMO_IDEAS.find(i => actionId === `demo_${i.label}`)
+    const recording = recordingOf(idea)
+    if (idea && recording) return play(id, answering(recording, messageOf(idea, [])))
     const r = replays.get(id)
     const open = chat.turns.some(t => t.role === "assistant" && t.cards.some(c => c.card_id === actionId && c.state === "open"))
     if (!r || !open || chat.replying || !r.recording.run) return NOT_IN_DEMO

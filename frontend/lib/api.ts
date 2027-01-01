@@ -1,4 +1,5 @@
 import { Idea, IdeaFilters, Theme, SchedulerSettings, Finding, GroupingStatus, AgentState, AppStatus, Activity, StoreApp, SuggestedApp, Loop, LoopUpdate, ChatRecord, Limits, PlanEdit, RunRecord, ChartData, RowRating, SearchFinding, SearchResults } from "./types"
+import type { LoopEdit } from "./loop-edit"
 import type { NewLoop } from "./new-loop"
 import { DEMO } from "./demo/config"
 import { isGone, refusedBy } from "./refused"
@@ -177,24 +178,6 @@ export async function saveRowRating(
   return res.json()
 }
 
-/** Changes only a rating's note, keeping its verdict and level. */
-export async function saveRowRatingNote(personId: number, note: string): Promise<RowRating> {
-  const res = await send(`${BASE_URL}/api/people/${personId}/rating/note`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ note }),
-  })
-  if (!res.ok) throw new Error(`saveRowRatingNote failed: ${res.status}`)
-  return res.json()
-}
-
-/** Forgets the rating, so the finding shows Claude's level again. */
-export async function clearRowRating(personId: number): Promise<void> {
-  const res = await send(`${BASE_URL}/api/people/${personId}/rating`, { method: "DELETE" })
-  if (!res.ok) throw new Error(`clearRowRating failed: ${res.status}`)
-}
-
-
 // ── ⌘K search ─────────────────────────────────────────────────────────────
 
 export async function searchEverything(q: string, signal?: AbortSignal): Promise<SearchResults> {
@@ -267,14 +250,7 @@ export async function searchAppStore(q: string, signal?: AbortSignal): Promise<S
 /** Every change to a loop's apps answers with the id Undo takes, or null when
  *  there was nothing to change. */
 async function changeApps(action: string, loopId: number, body: object): Promise<number | null> {
-  const params = withLoop(new URLSearchParams(), loopId)
-  const res = await send(`${BASE_URL}/api/apps/${action}?${params}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  })
-  if (!res.ok) throw new Error(`${action} app failed: ${res.status}`)
-  return (await res.json()).change_id
+  return (await request<{ change_id: number | null }>(`/apps/${action}?loop_id=${loopId}`, "POST", body)).change_id
 }
 
 /** Adds an app, or brings it back if it was removed. */
@@ -285,3 +261,10 @@ export const restoreApp = (loopId: number, id: string) => changeApps("restore", 
 export const declineApp = (loopId: number, id: string) => changeApps("dismiss", loopId, { id })
 /** Takes back the loop's last change. */
 export const undoAppChange = (loopId: number, changeId: number) => changeApps("undo", loopId, { change_id: changeId })
+
+/** Saves what was changed on a loop's card. Its apps go one by one, as in the
+ *  Activity tab: that keeps its log, and what was removed, right. */
+export async function saveLoopEdit(loopId: number, { apps, limits }: LoopEdit): Promise<void> {
+  if (limits) await updateLoop(loopId, { limits })
+  for (const a of apps) await (a.what === "add" ? addApp(loopId, a.app.id, a.app.name) : removeApp(loopId, a.id))
+}

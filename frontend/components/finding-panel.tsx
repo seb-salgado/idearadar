@@ -3,7 +3,7 @@
 /*
  * The finding panel (chats 2026-12-16 and 2026-12-18), whose pieces the
  * Insights tab's panel (chart-reviews.tsx) is built from: a top row with Close
- * on the left and Rate and Export on the right, the title with the details
+ * on the left and Export on the right, the title with the details
  * right under it as icon-labelled rows, then the Description and App Store
  * reviews sections, each under a quiet title.
  *
@@ -20,11 +20,7 @@
  * panel's top and bottom. Details rows sit on Fluid's 36px row.
  */
 
-import {
-  createContext, useContext, useEffect, useRef, useState,
-  type ReactElement, type ReactNode, type RefObject,
-} from "react"
-import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
+import { useState, type ReactNode, type RefObject } from "react"
 import {
   IconChartBarPopular,
   IconClock,
@@ -32,20 +28,18 @@ import {
   IconX,
 } from "@tabler/icons-react"
 import type { IconComponent } from "@/lib/icon-context"
-import type { Finding, FoundIn, RowRating as RowRatingValue } from "@/lib/types"
+import type { Finding, FoundIn, RowRating } from "@/lib/types"
 import { AppChip } from "@/components/app-chip"
 import { AppIcon } from "@/components/app-icon"
 import { OpportunityPotentialBadge } from "@/components/opportunity-potential-badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Tooltip } from "@/components/ui/tooltip"
-import { DatePickerPopupFrame } from "@/components/ui/date-picker-core"
 import { ExportMenu, type ExportDoc } from "@/components/export-menu"
-import { RowRating } from "@/components/row-rating"
+import { PotentialMenu } from "@/components/potential-menu"
 import { ReviewList, UnmatchedQuotes, unmatchedQuotes } from "@/components/source-reviews"
 import { focusRing } from "@/lib/focus-ring"
 import { fontWeights } from "@/lib/font-weight"
-import { spring, exitFallbackMs } from "@/lib/springs"
 import { typeClass } from "@/lib/type-scale"
 import { scoreLabel } from "@/lib/opportunity-score"
 import { scoreReason } from "@/lib/score-reason"
@@ -63,27 +57,26 @@ export interface FindingPanelProps {
   onClose: () => void
   /** An app's chip: the Findings table, filtered to that app. */
   onShowApp: (appName: string) => void
-  /** Leave it out for a finding that can't be rated: no Rate button then. */
-  onRated?: (rowId: number, rating: RowRatingValue | null) => void
+  /** Leave it out for a finding whose level can't be changed. */
+  onRated?: (rowId: number, rating: RowRating) => void
 }
 
 const semibold = { fontVariationSettings: fontWeights.semibold }
 
 /** The panel's contents. FindingDetail keys it by row, so each row starts
- *  scrolled to the top with its rating closed. */
+ *  scrolled to the top with its menu closed. */
 export function FindingPanel({
   row, titleRef, exportDoc, onClose, onShowApp, onRated,
 }: FindingPanelProps) {
   return (
     <>
       <PanelTop onClose={onClose}>
-        {onRated && <RatingPopover row={row} onRated={onRated} trigger={<RateButton rated={!!row.rating} />} />}
         <ExportMenu doc={exportDoc} variant="secondary" />
       </PanelTop>
       <div className="flex-1 min-h-0 overflow-y-auto">
         <section className="flex flex-col gap-2 px-5 py-6">
           <NeedTitle row={row} titleRef={titleRef} />
-          <DetailsRows row={row} onShowApp={onShowApp} />
+          <DetailsRows row={row} onShowApp={onShowApp} onRated={onRated} />
         </section>
         <InsetDivider />
         <section className="flex flex-col gap-2 px-5 py-6">
@@ -108,7 +101,7 @@ export function FindingPanel({
 // The panel's top row
 // ---------------------------------------------------------------------------
 
-/** Close on the left, then `children` (Rate, Export) on the right. The
+/** Close on the left, then `children` (Export) on the right. The
  *  line under it is the panel's only full-width divider. -ml-1.5 lines the
  *  X itself up with the content's 20px edge rather than the button's
  *  invisible bounds; on the right, Export's visible frame ends on it. */
@@ -124,23 +117,6 @@ export function PanelTop({ onClose, children }: { onClose: () => void; children?
     </div>
   )
 }
-
-/** Rate as a Fluid Button, the same variant and size as Export beside it,
- *  and text only: "Rate", or "Rated" once there's a rating. */
-function RateButton({ rated, ...props }: { rated: boolean } & React.ComponentProps<typeof Button>) {
-  return (
-    <Button variant="secondary" size="compact" {...props}>
-      {rated ? "Rated" : "Rate"}
-    </Button>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// The panel, as the rating popover's limits
-// ---------------------------------------------------------------------------
-
-/** The panel's element, so a popover opened inside it stays inside it. */
-export const PanelBoundary = createContext<HTMLElement | null>(null)
 
 // ---------------------------------------------------------------------------
 // Text and layout pieces
@@ -159,10 +135,6 @@ function NeedTitle({ row, titleRef }: { row: Finding; titleRef: RefObject<HTMLHe
       {displayName(row.name)}
     </h2>
   )
-}
-
-function Muted({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn(typeClass("body"), "text-muted-foreground", className)}>{children}</p>
 }
 
 /** A break between two sections: Fluid's Separator, on the content's 20px
@@ -206,7 +178,7 @@ export function DetailRow({ icon: Icon, label, children }: { icon: IconComponent
   )
 }
 
-/** The potential's badge, with why it got that level in a tooltip. The badge
+/** The potential's badge where it can't be changed, with why it got that level in a tooltip. The badge
  *  alone when there's no reason to give. A button, so the keyboard reaches the
  *  tooltip too. A press holds it open: Base UI's tooltip closes on one, which
  *  would leave a click or a tap with nothing to see. */
@@ -239,101 +211,17 @@ function Potential({ row }: { row: Finding }) {
 }
 
 /** Found in (every app, the one with most reviews first), Potential (its badge,
- *  the reason on hover), Updated. */
-function DetailsRows({ row, onShowApp }: Pick<FindingPanelProps, "row" | "onShowApp">) {
+ *  the reason on hover, a click to change it), Updated. */
+function DetailsRows({ row, onShowApp, onRated }: Pick<FindingPanelProps, "row" | "onShowApp" | "onRated">) {
   return (
     <div className="flex flex-col">
       <DetailRow icon={IconDeviceMobile} label="Found in"><AppChips apps={row.apps} onShowApp={onShowApp} /></DetailRow>
       <DetailRow icon={IconChartBarPopular} label="Potential">
         <div className="flex h-9 items-center">
-          <Potential row={row} />
+          {onRated ? <PotentialMenu row={row} onRated={onRated} /> : <Potential row={row} />}
         </div>
       </DetailRow>
       <DetailRow icon={IconClock} label="Updated">{updatedDay(row.updated_at)}</DetailRow>
-    </div>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// The rating, in a popover
-// ---------------------------------------------------------------------------
-
-type PopupActions = { unmount: () => void; close: () => void }
-
-/** The rating behind a click, anchored under its trigger's right edge.
- *  Base UI's Popover owns positioning, outside press, Escape and focus
- *  return; the frame is the installed DatePicker popup's (Fluid's elevated
- *  surface and spring). */
-function RatingPopover({
-  row, onRated, trigger,
-}: {
-  row: Finding
-  onRated: NonNullable<FindingPanelProps["onRated"]>
-  /** The trigger element. It gets `aria-expanded` and the click from Base UI. */
-  trigger: ReactElement
-}) {
-  const [open, setOpen] = useState(false)
-  const popup = useRef<HTMLDivElement>(null)
-  // The panel is the popover's limit: it never sticks out over the table,
-  // and at the panel's narrowest it narrows to fit with 8px either side.
-  const panel = useContext(PanelBoundary)
-  const [width, setWidth] = useState(320)
-  // Hold the unmount until the exit spring ends, as the DatePicker does.
-  const actionsRef = useRef<PopupActions | null>(null)
-  useEffect(() => {
-    if (open) return
-    const id = setTimeout(() => actionsRef.current?.unmount(), exitFallbackMs(spring.fast))
-    return () => clearTimeout(id)
-  }, [open])
-
-  return (
-    <PopoverPrimitive.Root
-      open={open}
-      actionsRef={actionsRef}
-      modal={false}
-      onOpenChange={(next, details) => {
-        if (!next) details.preventUnmountOnClose()
-        else if (panel) setWidth(Math.min(320, panel.getBoundingClientRect().width - 16))
-        setOpen(next)
-      }}
-    >
-      <PopoverPrimitive.Trigger render={trigger} />
-      <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner
-          side="bottom"
-          align="end"
-          sideOffset={6}
-          collisionPadding={8}
-          collisionBoundary={panel ?? "clipping-ancestors"}
-          className="z-[var(--z-popover,60)] outline-none"
-        >
-          {/* The cursor starts on the popup: on the first level it would look picked. */}
-          <PopoverPrimitive.Popup ref={popup} initialFocus={popup} tabIndex={-1} className="outline-none" aria-label="Your rating">
-            <DatePickerPopupFrame
-              open={open}
-              onExitComplete={() => actionsRef.current?.unmount()}
-              className="p-4 select-text"
-            >
-              <div style={{ width: width - 32 }}>
-                <RatingContent row={row} onRated={onRated} />
-              </div>
-            </DatePickerPopupFrame>
-          </PopoverPrimitive.Popup>
-        </PopoverPrimitive.Positioner>
-      </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
-  )
-}
-
-/** The rating with its question. */
-function RatingContent({ row, onRated }: { row: Finding; onRated: NonNullable<FindingPanelProps["onRated"]> }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1">
-        <p className={typeClass("body")} style={semibold}>How would you rate its potential?</p>
-        <Muted>{row.claude_score != null ? `Claude rated it ${scoreLabel(row.claude_score).toLowerCase()}.` : "Claude didn’t rate it."}</Muted>
-      </div>
-      <RowRating row={row} onRated={onRated} />
     </div>
   )
 }

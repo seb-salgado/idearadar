@@ -1,9 +1,9 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import type { Finding, RowRating as RowRatingValue } from "@/lib/types"
+import { useEffect, useRef } from "react"
+import type { Finding, RowRating } from "@/lib/types"
 import { exportFilename, findingMarkdown } from "@/lib/finding-export"
-import { FindingPanel, PanelBoundary } from "@/components/finding-panel"
+import { FindingPanel } from "@/components/finding-panel"
 
 /** Contents of the side peek: one finding, with every app's reviews. */
 export function FindingDetail({
@@ -14,7 +14,7 @@ export function FindingDetail({
   loopName: string
   onClose: () => void
   onShowApp: (appName: string) => void
-  onRated?: (rowId: number, rating: RowRatingValue | null) => void
+  onRated?: (rowId: number, rating: RowRating) => void
 }) {
   // When the row swaps in place and focus fell to the page, move focus to
   // the new row's title (the keyboard would otherwise sit on the body). Only
@@ -29,27 +29,22 @@ export function FindingDetail({
     if (document.activeElement === document.body) titleRef.current?.focus()
   }, [row.id])
 
-  // The panel's element: rating popovers stay inside it.
-  const [panel, setPanel] = useState<HTMLDivElement | null>(null)
-
-  // Keyed by row, so each row starts scrolled to the top with its rating
+  // Keyed by row, so each row starts scrolled to the top with its menu
   // closed.
   return (
-    <div ref={setPanel} className="flex flex-col h-full overflow-hidden">
-      <PanelBoundary.Provider value={panel}>
-        <FindingPanel
-          key={row.id}
-          row={row}
-          titleRef={titleRef}
-          exportDoc={{
-            markdown: () => findingMarkdown(row, { loopName, exportedAt: new Date() }),
-            filename: exportFilename(row.name),
-          }}
-          onClose={onClose}
-          onShowApp={onShowApp}
-          onRated={onRated}
-        />
-      </PanelBoundary.Provider>
+    <div className="flex flex-col h-full overflow-hidden">
+      <FindingPanel
+        key={row.id}
+        row={row}
+        titleRef={titleRef}
+        exportDoc={{
+          markdown: () => findingMarkdown(row, { loopName, exportedAt: new Date() }),
+          filename: exportFilename(row.name),
+        }}
+        onClose={onClose}
+        onShowApp={onShowApp}
+        onRated={onRated}
+      />
     </div>
   )
 }

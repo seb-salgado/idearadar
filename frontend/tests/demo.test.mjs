@@ -1,7 +1,10 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { DEMO_IDEAS } from "../lib/demo/ideas.ts"
 import { createDemoServer, recordingsOf, runAt } from "../lib/demo/server.ts"
 import { problemOf, refusedBy } from "../lib/refused.ts"
+import { tagsFor } from "../lib/watch-ideas.ts"
 
 const app = (id, name) => ({ app_id: id, name, icon_url: null, state: "read", reviews: 10, findings: 2, partial: false, oldest_review_at: null, newest_review_at: null, cut_short_at: null, can_retry: false })
 const RUN = {
@@ -75,12 +78,74 @@ test("a playing run can be stopped", async () => {
   assert.equal((await ask("GET", `/runs/${encodeURIComponent(run.id)}`)).state, "stopped")
 })
 
-test("your own words get an answer that says it's a demo, with the recordings to pick", async () => {
-  const { ask } = setup()
+// The files the demo is built with.
+const saved = name => JSON.parse(readFileSync(new URL(`../public/demo/${name}.json`, import.meta.url)))
+const BASE = saved("base")
+function realDemo() {
+  let time = Date.parse("2027-01-10T12:00:00Z")
+  const handle = createDemoServer({ base: async () => structuredClone(BASE), loop: async id => saved(id) }, () => time)
+  return { ask: async (method, path, body) => (await handle(method, `/api${path}`, body)).body, wait: ms => { time += ms } }
+}
+const planIn = chat => chat.turns.findLast(t => t.role === "assistant" && t.cards.length)?.cards.find(c => c.kind === "plan")
+
+test("the demo suggests the apps of its own watchlists", () => {
+  const plans = BASE.chats.map(c => c.turns.flatMap(t => t.cards ?? []).find(c => c.kind === "plan"))
+  assert.deepEqual(DEMO_IDEAS.map(i => i.watchlist).sort(), BASE.loops.map(l => l.name).sort())
+  for (const { watchlist, apps } of DEMO_IDEAS) {
+    assert.deepEqual(apps.map(a => a.id), plans.find(p => p.name === watchlist).apps.map(a => a.id))
+  }
+})
+
+test("whatever the tags write plays that topic's chat, in the words that were sent", async () => {
+  const { ask, wait } = realDemo()
+  const before = JSON.stringify(await ask("GET", "/chats"))
+  const ids = []
+  for (const { label, watchlist, apps } of DEMO_IDEAS) {
+    const tap = (draft, tag) => tagsFor(draft, DEMO_IDEAS).tags.find(t => t.label === tag).text
+    const messages = [tap("", label)]
+    for (const app of apps) messages.push(tap(messages.at(-1), app.name))
+    messages.push(...messages.slice(1).map(m => tap(m, label)))
+    messages.push(`${messages[0].toUpperCase()}  `, `${messages[2].toLowerCase()}.`, label)
+    for (const text of messages) {
+      const { id } = await ask("POST", "/chats", { text })
+      ids.push(id)
+      wait(2000)
+      const chat = await ask("GET", `/chats/${id}`)
+      assert.equal(chat.turns.length, 2, text)
+      assert.equal(chat.turns[0].text, text.trim())
+      const plan = planIn(chat)
+      assert.equal(plan?.name, watchlist, text)
+      assert.equal(plan.state, "open")
+      assert.equal(chat.turns[1].text, `I’ve set up a watchlist called ${watchlist} with ${plan.apps.length} apps. Start it when you’re ready.`)
+    }
+    // And its run plays to the end.
+    await ask("POST", `/chats/${ids.at(-1)}/actions/${planIn(await ask("GET", `/chats/${ids.at(-1)}`)).card_id}`, {})
+    wait(60_000)
+    assert.equal((await ask("GET", `/chats/${ids.at(-1)}`)).turns.at(-1).role, "result")
+  }
+  assert.equal(JSON.stringify((await ask("GET", "/chats")).filter(c => !ids.includes(c.id))), before)
+})
+
+test("a recorded message still plays word for word", async () => {
+  const { ask, wait } = realDemo()
+  const [prompt, reply] = BASE.chats.find(c => c.turns[0].text.includes("called Weather")).turns
+  const { id } = await ask("POST", "/chats", { text: prompt.text })
+  wait(2000)
+  assert.deepEqual((await ask("GET", `/chats/${id}`)).turns.map(t => t.text), [prompt.text, reply.text])
+})
+
+test("your own words get an answer that says it's a demo, with the topics to pick", async () => {
+  const { ask, wait } = realDemo()
+  for (const text of ["Track cat apps", "Weather apps for sailors", "Apps like", "Apps like Strava", "Apps like Planta and YNAB"]) {
+    const chat = await ask("POST", "/chats", { text })
+    assert.match(chat.turns[1].text, /demo/, text)
+    assert.deepEqual(chat.turns[1].choices.map(c => c.label), DEMO_IDEAS.map(i => i.label))
+  }
   const chat = await ask("POST", "/chats", { text: "Track cat apps" })
-  assert.match(chat.turns[1].text, /demo/)
-  const played = await ask("POST", `/chats/${chat.id}/actions/${chat.turns[1].choices[0].action_id}`, {})
-  assert.equal(played.turns[2].text, "Track banks")
+  const played = await ask("POST", `/chats/${chat.id}/actions/${encodeURIComponent(chat.turns[1].choices[1].action_id)}`, {})
+  assert.equal(played.turns[2].text, "Cooking apps")
+  wait(2000)
+  assert.equal(planIn(await ask("GET", `/chats/${chat.id}`)).name, "Home cooking")
 })
 
 test("a rating lasts until the page is reloaded, and never reaches the files", async () => {

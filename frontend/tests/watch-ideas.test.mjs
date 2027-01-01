@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { starsOf, starsText, withStarsOf } from "../lib/limits.ts"
+import { DEMO_IDEAS } from "../lib/demo/ideas.ts"
 import { IDEAS, tagsFor } from "../lib/watch-ideas.ts"
 
 const tap = (draft, label) => tagsFor(draft).tags.find(t => t.label === label).text
@@ -36,6 +37,14 @@ test("typing narrows the tags, and deleting letter by letter keeps them", () => 
 
 test("no tags beside your own words, which a tap would replace", () => {
   for (const own of ["Something else", "Running apps for beginners", "Apps like Strava for beginners"]) assert.deepEqual(labels(own), [])
+})
+
+test("the demo's ideas work the same way", () => {
+  const tagOf = (draft, label) => tagsFor(draft, DEMO_IDEAS).tags.find(t => t.label === label)
+  assert.deepEqual(tagsFor("", DEMO_IDEAS).tags.map(t => t.label), DEMO_IDEAS.map(i => i.label))
+  const draft = tagOf(tagOf(tagOf("", "Plant care").text, "Planta").text, "Greg").text
+  assert.equal(draft, "Plant care apps like Planta and Greg")
+  assert.equal(tagOf(draft, "Plant care").text, "Apps like Planta and Greg")
 })
 
 test("a range of stars reads as one number when it's only that one", () => {

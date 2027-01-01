@@ -124,7 +124,7 @@ export function LoopSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton icon={IconPlus} isActive={newChatActive} onClick={onNewChat}>
-              New watchlist
+              New
             </SidebarMenuButton>
           </SidebarMenuItem>
           {/* The visible way into the ⌘K palette (chat 2026-10-30). The

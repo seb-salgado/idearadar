@@ -33,7 +33,7 @@ export function DemoNotice() {
             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={spring.moderate}
             className="pointer-events-auto flex items-center gap-3 rounded-xl bg-surface-3 py-2 pl-4 pr-2 shadow-surface-3"
           >
-            <p className={cn(typeClass("body"), "text-pretty")}>This is a demo, so nothing new runs here.</p>
+            <p className={cn(typeClass("body"), "text-pretty")}>This is a demo. You can run the full version yourself.</p>
             <Button
               variant="secondary" size="compact" leadingIcon={IconBrandGithub} render={<a href={REPO_URL} target="_blank" rel="noreferrer" />}
               nativeButton={false}

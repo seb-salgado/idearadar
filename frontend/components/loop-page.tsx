@@ -5,7 +5,7 @@ import { IconDownload, IconMail, IconMailOpened } from "@tabler/icons-react"
 import type { ColumnFiltersState } from "@tanstack/react-table"
 import { ActivityTab } from "@/components/activity-tab"
 import { AddApp } from "@/components/add-app"
-import { AppTopbar, type RepeatValue } from "@/components/app-topbar"
+import { AppTopbar } from "@/components/app-topbar"
 import { ChartReviews } from "@/components/chart-reviews"
 import { ChartsTab } from "@/components/charts-tab"
 import type { PaletteApp, PaletteTarget } from "@/components/command-palette"
@@ -33,13 +33,14 @@ import {
 import { scoreGroupKey } from "@/lib/opportunity-score"
 import type { LoopTab } from "@/lib/place"
 import { readLastCount, saveLastCount } from "@/lib/last-count"
+import type { LoopEdit } from "@/lib/loop-edit"
 import { isGone, problemOf, type Problem } from "@/lib/refused"
 import { emptyFindings } from "@/lib/run-text"
 import type { Runs } from "@/lib/runs"
 import { rememberOpened } from "@/lib/search"
 import { useSuggestedApps } from "@/lib/suggested-apps"
 import { typeClass } from "@/lib/type-scale"
-import type { ChartData, Finding, GroupingStatus, Loop, RowRating, RunFinding } from "@/lib/types"
+import type { ChartData, Finding, GroupingStatus, Loop, RepeatValue, RowRating, RunFinding } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 /** `ids` that are still in `present`. The same set when none have gone. */
@@ -62,11 +63,12 @@ export interface LoopPageHandle {
  * nothing of one loop is ever on screen, or acted on, under another's name.
  */
 export function LoopPage({
-  ref, loop, tab, shown, opening, runs, chatIds,
+  ref, loop, loops, tab, shown, opening, runs, chatIds,
   onTab, onRun, onStop, onRepeatChange, onOpenLoop, onOpenChat, onLoopChanged, onApps, onChecked,
 }: {
   ref: Ref<LoopPageHandle>
   loop: Loop
+  loops: Loop[]
   tab: LoopTab
   /** False while a chat is on screen, which keeps the filters and open panels. */
   shown: boolean
@@ -76,7 +78,7 @@ export function LoopPage({
   chatIds: number[]
   onTab: (tab: LoopTab) => void
   /** These three reject when the server refuses. */
-  onRun: () => Promise<unknown>
+  onRun: (price: number, edit: LoopEdit | null) => Promise<unknown>
   onStop: (runId: string) => Promise<unknown>
   onRepeatChange: (repeat: RepeatValue, price?: number) => Promise<unknown>
   onOpenLoop: (loopId: number) => void
@@ -132,6 +134,7 @@ export function LoopPage({
   // the browser.
   const [display, setDisplay] = useDisplayOptions()
   const [appIconUrls, setAppIconUrls] = useState<Record<string, string | null>>({})
+  const [appNames, setAppNames] = useState<Record<string, string>>({})
   // Rows ticked for a batch action. Cleared whenever what the table shows
   // changes (a filter, the search, another tab), so a batch action
   // never reaches a row that is out of sight.
@@ -217,6 +220,7 @@ export function LoopPage({
         const seeds = Object.fromEntries(apps.map(a => [a.app_id, a.icon_url ?? null]))
         seedIconCache(seeds)
         setAppIconUrls(seeds)
+        setAppNames(Object.fromEntries(apps.map(a => [a.app_id, a.app_name])))
         onApps(loopId, apps.filter(a => a.status === "active"))
       })
       .catch(err => {
@@ -279,11 +283,10 @@ export function LoopPage({
     })
   }, [rows, loadData])
 
-  // The user rated a row (or cleared it): its panel shows the user's level, or Claude's
-  // again, at once. Then a load brings everything that follows from it in
+  // The user changed a row's level: its panel shows it at once. Then a load brings everything that follows from it in
   // line: its group in the table, and the needs on the Insights tab.
-  const applyRating = useCallback((rowId: number, rating: RowRating | null) => {
-    setRows(prev => prev.map(r => (r.id === rowId ? { ...r, rating, score: rating ? rating.level : r.claude_score } : r)))
+  const applyRating = useCallback((rowId: number, rating: RowRating) => {
+    setRows(prev => prev.map(r => (r.id === rowId ? { ...r, rating, score: rating.level } : r)))
     loadData()
   }, [loadData])
 
@@ -409,6 +412,8 @@ export function LoopPage({
     <>
         <AppTopbar
           loop={loop}
+          apps={loop.curated_apps.map(id => ({ id, name: appNames[id] ?? loop.app_names[id] ?? id, icon_url: appIconUrls[id] ?? null }))}
+          loops={loops}
           live={runs.live}
           unreachable={runs.unreachable}
           onRun={onRun}

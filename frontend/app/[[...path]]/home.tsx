@@ -13,8 +13,9 @@ import { RunStatus } from "@/components/run-steps"
 import { CollapsedSidebarToggle } from "@/components/sidebar-toggle"
 import { Button } from "@/components/ui/button"
 import { SidebarInset } from "@/components/ui/sidebar"
-import { deleteLoop, fetchFindings, fetchLoops, markLoopSeen, startLoop, startRun, stopRun, updateLoop } from "@/lib/api"
+import { deleteLoop, fetchFindings, fetchLoops, markLoopSeen, saveLoopEdit, startLoop, startRun, stopRun, updateLoop } from "@/lib/api"
 import { useChats } from "@/lib/chats"
+import type { LoopEdit } from "@/lib/loop-edit"
 import { opensNewLoop, outcomeOf, sameAttempt, type Attempt, type NewLoop } from "@/lib/new-loop"
 import { pathOf, placeOf, type LoopTab, type Place } from "@/lib/place"
 import { DEMO } from "@/lib/demo/config"
@@ -215,12 +216,22 @@ export default function Home() {
     throw err
   })
 
-  const handleRun = (loop: Loop) => atPrice(loop.id, startRun(loop.id, loop.full_run_estimate_usd))
-    .then(runs.put, err => {
+  async function handleRun(id: number, price: number, edit: LoopEdit | null) {
+    if (edit) {
+      try {
+        await saveLoopEdit(id, edit)
+      } finally {
+        // Also when only some of it was saved: the next press saves what's left.
+        const now = await refreshLoops()
+        if (now) setLoops(now)
+      }
+    }
+    await atPrice(id, startRun(id, price)).then(runs.put, err => {
       runs.poll()
       // It was started somewhere else, which is what was asked for.
       if (!(err instanceof Refused && err.detail.code === "already_running")) throw err
     })
+  }
   const handleStop = (runId: string) => stopRun(runId).then((run: RunRecord) => runs.put(run), err => { runs.poll(); throw err })
   const handleRepeatChange = (loop: Loop, repeat: RepeatValue, price?: number) =>
     atPrice(loop.id, updateLoop(loop.id, repeat === "off" ? { schedule_enabled: false }
@@ -343,10 +354,10 @@ export default function Home() {
 
         {selectedLoop && (
           <LoopPage
-            key={selectedLoop.id} ref={loopPage} loop={selectedLoop} tab={tab} shown={view === "loop"} opening={opening} runs={runs}
+            key={selectedLoop.id} ref={loopPage} loop={selectedLoop} loops={loops ?? []} tab={tab} shown={view === "loop"} opening={opening} runs={runs}
             chatIds={(chats.chats ?? []).map(c => c.id)}
             onTab={next => go({ kind: "loop", id: selectedLoop.id, tab: next })}
-            onRun={() => handleRun(selectedLoop)} onStop={handleStop}
+            onRun={(price, edit) => handleRun(selectedLoop.id, price, edit)} onStop={handleStop}
             onRepeatChange={(repeat, price) => handleRepeatChange(selectedLoop, repeat, price)}
             onOpenLoop={openLoop} onOpenChat={openChat} onLoopChanged={refreshLoops} onApps={onApps} onChecked={onChecked}
           />

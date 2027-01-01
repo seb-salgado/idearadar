@@ -20,7 +20,6 @@ import { ActivitySettings } from "@/components/activity-settings"
 import { ActivityBox, RunLog } from "@/components/activity-log"
 import { withStars } from "@/components/chat-lines"
 import { FoundInIcons } from "@/components/found-in"
-import { repeatValue } from "@/components/app-topbar"
 import { TryAgain } from "@/components/try-again"
 import { LiveSteps, useRunSeconds } from "@/components/run-steps"
 import { FluidHoverHighlight } from "@/components/fluid-hover-highlight"
@@ -36,6 +35,7 @@ import { displayName, formatDate, formatDuration, plural } from "@/lib/format"
 import { isGone } from "@/lib/refused"
 import { logOf } from "@/lib/run-log"
 import { activityOf, clock, gapWords, isLive, sortedToo } from "@/lib/run-text"
+import { repeatOf } from "@/lib/schedules"
 import { shortAppName } from "@/lib/search"
 import { spring } from "@/lib/springs"
 import { typeClass } from "@/lib/type-scale"
@@ -238,7 +238,7 @@ const whenOf = (iso: string) => <When>{formatDate(iso)}</When>
 
 /** The next run and that it goes on after that, furthest away first. */
 function Upcoming({ loop, now }: { loop: Loop; now: Date }) {
-  const repeat = repeatValue(loop)
+  const repeat = repeatOf(loop)
   if (repeat === "off" || !loop.next_run_at) return <Event first icon={IconCalendar} title="No scheduled runs" />
   const next = new Date(loop.next_run_at)
   return (

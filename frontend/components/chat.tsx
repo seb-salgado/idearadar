@@ -16,7 +16,6 @@ import { PlanCard } from "@/components/plan-card"
 import { ProblemLine } from "@/components/problem-line"
 import { RunCard } from "@/components/run-card"
 import { RunResultMessage } from "@/components/run-result"
-import { DemoIdeas } from "@/components/demo-ideas"
 import { WatchIdeas } from "@/components/watch-ideas"
 import { Button } from "@/components/ui/button"
 import { InputMessage } from "@/components/ui/input-message"
@@ -25,6 +24,7 @@ import { CollapsedSidebarToggle } from "@/components/sidebar-toggle"
 import { afterScroll, afterTurns, isAtEnd, topFor, type Anchor } from "@/lib/chat-scroll"
 import { groupTurns, justSent, openAnswers, openChoices, planOf } from "@/lib/chat-turns"
 import { DEMO } from "@/lib/demo/config"
+import { DEMO_IDEAS } from "@/lib/demo/ideas"
 import { fontWeights } from "@/lib/font-weight"
 import { problemOf, type Problem } from "@/lib/refused"
 import { approvePrice, resultOf, textOf } from "@/lib/run-text"
@@ -33,7 +33,6 @@ import { typeClass } from "@/lib/type-scale"
 import { COMPOSER_ID } from "@/lib/use-action"
 import { cn } from "@/lib/utils"
 
-const Ideas = DEMO ? DemoIdeas : WatchIdeas
 const NO_TURNS: Turn[] = []
 const placeOf = (el: HTMLElement) => ({ top: el.scrollTop, height: el.scrollHeight, view: el.clientHeight })
 const muted = cn(typeClass("body"), "text-muted-foreground")
@@ -256,9 +255,9 @@ function Conversation({ chatId, box, onDraft, onSend, during, chats: store, loop
         <header className="flex h-12 shrink-0 items-center gap-3 border-b border-border px-4">
           <CollapsedSidebarToggle className="-ml-2 -mr-1" />
           <h2 className={cn(typeClass("body"), "min-w-0 truncate")} style={{ fontVariationSettings: fontWeights.semibold }}>
-            {chat?.title ?? (chatId === null ? "New watchlist" : "")}
+            {chat?.title ?? (chatId === null ? "New" : "")}
           </h2>
-          {chat?.recorded && <span className={cn(muted, "ml-auto shrink-0")}>Recorded chat, sped up</span>}
+          {chat?.recorded && <span className={cn(muted, "ml-auto shrink-0")}>Demo chat</span>}
           {chatId === null && (
             // Closed under the dialog: C can open it while the button is pointed at.
             // 32px around a 16px glyph, like the sidebar's icon buttons: icon-compact's
@@ -294,7 +293,7 @@ function Conversation({ chatId, box, onDraft, onSend, during, chats: store, loop
                 <div className="flex flex-col gap-4">
                   <ProblemLine problem={trouble} />
                   {/* Once the server has answered: without it there's no one to send to. */}
-                  {loops && !waiting && <Ideas draft={draft} onPreview={setPreview} onPick={fill} />}
+                  {loops && !waiting && <WatchIdeas ideas={DEMO ? DEMO_IDEAS : undefined} draft={draft} onPreview={setPreview} onPick={fill} />}
                 </div>
               </div>
             </div>

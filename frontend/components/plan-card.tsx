@@ -60,7 +60,7 @@ const NO_LOOPS: Loop[] = []
 /** `onLimits` makes the countries, the ratings, the period and the reviews
  *  editable, and `onApps` the apps. */
 export function PlanRows({ plan, apps = plan.apps, limits = plan.limits, price = plan.estimate_usd, locked = false, loops = NO_LOOPS, onApps, onLimits }: {
-  plan: PlanCardData
+  plan: Pick<PlanCardData, "apps" | "limits" | "estimate_usd" | "schedule">
   apps?: PlanApp[]
   limits?: Limits
   price?: number

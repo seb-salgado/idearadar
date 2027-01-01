@@ -27,7 +27,7 @@ const ALONE = "Apps like "
 
 /** "Running apps", "Running apps like Strava and Runna", or, without its kind,
  *  "Apps like Strava and Runna". Empty with nothing left to say. */
-function messageOf(kind: WatchIdea | null, apps: IdeaApp[]): string {
+export function messageOf(kind: WatchIdea | null, apps: IdeaApp[]): string {
   if (!kind && !apps.length) return ""
   return `${kind ? `${kind.label} apps` : "Apps"}${apps.length ? ` like ${listOf(apps.map(a => a.name))}` : ""}`
 }
@@ -43,14 +43,15 @@ function appsIn(draft: string, idea: WatchIdea, kind: WatchIdea | null): IdeaApp
 }
 
 /** The tags for what's in the box. `idea` is the one being written about, or null
- *  while there's none: the kinds to start from, or no tags beside your own words. */
-export function tagsFor(draft: string): { idea: string | null; tags: IdeaTag[] } {
+ *  while there's none: the kinds to start from, or no tags beside your own words.
+ *  The demo has its own `ideas`. */
+export function tagsFor(draft: string, ideas = IDEAS): { idea: string | null; tags: IdeaTag[] } {
   const starts = (text: string) => text.toLowerCase().startsWith(draft.toLowerCase())
-  const kind = IDEAS.find(i => draft.toLowerCase().startsWith(`${i.label} apps`.toLowerCase())) ?? null
+  const kind = ideas.find(i => draft.toLowerCase().startsWith(`${i.label} apps`.toLowerCase())) ?? null
   // With the kind taken out, the apps still say which idea it is.
-  const idea = kind ?? (draft.startsWith(ALONE) && draft.trim() !== ALONE.trim() ? IDEAS.find(i => appsIn(draft, i, null)) : undefined)
+  const idea = kind ?? (draft.startsWith(ALONE) && draft.trim() !== ALONE.trim() ? ideas.find(i => appsIn(draft, i, null)) : undefined)
   if (!idea) {
-    const kinds = IDEAS.map(i => ({ label: i.label, text: messageOf(i, []), picked: false }))
+    const kinds = ideas.map(i => ({ label: i.label, text: messageOf(i, []), picked: false }))
     // Deleted down to "Apps like", there's nothing left to go by.
     return { idea: null, tags: ALONE.startsWith(draft) ? kinds : kinds.filter(t => starts(t.text)) }
   }

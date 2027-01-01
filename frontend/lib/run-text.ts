@@ -64,10 +64,6 @@ export function runLabel(run: RunRecord): string {
 
 export const clock = (s: number) => s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`
 
-/** We only know how long a run of up to 100 reviews an app takes. */
-export const usualTimeOf = (cap: number | null | undefined) =>
-  cap != null && cap <= 100 ? "This usually takes 3 to 10 minutes." : null
-
 const STEP_STATES: Record<StepState, string> = {
   waiting: "Waiting", now: "Now", done: "Done", failed: "Failed", stopped: "Stopped", skipped: "Skipped",
 }

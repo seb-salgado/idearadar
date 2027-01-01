@@ -3,6 +3,7 @@
 import {
   useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject,
 } from "react"
+import { flushSync } from "react-dom"
 import { IconChevronRight } from "@tabler/icons-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Badge } from "@/components/ui/badge"
@@ -304,9 +305,9 @@ export function GroupedDataTable<Row extends { id: number }>({
   useLayoutEffect(() => {
     const el = root.current
     if (!el) return
-    const read = () => setBoxWidth(el.clientWidth)
-    read()
-    const observer = new ResizeObserver(read)
+    // At once, before the paint: a frame late, the sidebar opening pushed
+    // Updated past the edge of a box that was already narrower.
+    const observer = new ResizeObserver(() => flushSync(() => setBoxWidth(el.clientWidth)))
     observer.observe(el)
     return () => observer.disconnect()
   }, [root])

@@ -206,12 +206,16 @@ function Conversation({ chatId, box, onDraft, onSend, during, chats: store, loop
 
   // The message of the suggestion being pointed at.
   const [preview, setPreview] = useState<string | null>(null)
+  // The cursor came to the box from a suggestion, not from the user: the edge
+  // stays as it was, instead of darkening under a tag that was tapped.
+  const [quiet, setQuiet] = useState(false)
   /** A suggestion goes in the message box, to be sent or changed. */
   function fill(message: string) {
     onDraft(message)
     requestAnimationFrame(() => {
       const box = document.getElementById(COMPOSER_ID)
       if (!(box instanceof HTMLTextAreaElement)) return
+      if (document.activeElement !== box) setQuiet(true)
       box.focus({ preventScroll: true })
       box.setSelectionRange(message.length, message.length)
     })
@@ -229,7 +233,9 @@ function Conversation({ chatId, box, onDraft, onSend, during, chats: store, loop
         : openCard ? "Say what to change" : "Ask about your watchlists"}
       history={turns.flatMap(t => (t.role === "user" && !t.action_id ? [t.text] : []))}
       sendLabel="Send"
-      textareaProps={{ id: COMPOSER_ID, "aria-label": "Message" }}
+      textareaProps={{ id: COMPOSER_ID, "aria-label": "Message", onBlur: () => setQuiet(false) }}
+      // Undefined takes Fluid's focus and hover edge off, for the resting one.
+      style={quiet ? { boxShadow: undefined } : undefined}
       // One row that grows as you type: there is nothing beside the send button
       // to fill Fluid's second one. That one is the last div, next to the text.
       // One surface over the page. In dark mode Fluid's own resting edge is a 2%
@@ -284,7 +290,7 @@ function Conversation({ chatId, box, onDraft, onSend, during, chats: store, loop
             <div className="mx-auto grid min-h-full w-full max-w-160 grid-rows-2 gap-6 pt-6 pb-25">
               <div className="flex flex-col justify-end gap-1.5 text-center">
                 <h1 className="text-[22px] leading-7" style={{ fontVariationSettings: fontWeights.semibold }}>What should we look into?</h1>
-                <p className={muted}>
+                <p className={cn(typeClass("subtitle"), "text-muted-foreground")}>
                   We find unmet needs in app reviews and score their business potential.
                 </p>
               </div>

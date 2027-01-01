@@ -30,6 +30,8 @@ export function WatchIdeas({ ideas, draft, onPreview, onPick }: {
       {tags.filter(t => t.picked || !gone.includes(t.label)).map(({ label, text, picked, app }) => (
         <Button
           key={label} variant="tertiary" size="compact" active={picked} aria-pressed={picked}
+          // The cursor stays in the message box, whose edge would blink without it.
+          onMouseDown={e => e.preventDefault()}
           onMouseEnter={() => onPreview(text || null)} onMouseLeave={() => onPreview(null)}
           onFocus={() => onPreview(text || null)} onBlur={() => onPreview(null)}
           onClick={() => {

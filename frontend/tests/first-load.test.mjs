@@ -21,6 +21,6 @@ test("Motion comes from motion/react only, so the app has one copy", () => {
 const importers = path => files.filter(f => !f.includes("/date-picker") &&
   new RegExp(`^(import(?! type)|export(?! type)|\\}) [^;\\n]*from ["']@/components/${path}["']`, "m").test(read(f)))
 
-for (const part of ["chat", "charts-tab", "activity-tab", "command-palette", "new-loop-dialog", "run-dialog", "ui/date-picker", "ui/date-picker-core", "ui/calendar"]) {
+for (const part of ["chat", "charts-tab", "activity-tab", "command-palette", "search-page", "new-loop-dialog", "run-dialog", "ui/date-picker", "ui/date-picker-core", "ui/calendar"]) {
   test(`${part} loads apart from the page`, () => assert.deepEqual(importers(part), []))
 }

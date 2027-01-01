@@ -6,6 +6,7 @@ import { IconListSearch, IconHistory, IconPuzzle, IconQuote, IconSearch } from "
 import type { Loop, SearchFinding, SearchResults } from "@/lib/types"
 import { fetchPeopleBrief, searchEverything } from "@/lib/api"
 import { chipsThatFit } from "@/lib/fit"
+import type { SearchFor } from "@/lib/place"
 import { displayName, titleCase } from "@/lib/format"
 import { fontWeights } from "@/lib/font-weight"
 import { KeyCap } from "@/lib/key-cap"
@@ -51,7 +52,8 @@ interface Item {
 
 interface Section {
   key: string
-  label: string
+  /** Left out on the row that opens all the results. */
+  label?: string
   items: Item[]
   /** Apps sit side by side as chips rather than one per row. */
   chips?: boolean
@@ -151,7 +153,7 @@ function NeedName({ name, query, grow = true }: { name: string; query: string; g
  * ↑↓ move, Enter opens, Esc closes. It appears at rest: no entry animation.
  */
 export function CommandPalette({
-  open, onOpenChange, loops, currentLoop, currentApps, onOpen,
+  open, onOpenChange, loops, currentLoop, currentApps, onOpen, onSearch,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -159,6 +161,8 @@ export function CommandPalette({
   currentLoop: Loop | null
   currentApps: PaletteApp[]
   onOpen: (target: PaletteTarget) => void
+  /** Opens the search results, which span the watchlists. */
+  onSearch: (search: SearchFor) => void
 }) {
   // Base UI moves focus into the popup once it opens; aimed at the box, so
   // ↑↓ and Enter keep reaching it.
@@ -186,6 +190,7 @@ export function CommandPalette({
                 currentLoop={currentLoop}
                 currentApps={currentApps}
                 onOpen={target => { onOpenChange(false); onOpen(target) }}
+                onSearch={search => { onOpenChange(false); onSearch(search) }}
               />
             </SurfaceProvider>
           )}
@@ -196,13 +201,14 @@ export function CommandPalette({
 }
 
 function PaletteBody({
-  inputRef, loops, currentLoop, currentApps, onOpen,
+  inputRef, loops, currentLoop, currentApps, onOpen, onSearch,
 }: {
   inputRef: React.RefObject<HTMLInputElement | null>
   loops: Loop[]
   currentLoop: Loop | null
   currentApps: PaletteApp[]
   onOpen: (target: PaletteTarget) => void
+  onSearch: (search: SearchFor) => void
 }) {
   const [query, setQuery] = useState("")
   // The results of the latest query that has answered. Kept while the next
@@ -291,6 +297,20 @@ function PaletteBody({
     if (!results) return []
     const { data, query: shownQuery } = results
     const out: Section[] = []
+    if (data.total > 0) {
+      out.push({
+        key: "all",
+        items: [{
+          key: "all-results",
+          open: () => onSearch({ words: q, appId: null }),
+          render: () => (
+            <Row icon={glyph(IconSearch)}>
+              <span className={cn(typeClass("body"), "min-w-0 flex-1 truncate text-foreground")}>See all results</span>
+            </Row>
+          ),
+        }],
+      })
+    }
     if (data.findings.length) {
       out.push({ key: "findings", label: "Findings", items: data.findings.map(f => findingRow(f, shownQuery, "finding")) })
     }
@@ -328,9 +348,10 @@ function PaletteBody({
       out.push({
         key: "apps",
         label: "Apps",
-        items: data.apps.map(a => ({
-          key: `app:${a.loop_id}:${a.app_id}`,
-          open: () => onOpen({ kind: "app", loopId: a.loop_id, appName: a.app_name }),
+        // Once each, whichever watchlists it's in.
+        items: [...new Map(data.apps.map(a => [a.app_id, a])).values()].map(a => ({
+          key: `app:${a.app_id}`,
+          open: () => onSearch({ words: "", appId: a.app_id }),
           render: () => (
             <Row icon={appIcon(a.app_id, a.app_name)}>
               <span className={cn(typeClass("body"), "min-w-0 flex-1 truncate text-foreground")}>
@@ -415,10 +436,12 @@ function PaletteBody({
             </div>
           )}
           {sections.map((section, i) => (
-            <div key={section.key} role="group" aria-label={section.label} className={cn("flex flex-col", i > 0 && "pt-1")}>
-              <div className={cn(typeClass("caption"), "flex h-8 shrink-0 items-center px-3 text-muted-foreground")} aria-hidden>
-                {section.label}
-              </div>
+            <div key={section.key} role="group" aria-label={section.label ?? "All results"} className={cn("flex flex-col", i > 0 && "pt-1")}>
+              {section.label && (
+                <div className={cn(typeClass("caption"), "flex h-8 shrink-0 items-center px-3 text-muted-foreground")} aria-hidden>
+                  {section.label}
+                </div>
+              )}
               <div className={cn(
                 section.chips ? "relative flex items-center gap-1.5 px-3 pb-3 pt-1" : "flex flex-col",
                 // Only once the +N is opened: until then they're one row.

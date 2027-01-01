@@ -22,7 +22,7 @@ const CHATS = [
   ] },
   { id: 6, title: "Asking", updated_at: "2026-12-30T09:00:00", unread: false, replying: false, turns: [{ role: "user", text: "What do people want?" }, reply("Calm")] },
 ]
-const finding = { id: 9, name: "calm money app", score: 5, claude_score: 5, rating: null, is_new: true, apps: [{ app_id: "1", app_name: "Wise", icon_url: null, source_reviews: [{ source_id: "r1", star_rating: 1, title: "", body: "Hello there. Too many ads here. Bye.", post_created_at: "", country: "us" }] }] }
+const finding = { id: 9, name: "calm money app", description: "One without ads.", score: 5, claude_score: 5, rating: null, is_new: true, apps: [{ app_id: "1", app_name: "Wise", icon_url: null, source_reviews: [{ source_id: "r1", star_rating: 1, title: "", body: "Hello there. Too many ads here. Bye.", post_created_at: "", country: "us" }] }] }
 const LOOP = { findings: [finding], charts: { apps: [] }, activity: { runs: [] }, runs: [RUN], grouping: { ungrouped: 0 }, apps: [{ app_id: "1", app_name: "Wise", status: "active" }], suggested: [] }
 
 function setup() {

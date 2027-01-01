@@ -1,15 +1,14 @@
 "use client"
 
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react"
-import { IconDownload, IconMail, IconMailOpened } from "@tabler/icons-react"
 import type { ColumnFiltersState } from "@tanstack/react-table"
 import { AddApp } from "@/components/add-app"
 import { AppTopbar } from "@/components/app-topbar"
 import { ChartReviews } from "@/components/chart-reviews"
 import type { PaletteApp, PaletteTarget } from "@/components/command-palette"
-import { downloadMarkdown } from "@/components/export-menu"
 import { FindingDetail } from "@/components/finding-detail"
 import { useDisplayOptions } from "@/components/findings-display"
+import { findingsActions } from "@/components/findings-actions"
 import { FindingsTable } from "@/components/findings-table"
 import { FirstRun } from "@/components/first-run"
 import { GroupingNotice } from "@/components/grouping-notice"
@@ -19,16 +18,14 @@ import { ProblemLine } from "@/components/problem-line"
 import { SidePeek } from "@/components/side-peek"
 import { SuggestedAppPanel, SuggestedApps, SuggestedInSettings } from "@/components/suggested-apps"
 import { TryAgain } from "@/components/try-again"
-import type { CommandMenuItemData } from "@/components/ui/command-menu"
 import { openIdOf } from "@/lib/activity"
 import {
-  addApp, fetchAppsStatus, fetchChartData, fetchFindings, fetchGroupingStatus, markPeopleSeen, markPersonSeen,
+  addApp, fetchAppsStatus, fetchChartData, fetchFindings, fetchGroupingStatus, markPersonSeen,
 } from "@/lib/api"
 import { seedIconCache } from "@/lib/app-icons"
 import { blockKey, blockReviews, type OpenInsight } from "@/lib/charts"
-import {
-  batchFilename, chartReviewsMarkdown, exportFilename, findingMarkdown, findingsMarkdown,
-} from "@/lib/finding-export"
+import { chartReviewsMarkdown, exportFilename } from "@/lib/finding-export"
+import { keepOnly, useMarking } from "@/lib/marking"
 import { scoreGroupKey } from "@/lib/opportunity-score"
 import type { LoopTab } from "@/lib/place"
 import { readLastCount, saveLastCount } from "@/lib/last-count"
@@ -36,18 +33,10 @@ import type { LoopEdit } from "@/lib/loop-edit"
 import { isGone, problemOf, type Problem } from "@/lib/refused"
 import { emptyFindings } from "@/lib/run-text"
 import type { Runs } from "@/lib/runs"
-import { rememberOpened } from "@/lib/search"
 import { useSuggestedApps } from "@/lib/suggested-apps"
 import { typeClass } from "@/lib/type-scale"
 import type { ChartData, Finding, GroupingStatus, Loop, RepeatValue, RowRating, RunFinding } from "@/lib/types"
 import { cn } from "@/lib/utils"
-
-/** `ids` that are still in `present`. The same set when none have gone. */
-function keepOnly(ids: Set<number>, present: number[]): Set<number> {
-  const here = new Set(present)
-  const kept = [...ids].filter(id => here.has(id))
-  return kept.length === ids.size ? ids : new Set(kept)
-}
 
 /** The table's filter for one app. */
 const only = (appName: string): ColumnFiltersState => [{ id: "app", value: { kind: "options", values: [appName] } }]
@@ -62,7 +51,7 @@ export interface LoopPageHandle {
  * nothing of one loop is ever on screen, or acted on, under another's name.
  */
 export function LoopPage({
-  ref, loop, loops, tab, shown, opening, runs, chatIds,
+  ref, loop, loops, tab, shown, opening, changes, runs, chatIds,
   onTab, onRun, onStop, onRepeatChange, onOpenLoop, onOpenChat, onLoopChanged, onApps, onChecked,
 }: {
   ref: Ref<LoopPageHandle>
@@ -73,6 +62,8 @@ export function LoopPage({
   shown: boolean
   /** The ⌘K result this loop was opened for. */
   opening: PaletteTarget | null
+  /** Goes up when a finding is changed in the search results, which reads them again here. */
+  changes: number
   runs: Runs
   chatIds: number[]
   onTab: (tab: LoopTab) => void
@@ -230,7 +221,7 @@ export function LoopPage({
       })
   }, [loopId, runKey, onApps, onLoopChanged])
 
-  useEffect(() => { loadData() }, [loadData])
+  useEffect(() => { loadData() }, [loadData, changes])
   usePreloadRest(loaded !== undefined)
   // Tried again until it's in. Not while the server is away: that's news when
   // it's back.
@@ -249,39 +240,13 @@ export function LoopPage({
   const settling = loaded !== runKey || (latest !== null && latest.id > (lastRunId ?? ""))
   const trouble = runs.unreachable ? null : loadProblem ?? (lastRunId ? runs.problems[lastRunId] ?? null : null)
 
-  // Opening a finding, on any tab, clears its "new reviews
-  // since you last looked" marker: on screen at once, saved behind. A failed
-  // save puts the marker back, so the screen doesn't keep showing a state that
-  // isn't stored.
-  const markOpened = useCallback((rowId: number) => {
-    rememberOpened(rowId)
-    if (!rows.find(r => r.id === rowId)?.is_new) return
-    setRows(prev => prev.map(r => (r.id === rowId ? { ...r, is_new: false } : r)))
-    markPersonSeen(rowId).catch(err => {
-      console.error("Marking the row seen failed", err)
-      setRows(prev => prev.map(r => (r.id === rowId ? { ...r, is_new: true } : r)))
-    })
-  }, [rows])
+  const { markOpened, markRows } = useMarking(rows, setRows, loadData)
 
   const openRow = useCallback((rowId: number) => {
     setReviewing(null)
     setSelectedRowId(rowId)
     markOpened(rowId)
   }, [markOpened])
-
-  // Many rows marked opened (or new again) at once: the batch bar's action. On screen at once, saved behind; a failed save reloads, so the
-  // screen goes back to what is stored.
-  const markRows = useCallback((rowIds: number[], seen: boolean) => {
-    const ids = new Set(rowIds)
-    const changing = rows.filter(r => ids.has(r.id) && r.is_new === seen).map(r => r.id)
-    if (!changing.length) return
-    const now = new Set(changing)
-    setRows(prev => prev.map(r => (now.has(r.id) ? { ...r, is_new: !seen } : r)))
-    markPeopleSeen(changing, seen).catch(err => {
-      console.error("Marking rows failed", err)
-      loadData()
-    })
-  }, [rows, loadData])
 
   // The user changed a row's level: its panel shows it at once. Then a load brings everything that follows from it in
   // line: its group in the table, and the needs on the Insights tab.
@@ -326,31 +291,7 @@ export function LoopPage({
     await what.catch(err => setProblem(problemOf(err)))
   }
 
-  // The selection bar's actions (chat 2026-10-28, on DataTable's bar since
-  // 2026-11-23). The table hands over what is ticked in its own order, so a
-  // download reads top to bottom like the table.
   const exportCtx = () => ({ loopName: loop.name, exportedAt: new Date() })
-  const findingsActions = (items: Finding[]): CommandMenuItemData[] => {
-    // One action that flips: anything new in the selection can be marked
-    // opened; with nothing new, it can be marked new again.
-    const anyNew = items.some(r => r.is_new)
-    return [
-      {
-        value: "mark",
-        label: anyNew ? "Mark as opened" : "Mark as new",
-        icon: anyNew ? IconMailOpened : IconMail,
-        onSelect: () => markRows(items.map(r => r.id), anyNew),
-      },
-      {
-        value: "download",
-        label: "Download",
-        icon: IconDownload,
-        onSelect: () => items.length === 1
-          ? downloadMarkdown(findingMarkdown(items[0], exportCtx()), exportFilename(items[0].name))
-          : downloadMarkdown(findingsMarkdown(items, exportCtx()), batchFilename(loop.name, items.length, "findings")),
-      },
-    ]
-  }
 
   const openReviews = useMemo(
     () => openBlock && blockReviews(openBlock, charts?.apps ?? []),
@@ -457,7 +398,7 @@ export function LoopPage({
             onDisplayChange={setDisplay}
             checked={checkedRows}
             onCheckedChange={setCheckedRows}
-            selectionActions={findingsActions}
+            selectionActions={items => findingsActions(items, loop.name, markRows)}
             appIconUrls={appIconUrls}
           /> : loopRun || (loaded !== undefined && settling && !loadProblem) ? <FirstRun /> : (words || trouble) && (
             <div className="flex min-w-0 flex-1 flex-col items-center gap-3 px-4 pt-20 text-center">

@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { cutSegments, fitQuote, matchSegments, pushRecent, RECENT_LIMIT, shortAppName } from "../lib/search.ts"
+import { cutSegments, fitQuote, matchesAnywhere, matchSegments, pushRecent, RECENT_LIMIT, shortAppName } from "../lib/search.ts"
 
 const marked = segments => segments.filter(s => s.mark).map(s => s.text)
 
@@ -69,4 +69,14 @@ test("cutting drops trailing spaces and empty runs", () => {
   const segs = matchSegments("ab streak", "streak")
   assert.deepEqual(cutSegments(segs, 3), [{ text: "ab", mark: false }])
   assert.deepEqual(cutSegments(segs, 5), [{ text: "ab ", mark: false }, { text: "st", mark: true }])
+})
+
+test("results match a finding by its name, description, apps and reviews", () => {
+  const finding = {
+    name: "A forecast to trust", description: "Two apps disagree.",
+    apps: [{ app_name: "CARROT Weather: Alerts & Radar", source_reviews: [{ body: null }, { body: "It won't SYNC." }] }],
+  }
+  for (const words of ["trust", "disagree", "carrot weather", " sync ", ""]) assert.equal(matchesAnywhere(finding, words), true, words)
+  // Not by an app's tagline, which the page doesn't show.
+  for (const words of ["radar", "barcode"]) assert.equal(matchesAnywhere(finding, words), false, words)
 })

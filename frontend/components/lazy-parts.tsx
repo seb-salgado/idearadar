@@ -11,6 +11,7 @@ export const [Chat, preloadChat] = lazyPart(() => import("@/components/chat").th
 export const [ChartsTab, preloadCharts] = lazyPart(() => import("@/components/charts-tab").then(m => m.ChartsTab))
 export const [ActivityTab, preloadActivity] = lazyPart(() => import("@/components/activity-tab").then(m => m.ActivityTab))
 export const [CommandPalette, preloadPalette] = lazyPart(() => import("@/components/command-palette").then(m => m.CommandPalette))
+export const [SearchPage, preloadSearch] = lazyPart(() => import("@/components/search-page").then(m => m.SearchPage))
 export const [NewLoopDialog, preloadNewLoop] = lazyPart(() => import("@/components/new-loop-dialog").then(m => m.NewLoopDialog))
 export const [RunDialog, preloadRun] = lazyPart(() => import("@/components/run-dialog").then(m => m.RunDialog))
 
@@ -24,7 +25,7 @@ export const preloadOn = (...preloads: Array<() => void>) => {
 export function usePreloadRest(ready: boolean) {
   useEffect(() => {
     if (!ready) return
-    const all = () => [preloadChat, preloadCharts, preloadActivity, preloadPalette, preloadNewLoop, preloadRun].forEach(preload => preload())
+    const all = () => [preloadChat, preloadCharts, preloadActivity, preloadPalette, preloadSearch, preloadNewLoop, preloadRun].forEach(preload => preload())
     // Safari has no requestIdleCallback.
     if (!window.requestIdleCallback) {
       const timer = setTimeout(all, 1000)

@@ -14,6 +14,8 @@
 export const COLUMNS = [
   { id: "score", label: "Potential" },
   { id: "app", label: "Found in" },
+  // Only in search results, which span the watchlists.
+  { id: "watchlist", label: "Watchlist" },
   // Labelled "Reviews" (what the number counts); the id stays "mentions" so
   // display settings saved in the browser keep working.
   { id: "mentions", label: "Reviews" },

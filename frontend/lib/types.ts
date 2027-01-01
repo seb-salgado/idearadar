@@ -286,6 +286,8 @@ export interface SearchApp {
 /** GET /api/search: every loop, each match in a name or quote the palette
  *  shows. */
 export interface SearchResults {
+  /** How many findings the search results page lists for the same words. */
+  total: number
   findings: SearchFinding[]
   quotes: SearchQuote[]
   apps: SearchApp[]

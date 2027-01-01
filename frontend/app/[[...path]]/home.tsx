@@ -1,10 +1,10 @@
 "use client"
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react"
-import { usePathname } from "next/navigation"
+import { usePathname, useSearchParams } from "next/navigation"
 import { DemoNotice } from "@/components/demo-notice"
 import type { PaletteApp, PaletteTarget } from "@/components/command-palette"
-import { Chat, CommandPalette, NewLoopDialog, usePreloadRest } from "@/components/lazy-parts"
+import { Chat, CommandPalette, NewLoopDialog, SearchPage, usePreloadRest } from "@/components/lazy-parts"
 import { LoopPage, type LoopPageHandle } from "@/components/loop-page"
 import { LoopSidebar } from "@/components/loop-sidebar"
 import { ProblemLine } from "@/components/problem-line"
@@ -16,7 +16,7 @@ import { deleteLoop, fetchFindings, fetchLoops, markLoopSeen, saveLoopEdit, star
 import { useChats } from "@/lib/chats"
 import type { LoopEdit } from "@/lib/loop-edit"
 import { opensNewLoop, outcomeOf, sameAttempt, type Attempt, type NewLoop } from "@/lib/new-loop"
-import { pathOf, placeOf, type LoopTab, type Place } from "@/lib/place"
+import { pathOf, placeOf, type LoopTab, type Place, type SearchFor } from "@/lib/place"
 import { DEMO } from "@/lib/demo/config"
 import { isGone, problemOf, Refused } from "@/lib/refused"
 import { useRuns, useVisible } from "@/lib/runs"
@@ -31,10 +31,10 @@ import { cn } from "@/lib/utils"
 const LAST_LOOP_KEY = "idearadar:last-loop"
 
 /** Goes to a place in the app, which its address follows. Next keeps usePathname
- *  in step with the browser's own history. */
+ *  and useSearchParams in step with the browser's own history. */
 function go(place: Place, how: "push" | "replace" = "push") {
   const path = pathOf(place)
-  if (path === window.location.pathname) return
+  if (path === window.location.pathname + window.location.search) return
   window.history[how === "push" ? "pushState" : "replaceState"](null, "", path)
 }
 /** Still here, however long an answer took. */
@@ -49,9 +49,11 @@ export default function Home() {
   /** Null until they're loaded. */
   const [loops, setLoops] = useState<Loop[] | null>(null)
   // What the address says is on screen. The page only answers to ones it knows.
-  const path = usePathname()
+  const pathname = usePathname()
+  const query = useSearchParams().toString()
+  const path = query ? `${pathname}?${query}` : pathname
   const place = useMemo((): Place => placeOf(path) ?? { kind: "home" }, [path])
-  const view = place.kind === "chat" ? "chat" : "loop"
+  const view = place.kind === "chat" || place.kind === "search" ? place.kind : "loop"
   const tab: LoopTab = place.kind === "loop" ? place.tab : "findings"
   // The chat stays mounted while a loop is on screen, so what is typed in it
   // survives a look at a loop, and the loop keeps its filters the same way.
@@ -59,6 +61,13 @@ export default function Home() {
   const selectedLoopId = place.kind === "loop" ? place.id : lastPlace.loopId
   const chatId = place.kind === "chat" ? place.id : lastPlace.chatId
   if (selectedLoopId !== lastPlace.loopId || chatId !== lastPlace.chatId) setLastPlace({ loopId: selectedLoopId, chatId })
+  // The last search stays mounted too. Asked for again, it starts afresh (`n`).
+  const [searched, setSearched] = useState<{ path: string; search: SearchFor } | null>(null)
+  if (place.kind === "search" && searched?.path !== path) setSearched({ path, search: place })
+  const [searchNo, setSearchNo] = useState(0)
+  /** How many times a finding was changed in the search results. */
+  const [changes, setChanges] = useState(0)
+  const onChanged = useCallback(() => setChanges(n => n + 1), [])
   const chats = useChats()
   // Not drawn before the first look at a chat, which would load it with the page.
   const [chatOpened, setChatOpened] = useState(view === "chat")
@@ -242,11 +251,11 @@ export default function Home() {
       : { schedule_enabled: true, schedule_interval: repeat, price_usd: price })).finally(refreshLoops)
 
   function openLoop(id: number) {
-    const from = window.location.pathname
+    const from = window.location.href
     const show = () => go({ kind: "loop", id, tab: "findings" })
     if (loops?.some(l => l.id === id)) show()
     // One that was just made, unless the user went somewhere else meanwhile.
-    else refreshLoops().then(() => { if (window.location.pathname === from) show() })
+    else refreshLoops().then(() => { if (window.location.href === from) show() })
   }
 
   /** Rejects when it didn't start, or that isn't known. */
@@ -282,6 +291,12 @@ export default function Home() {
     setOpening(target)
   }
 
+  function openSearch(search: SearchFor) {
+    const place: Place = { kind: "search", ...search }
+    if (pathOf(place) === searched?.path) setSearchNo(n => n + 1)
+    go(place)
+  }
+
   async function handleRenameLoop(id: number, name: string) {
     const saved = await updateLoop(id, { name })
     // The new revision has the Activity tab read its log again.
@@ -309,7 +324,7 @@ export default function Home() {
 
   // Said out loud where it belongs: on its loop's page, and in its chat.
   const heard = latest !== null && (view === "loop" ? latest.loop_id === selectedLoopId
-    : !!openedChat?.turns.some(t => t.role === "run" && t.run_id === latest.id))
+    : view === "chat" && !!openedChat?.turns.some(t => t.role === "run" && t.run_id === latest.id))
 
   const { known, need } = runs
   const over = useMemo(() => ({ need, isOver: (id: string) => known[id] === null || (!!known[id] && !isLive(known[id])) }), [known, need])
@@ -357,12 +372,18 @@ export default function Home() {
 
         {selectedLoop && (
           <LoopPage
-            key={selectedLoop.id} ref={loopPage} loop={selectedLoop} loops={loops ?? []} tab={tab} shown={view === "loop"} opening={opening} runs={runs}
+            key={selectedLoop.id} ref={loopPage} loop={selectedLoop} loops={loops ?? []} tab={tab} shown={view === "loop"} opening={opening} changes={changes} runs={runs}
             chatIds={(chats.chats ?? []).map(c => c.id)}
             onTab={next => go({ kind: "loop", id: selectedLoop.id, tab: next })}
             onRun={(price, edit) => handleRun(selectedLoop.id, price, edit)} onStop={handleStop}
             onRepeatChange={(repeat, price) => handleRepeatChange(selectedLoop, repeat, price)}
             onOpenLoop={openLoop} onOpenChat={openChat} onLoopChanged={refreshLoops} onApps={onApps} onChecked={onChecked}
+          />
+        )}
+        {searched && loops && (
+          <SearchPage
+            key={`${searchNo} ${searched.path}`} search={searched.search} loops={loops} shown={view === "search"}
+            unreachable={runs.unreachable} onChanged={onChanged} onChecked={onChecked}
           />
         )}
         {view === "loop" && !selectedLoop && (
@@ -388,9 +409,11 @@ export default function Home() {
         open={paletteOpen}
         onOpenChange={setPaletteOpen}
         loops={loops ?? []}
-        currentLoop={selectedLoop}
+        // The results are in no watchlist, so there it lists them all.
+        currentLoop={view === "search" ? null : selectedLoop}
         currentApps={(selectedLoopId !== null && loopApps[selectedLoopId]) || []}
         onOpen={openPaletteTarget}
+        onSearch={openSearch}
       />
       {DEMO && <DemoNotice />}
       {newLoop.n > 0 && (

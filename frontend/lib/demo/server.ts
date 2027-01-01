@@ -8,7 +8,7 @@
  * the clock handed in, so it also runs under plain `node` (tests/).
  */
 import { plural } from "../format.ts"
-import { shortAppName } from "../search.ts"
+import { matchesAnywhere, shortAppName } from "../search.ts"
 import { messageOf } from "../watch-ideas.ts"
 import { DEMO_IDEAS, ideaIn, type DemoIdea } from "./ideas.ts"
 import type {
@@ -340,7 +340,7 @@ export function createDemoServer(files: { base: () => Promise<DemoBase>; loop: (
 
   function search(words: string, all: DemoBase): SearchResults {
     const q = words.trim().toLowerCase()
-    const result: SearchResults = { findings: [], quotes: [], apps: [], loops: [] }
+    const result: SearchResults = { total: 0, findings: [], quotes: [], apps: [], loops: [] }
     if (!q) return result
     const cited = new Set<string>()
     for (const loop of all.loops) {
@@ -348,6 +348,7 @@ export function createDemoServer(files: { base: () => Promise<DemoBase>; loop: (
       const findings = shown(found)
       if (loop.name.toLowerCase().includes(q)) result.loops.push({ id: loop.id, name: loop.name })
       for (const f of findings) {
+        if (matchesAnywhere(f, q)) result.total++
         if (f.name.toLowerCase().includes(q)) result.findings.push({ id: f.id, loop_id: loop.id, name: f.name, score: f.score })
         for (const review of f.apps.flatMap(a => a.source_reviews)) {
           const body = review.body ?? ""

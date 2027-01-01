@@ -37,7 +37,7 @@ function Content({ name, stats, printed, cut }: TipFacts & { cut: boolean }) {
         </div>
       )}
       {stats.map(([value, label]) => (
-        <div key={value} className="tabular-nums">{value}{label && <span className="text-muted-foreground"> {label}</span>}</div>
+        <div key={value} className="tabular-nums">{label ? `${value} ${label}` : value}</div>
       ))}
     </>
   )
@@ -124,7 +124,7 @@ export function ChartTip({ area }: { area: RefObject<HTMLElement | null> }) {
       ref={box}
       aria-hidden
       className={cn(
-        typeClass("caption"),
+        typeClass("subtitle"),
         "pointer-events-none fixed z-[var(--z-tooltip,70)] w-max max-w-[min(24rem,calc(100vw-1rem))] rounded-lg bg-surface-3 px-2.5 py-1.5 text-foreground shadow-surface-3",
       )}
     >

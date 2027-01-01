@@ -1,9 +1,10 @@
 /**
  * The ⌘K palette's pure helpers: bolding the match, and the list of recently
- * opened findings. Only a type import, so it also runs under plain `node` (tests/).
+ * opened findings. No React, so it also runs under plain `node` (tests/).
  */
 
 import type { Segment } from "./highlight.ts"
+import { matchesSearch } from "./people.ts"
 
 /** Splits `text` around every occurrence of `query`, any case. A blank query
  *  marks nothing. */
@@ -81,6 +82,21 @@ export function shortAppName(name: string): string {
     return words.slice(0, end).join(" ") || parts[0]
   }
   return parts[0]
+}
+
+interface Searchable {
+  name: string
+  description: string
+  apps: Array<{ app_name: string; source_reviews: Array<{ body: string | null }> }>
+}
+
+/** Whether the search results page lists a finding for these words: by its name or
+ *  description, an app's short name, or one of its reviews.
+ *  Keep in step with _matches in backend/storage.py. */
+export function matchesAnywhere(finding: Searchable, search: string): boolean {
+  const q = search.trim().toLowerCase()
+  return matchesSearch(finding, q) || finding.apps.some(a =>
+    shortAppName(a.app_name).toLowerCase().includes(q) || a.source_reviews.some(r => (r.body ?? "").toLowerCase().includes(q)))
 }
 
 /** How many characters of a quote fit in `width` as “text…”, or all of them

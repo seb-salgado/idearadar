@@ -57,7 +57,7 @@ def test_apps_and_loops(grouped):
 
 def test_blank_query_finds_nothing(grouped):
     make_loops("a", "b", "c")
-    assert search("   ") == {"findings": [], "quotes": [], "apps": [], "loops": []}
+    assert search("   ") == {"total": 0, "findings": [], "quotes": [], "apps": [], "loops": []}
 
 
 def test_snippet_starts_at_the_sentence_or_near_the_match():
@@ -97,3 +97,12 @@ def test_api(grouped):
     brief = client.get("/api/people/brief", params={"ids": f"{grouped[SCAN]['id']}"}).json()
     assert brief[0]["score"] == 2
     assert client.get("/api/people/brief", params={"ids": "x"}).status_code == 422
+
+
+def test_total_counts_what_the_results_page_lists(grouped):
+    make_loops("a", "b", "c")
+    shown = len({q["finding_id"] for q in search("body")["quotes"]})
+    assert shown and search("body")["total"] == shown
+    # By a description, which the page shows and the palette doesn't.
+    assert search("about")["total"] == shown
+    assert search("zzzz")["total"] == 0

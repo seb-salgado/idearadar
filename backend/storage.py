@@ -1794,16 +1794,25 @@ def short_app_name(name: str) -> str:
     return parts[0]
 
 
+def _matches(person: dict, q: str) -> bool:
+    """Whether the search results page lists a finding for `q`. Same rule as the
+    dashboard's matchesAnywhere (frontend/lib/search.ts)."""
+    return (q in person["name"].lower() or q in (person["description"] or "").lower()
+            or any(q in short_app_name(a["app_name"]).lower()
+                   or any(q in (r["body"] or "").lower() for r in a["source_reviews"]) for a in person["apps"]))
+
+
 def search(query: str, db_path: Optional[Path] = None) -> dict:
     """Everything in every loop whose shown text contains `query` (any case), so
     the palette can bold the match in every result: findings by name,
     review quotes (the reviews those findings cite), apps by their short name,
     and loops. Loops in sidebar order. Each hit
-    carries the loop it opens in."""
+    carries the loop it opens in. `total` is how many findings the search results
+    page lists for the same words."""
     if db_path is None:
         db_path = DB_PATH
     q = query.strip().lower()
-    result = {"findings": [], "quotes": [], "apps": [], "loops": []}
+    result = {"total": 0, "findings": [], "quotes": [], "apps": [], "loops": []}
     if not q:
         return result
     loops = get_loops(db_path)
@@ -1815,6 +1824,7 @@ def search(query: str, db_path: Optional[Path] = None) -> dict:
         if q in loop["name"].lower():
             result["loops"].append({"id": loop["id"], "name": loop["name"]})
 
+        result["total"] += sum(_matches(p, q) for p in people)
         result["findings"] += [{"id": p["id"], "loop_id": loop["id"], "name": p["name"], "score": p["score"]}
                                for p in people if q in p["name"].lower()]
 

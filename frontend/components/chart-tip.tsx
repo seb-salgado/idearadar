@@ -28,16 +28,18 @@ export function tipProps(facts: TipFacts, spoken: string) {
 }
 
 function Content({ name, stats, printed, cut }: TipFacts & { cut: boolean }) {
+  // Under a title the facts are secondary. Without one they're what the tip says.
+  const titled = !!name && (!printed || cut)
   return (
     <>
-      {name && (!printed || cut) && (
+      {titled && (
         <div className="flex items-center gap-1.5">
           {name.color && <span className="size-2 shrink-0 rounded-[2px]" style={{ background: name.color }} />}
           {name.text}
         </div>
       )}
       {stats.map(([value, label]) => (
-        <div key={value} className="tabular-nums">{label ? `${value} ${label}` : value}</div>
+        <div key={value} className={cn("tabular-nums", titled && "text-muted-foreground")}>{label ? `${value} ${label}` : value}</div>
       ))}
     </>
   )

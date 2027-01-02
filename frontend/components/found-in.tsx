@@ -64,7 +64,7 @@ export function FoundInCell({ apps }: { apps: App[] }) {
 
 /** An app's icon and name. Cut short or hidden, the whole name is on hover;
  *  in full, a tip would only repeat it. */
-function NamedApp({ app, className, style, nameClass }: { app: App; className?: string; style?: CSSProperties; nameClass?: string }) {
+export function NamedApp({ app, className, style, nameClass }: { app: App; className?: string; style?: CSSProperties; nameClass?: string }) {
   const name = shortAppName(app.app_name)
   const text = useRef<HTMLSpanElement>(null)
   const [cut, setCut] = useState(false)

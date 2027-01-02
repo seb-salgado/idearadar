@@ -7,13 +7,12 @@ import { FindingPanel } from "@/components/finding-panel"
 
 /** Contents of the side peek: one finding, with every app's reviews. */
 export function FindingDetail({
-  row, loopName, onClose, onShowApp, onRated,
+  row, loopName, onClose, onRated,
 }: {
   row: Finding
   /** For the export's footer. */
   loopName: string
   onClose: () => void
-  onShowApp: (appName: string) => void
   onRated?: (rowId: number, rating: RowRating) => void
 }) {
   // When the row swaps in place and focus fell to the page, move focus to
@@ -42,7 +41,6 @@ export function FindingDetail({
           filename: exportFilename(row.name),
         }}
         onClose={onClose}
-        onShowApp={onShowApp}
         onRated={onRated}
       />
     </div>

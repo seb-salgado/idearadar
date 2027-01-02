@@ -156,6 +156,10 @@ export interface MenuItemProps extends HTMLAttributes<HTMLDivElement> {
   /** Trailing summary text, right-aligned before the chevron/check — the
    *  current value of a submenu's filter, so the root row reads on its own. */
   detail?: string;
+  // Local to IdeaRadar, re-apply after any shadcn add --overwrite: `display`.
+  /** Drawn in place of the label's text, e.g. the tag the row picks. The
+   *  label still names the row and is what typeahead matches. */
+  display?: ReactNode;
 }
 
 const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
@@ -172,6 +176,7 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
       destructive = false,
       shortcut,
       detail,
+      display,
       className,
       onClick,
       ...props
@@ -260,6 +265,10 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
             label clips with an ellipsis instead of wrapping into the next
             row. The padding pair extends the clip box past the trim so
             ascenders and descenders aren't shaved. */}
+        {/* Local to IdeaRadar: `display` takes the label's place. */}
+        {display ? (
+          <span className="flex min-w-0 flex-1">{display}</span>
+        ) : (
         <span className={cn("inline-grid min-w-0 flex-1", sizeClasses.text)}>
           <span
             className="col-start-1 row-start-1 invisible truncate pt-[0.25em] -mt-[0.25em] pb-[0.25em] -mb-[0.25em] [text-box:trim-both_cap_alphabetic]"
@@ -288,6 +297,7 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
             {label}
           </span>
         </span>
+        )}
         {/* Local to IdeaRadar (b6334e1): the row's current value. */}
         {detail && (
           <span

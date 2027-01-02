@@ -147,14 +147,6 @@ export function SearchPage({ search: asked, loops, shown, unreachable, onChanged
             row={openRow}
             loopName={watchlistOf(openRow)}
             onClose={() => setOpenId(null)}
-            // That app alone, still across the watchlists.
-            onShowApp={appName => {
-              setOpenId(null)
-              setWords("")
-              setFilters(only([appName]))
-              setCollapsed(new Set())
-              setChecked(new Set())
-            }}
             onRated={applyRating}
           />
         )}

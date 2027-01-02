@@ -29,13 +29,13 @@ import {
 } from "@tabler/icons-react"
 import type { IconComponent } from "@/lib/icon-context"
 import type { Finding, FoundIn, RowRating } from "@/lib/types"
-import { AppChip } from "@/components/app-chip"
 import { AppIcon } from "@/components/app-icon"
 import { OpportunityPotentialBadge } from "@/components/opportunity-potential-badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Tooltip } from "@/components/ui/tooltip"
 import { ExportMenu, type ExportDoc } from "@/components/export-menu"
+import { NamedApp } from "@/components/found-in"
 import { PotentialMenu } from "@/components/potential-menu"
 import { ReviewList, UnmatchedQuotes, unmatchedQuotes } from "@/components/source-reviews"
 import { focusRing } from "@/lib/focus-ring"
@@ -55,8 +55,6 @@ export interface FindingPanelProps {
   /** The title, focused when the row swaps in place. */
   titleRef: RefObject<HTMLHeadingElement | null>
   onClose: () => void
-  /** An app's chip: the Findings table, filtered to that app. */
-  onShowApp: (appName: string) => void
   /** Leave it out for a finding whose level can't be changed. */
   onRated?: (rowId: number, rating: RowRating) => void
 }
@@ -66,7 +64,7 @@ const semibold = { fontVariationSettings: fontWeights.semibold }
 /** The panel's contents. FindingDetail keys it by row, so each row starts
  *  scrolled to the top with its menu closed. */
 export function FindingPanel({
-  row, titleRef, exportDoc, onClose, onShowApp, onRated,
+  row, titleRef, exportDoc, onClose, onRated,
 }: FindingPanelProps) {
   return (
     <>
@@ -76,7 +74,7 @@ export function FindingPanel({
       <div className="flex-1 min-h-0 overflow-y-auto">
         <section className="flex flex-col gap-2 px-5 py-6">
           <NeedTitle row={row} titleRef={titleRef} />
-          <DetailsRows row={row} onShowApp={onShowApp} onRated={onRated} />
+          <DetailsRows row={row} onRated={onRated} />
         </section>
         <InsetDivider />
         <section className="flex flex-col gap-2 px-5 py-6">
@@ -143,17 +141,13 @@ export function InsetDivider({ className }: { className?: string }) {
   return <Separator data-divider="inset" className={cn("mx-5 data-horizontal:w-auto", className)} />
 }
 
-/** Apps as chips, wrapping onto more lines when they don't fit. 4px above and
- *  below a 28px chip make one line the 36px of every other row. */
-function AppChips({ apps, onShowApp }: {
-  apps: Array<{ app_id: string; app_name: string }>
-  onShowApp: (appName: string) => void
-}) {
+/** Apps as in the table's Found in, one after the other and wrapping when they
+ *  don't fit. Plain, not chips: in this list a filled value is one you can
+ *  change, like the potential. */
+function Apps({ apps }: { apps: FoundIn[] }) {
   return (
-    <div className="flex flex-wrap gap-1.5 py-1">
-      {apps.map(a => (
-        <AppChip key={a.app_id} appId={a.app_id} appName={a.app_name} onClick={() => onShowApp(a.app_name)} />
-      ))}
+    <div className="flex flex-wrap gap-x-3 gap-y-2 py-2">
+      {apps.map(a => <NamedApp key={a.app_id} app={a} className="max-w-full min-w-0" nameClass="text-foreground" />)}
     </div>
   )
 }
@@ -212,10 +206,10 @@ function Potential({ row }: { row: Finding }) {
 
 /** Found in (every app, the one with most reviews first), Potential (its badge,
  *  the reason on hover, a click to change it), Updated. */
-function DetailsRows({ row, onShowApp, onRated }: Pick<FindingPanelProps, "row" | "onShowApp" | "onRated">) {
+function DetailsRows({ row, onRated }: Pick<FindingPanelProps, "row" | "onRated">) {
   return (
     <div className="flex flex-col">
-      <DetailRow icon={IconDeviceMobile} label="Found in"><AppChips apps={row.apps} onShowApp={onShowApp} /></DetailRow>
+      <DetailRow icon={IconDeviceMobile} label="Found in"><Apps apps={row.apps} /></DetailRow>
       <DetailRow icon={IconChartBarPopular} label="Potential">
         <div className="flex h-9 items-center">
           {onRated ? <PotentialMenu row={row} onRated={onRated} /> : <Potential row={row} />}

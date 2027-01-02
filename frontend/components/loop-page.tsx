@@ -320,7 +320,6 @@ export function LoopPage({
           row={openFinding}
           loopName={loop.name}
           onClose={closeFinding}
-          onShowApp={appName => { closeFinding(); showApp(appName) }}
           onRated={openFinding.id < 0 ? undefined : applyRating}
         />
       ),

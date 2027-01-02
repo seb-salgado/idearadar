@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { IconChevronDown } from "@tabler/icons-react"
 import { OpportunityPotentialBadge } from "@/components/opportunity-potential-badge"
 import { Button } from "@/components/ui/button"
 import { DropdownContent, DropdownMenu, DropdownTrigger } from "@/components/ui/dropdown"
@@ -19,7 +18,8 @@ import { cn } from "@/lib/utils"
 const LEVELS = [...SCORE_TIERS, 0]
 const labelOf = (level: number | null) => level === 0 ? "Not an opportunity" : scoreLabel(level)
 
-/** A finding's level, which opens the menu to change it. Why it got that level is
+/** A finding's level, which opens the menu to change it: the same tags, with a
+ *  tick on the current one. The tag alone is the button, as in Linear. Why it got that level is
  *  in the tooltip. Picking Claude's own level saves as an agree and any other as a
  *  disagree: the ratings are ground truth for the evals. */
 export function PotentialMenu({ row, onRated }: {
@@ -55,10 +55,11 @@ export function PotentialMenu({ row, onRated }: {
         <Tooltip content={reason} forceOpen={open || !reason ? false : undefined} className="max-w-64 text-pretty">
           <DropdownTrigger
             render={
-              // 2px around the 24px badge, which stays in line with the values above and below.
+              // 4px around the 24px badge, which lights on hover: the only sign it can be
+              // changed. The badge stays in line with the values above and below.
               <Button
-                variant="ghost" size="compact" active={open} trailingIcon={IconChevronDown}
-                aria-label={[`Potential: ${labelOf(level)}`, reason].filter(Boolean).join(". ")} className="-ml-0.5 pl-0.5"
+                variant="ghost" size="compact" active={open}
+                aria-label={[`Potential: ${labelOf(level)}`, reason].filter(Boolean).join(". ")} className="-ml-1 h-8 px-1"
               >
                 <OpportunityPotentialBadge score={level} />
               </Button>
@@ -66,7 +67,7 @@ export function PotentialMenu({ row, onRated }: {
           />
         </Tooltip>
         <DropdownContent align="start" checkedIndex={LEVELS.findIndex(l => l === level)} className="w-44">
-          {LEVELS.map((l, n) => <MenuItem key={l} index={n} label={labelOf(l)} checked={l === level} onSelect={() => pick(l)} />)}
+          {LEVELS.map((l, n) => <MenuItem key={l} index={n} label={labelOf(l)} display={<OpportunityPotentialBadge score={l} />} checked={l === level} onSelect={() => pick(l)} />)}
         </DropdownContent>
       </DropdownMenu>
       {failed && <p role="alert" className={cn(typeClass("body"), "text-destructive")}>Couldn’t save. Try again.</p>}

@@ -1,27 +1,24 @@
 import { IconX } from "@tabler/icons-react"
 import { AppIcon } from "@/components/app-icon"
 import { Button } from "@/components/ui/button"
-import { focusRing } from "@/lib/focus-ring"
 import { shortAppName } from "@/lib/search"
 import { typeClass } from "@/lib/type-scale"
 import { cn } from "@/lib/utils"
 
 /**
- * An app as a grey chip: its icon and its name without the tagline. A grey
- * chip always means the same thing, "click to filter the findings by this
- * app", in ⌘K and in the finding panel.
+ * An app as a grey chip: its icon and its name without the tagline. A chip is
+ * something to act on. An app that's only named is NamedApp (found-in.tsx).
  *
- * With `onClick` it is a button of its own. Without, it only draws: ⌘K's
- * options take the click themselves, and light the chip with `active`.
+ * It only draws: ⌘K's options take the click themselves, and light the chip
+ * with `active`.
  * With `onRemove` it's a pick that can be taken back, by the button at its end.
  */
 export function AppChip({
-  appId, appName, active = false, onClick, onRemove, disabled,
+  appId, appName, active = false, onRemove, disabled,
 }: {
   appId: string
   appName: string
   active?: boolean
-  onClick?: () => void
   onRemove?: () => void
   /** It can't be removed now. */
   disabled?: boolean
@@ -51,16 +48,5 @@ export function AppChip({
       </div>
     )
   }
-  if (!onClick) return <div className={className}>{content}</div>
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      title={appName}
-      aria-label={`${appName}. Show its findings`}
-      className={cn(className, "cursor-pointer transition-colors duration-80 hover:bg-active", focusRing)}
-    >
-      {content}
-    </button>
-  )
+  return <div className={className}>{content}</div>
 }
